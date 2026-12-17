@@ -108,34 +108,41 @@ function UsersTab() {
     }
   }
 
+  const usersGridStyle = {
+    display: 'grid',
+    gridTemplateColumns: 'minmax(220px, 1.6fr) repeat(3, minmax(150px, 1fr)) 88px 65px 195px',
+    columnGap: '20px',
+    alignItems: 'center'
+  };
+
   return (
     <div>
       {error && <div style={styles.error}>{error}</div>}
       {msg && <div style={styles.infoMsg}>{msg}</div>}
 
       <div style={styles.table} className="admin-table-scroll">
-        <div className="admin-table-inner">
-          <div style={styles.tableHeader}>
-            <span style={{ ...styles.col, flex: 2 }}>NAME / USN</span>
-            <span style={{ ...styles.col, flex: 1 }}>CF HANDLE</span>
-            <span style={{ ...styles.col, flex: 1 }}>LC HANDLE</span>
-            <span style={{ ...styles.col, flex: 1 }}>CC HANDLE</span>
-            <span style={{ ...styles.col, width: '95px' }}>STATUS</span>
-            <span style={{ ...styles.col, width: '90px' }}>ROLE</span>
-            <span style={{ ...styles.col, width: '210px' }}>ACTIONS</span>
+        <div className="admin-table-inner" style={{ minWidth: '1080px' }}>
+          <div style={{ ...styles.tableHeader, ...usersGridStyle }}>
+            <span style={styles.col}>NAME / USN</span>
+            <span style={styles.col}>CF HANDLE</span>
+            <span style={styles.col}>LC HANDLE</span>
+            <span style={styles.col}>CC HANDLE</span>
+            <span style={styles.col}>STATUS</span>
+            <span style={styles.col}>ROLE</span>
+            <span style={styles.col}>ACTIONS</span>
           </div>
 
           {users.map(u => (
-            <div key={u._id} style={styles.tableRow}>
-              <div style={{ flex: 2 }}>
+            <div key={u._id} style={{ ...styles.tableRow, ...usersGridStyle }}>
+              <div style={{ minWidth: 0 }}>
                 <div style={styles.userName}>{u.name}</div>
                 <div style={styles.subtext}>{u.usn} · {u.email}</div>
               </div>
 
-              <div style={{ flex: 1 }}>
+              <div style={styles.handleCell}>
                 {u.cfHandle ? (
-                  <span>
-                    {u.cfHandle}
+                  <span style={styles.handleWrap}>
+                    <span style={styles.handleText}>{u.cfHandle}</span>
                     {u.cfConnected && <span style={styles.verifiedDot} title="Verified">✓</span>}
                   </span>
                 ) : (
@@ -143,10 +150,10 @@ function UsersTab() {
                 )}
               </div>
 
-              <div style={{ flex: 1 }}>
+              <div style={styles.handleCell}>
                 {u.lcUsername ? (
-                  <span>
-                    {u.lcUsername}
+                  <span style={styles.handleWrap}>
+                    <span style={styles.handleText}>{u.lcUsername}</span>
                     {u.lcConnected && <span style={styles.verifiedDot} title="Verified">✓</span>}
                   </span>
                 ) : (
@@ -154,10 +161,10 @@ function UsersTab() {
                 )}
               </div>
 
-              <div style={{ flex: 1 }}>
+              <div style={styles.handleCell}>
                 {u.ccHandle ? (
-                  <span>
-                    {u.ccHandle}
+                  <span style={styles.handleWrap}>
+                    <span style={styles.handleText}>{u.ccHandle}</span>
                     {u.ccConnected && <span style={styles.verifiedDot} title="Verified">✓</span>}
                   </span>
                 ) : (
@@ -165,17 +172,17 @@ function UsersTab() {
                 )}
               </div>
 
-              <div style={{ width: '95px' }}>
+              <div>
                 <span style={u.isActive ? styles.pillGreen : styles.pillRed}>
                   {u.isActive ? 'Active' : 'Soft-Rem'}
                 </span>
               </div>
 
-              <div style={{ width: '90px' }}>
+              <div>
                 <span style={styles.dim}>{u.role}</span>
               </div>
 
-              <div style={{ width: '210px', display: 'flex', gap: '8px' }}>
+              <div style={{ display: 'flex', gap: '8px' }}>
                 {u.isActive ? (
                   <button
                     style={styles.actionBtn}
@@ -833,9 +840,10 @@ const styles = {
     userSelect: 'none'
   },
   main: {
-    maxWidth: '1200px',
+    width: '100%',
+    maxWidth: '1680px',
     margin: '0 auto',
-    padding: 'var(--space-5) var(--space-4)'
+    padding: 'var(--space-5) clamp(16px, 3vw, 40px)'
   },
   tabRow: {
     display: 'flex',
@@ -867,11 +875,13 @@ const styles = {
   table: {
     border: '1px solid var(--card-border, rgba(255, 255, 255, 0.07))',
     borderRadius: '12px',
-    overflow: 'hidden',
+    overflowX: 'auto',
     background: 'var(--card-bg, #090B0F)'
   },
   tableHeader: {
     display: 'flex',
+    alignItems: 'center',
+    gap: '16px',
     padding: '14px 22px',
     background: 'var(--surface-raised, rgba(255, 255, 255, 0.025))',
     borderBottom: '1px solid var(--border, rgba(255, 255, 255, 0.06))'
@@ -879,6 +889,7 @@ const styles = {
   tableRow: {
     display: 'flex',
     alignItems: 'center',
+    gap: '16px',
     padding: '16px 22px',
     background: 'transparent',
     borderBottom: '1px solid var(--border, rgba(255, 255, 255, 0.05))',
@@ -903,7 +914,23 @@ const styles = {
     fontSize: '13.5px',
     color: 'var(--text-dim, rgba(255, 255, 255, 0.55))',
     fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    marginTop: '3px'
+    marginTop: '3px',
+    overflowWrap: 'anywhere'
+  },
+  handleCell: {
+    minWidth: 0
+  },
+  handleWrap: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    maxWidth: '100%',
+    minWidth: 0
+  },
+  handleText: {
+    fontSize: '13.5px',
+    fontWeight: 500,
+    color: 'var(--text-secondary, rgba(255, 255, 255, 0.88))',
+    overflowWrap: 'anywhere'
   },
   dim: {
     color: 'var(--text-dim, rgba(255, 255, 255, 0.5))',
@@ -913,7 +940,8 @@ const styles = {
   verifiedDot: {
     color: 'var(--accent-green, #5EEAD4)',
     marginLeft: '6px',
-    fontSize: '13px'
+    fontSize: '13px',
+    flexShrink: 0
   },
   pillGreen: {
     color: 'var(--accent-green, #5EEAD4)',

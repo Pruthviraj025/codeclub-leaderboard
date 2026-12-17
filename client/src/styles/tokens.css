@@ -191,6 +191,103 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* ==========================================================================
+   View Transitions API — Circular Theme Reveal & Sun/Moon Icon Animation
+   ========================================================================== */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@keyframes theme-reveal-in {
+  from {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+  to {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+}
+
+@keyframes theme-reveal-out {
+  from {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+  to {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 50%));
+  }
+}
+
+html.theme-transition-to-dark::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.theme-transition-to-dark::view-transition-new(root) {
+  z-index: 9999;
+  animation: theme-reveal-in 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.theme-transition-to-light::view-transition-old(root) {
+  z-index: 9999;
+  animation: theme-reveal-out 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html.theme-transition-to-light::view-transition-new(root) {
+  z-index: 1;
+}
+
+::view-transition-group(theme-toggle-icon) {
+  z-index: 10000;
+  animation: none;
+}
+
+@keyframes theme-icon-out {
+  from {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(-60deg) scale(0.45);
+  }
+}
+
+@keyframes theme-icon-in {
+  from {
+    opacity: 0;
+    transform: rotate(60deg) scale(0.45);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+::view-transition-old(theme-toggle-icon) {
+  animation: theme-icon-out 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(theme-toggle-icon) {
+  animation: theme-icon-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  mix-blend-mode: normal;
+}
+
+html.theme-transitioning,
+html.theme-transitioning *,
+html.theme-transitioning *::before,
+html.theme-transitioning *::after {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon-morph,
+  .theme-icon-morph-part {
+    transition: none !important;
+  }
+}
+
 img,
 svg {
   max-width: 100%;
