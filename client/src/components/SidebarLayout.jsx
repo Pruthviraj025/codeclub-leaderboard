@@ -4,6 +4,7 @@ import { Trophy, CalendarDays, BarChart3, Rocket, Shield, User, LogOut, Menu, X,
 import { getSessionUser, clearSession } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+import ThemeToggleIcon from './ThemeToggleIcon';
 import SidebarParticles from './SidebarParticles';
 
 const NAV_ITEMS = [
@@ -111,11 +112,7 @@ export default function SidebarLayout({ active, children }) {
         aria-label="Toggle dark and light theme"
       >
         <div style={styles.themeToggleLeft}>
-          {isDark ? (
-            <Sun size={17} strokeWidth={2} style={{ color: '#FCD34D' }} />
-          ) : (
-            <Moon size={17} strokeWidth={2} style={{ color: '#6D28D9' }} />
-          )}
+          <ThemeToggleIcon showSun={isDark} size={17} />
           <span style={styles.themeToggleText}>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
         </div>
         <span className="theme-toggle-badge" style={styles.themeToggleBadge}>

@@ -1,13 +1,30 @@
-import { createContext, useContext, useEffect, useState, useMemo } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 const ThemeContext = createContext({
-  theme: 'dark',
-  isDark: true,
+  theme: 'light',
+  isDark: false,
   toggleTheme: () => {},
   setTheme: () => {}
 });
 
 const THEME_STORAGE_KEY = 'cc_theme';
+
+function applyThemeToDOM(nextTheme) {
+  const root = document.documentElement;
+  root.setAttribute('data-theme', nextTheme);
+  if (nextTheme === 'light') {
+    root.classList.add('theme-light');
+    root.classList.remove('theme-dark');
+    document.body.classList.add('theme-light');
+    document.body.classList.remove('theme-dark');
+  } else {
+    root.classList.add('theme-dark');
+    root.classList.remove('theme-light');
+    document.body.classList.add('theme-dark');
+    document.body.classList.remove('theme-light');
+  }
+}
 
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(() => {
@@ -24,7 +41,7 @@ export function ThemeProvider({ children }) {
     } catch {
       // Ignore localStorage read errors (incognito mode, etc.)
     }
-    return 'dark';
+    return 'light';
   });
 
   useEffect(() => {
@@ -34,38 +51,85 @@ export function ThemeProvider({ children }) {
       // Ignore
     }
 
-    // Apply data-theme attribute and class to root elements
-    const root = document.documentElement;
-    root.setAttribute('data-theme', theme);
-    if (theme === 'light') {
-      root.classList.add('theme-light');
-      root.classList.remove('theme-dark');
-      document.body.classList.add('theme-light');
-      document.body.classList.remove('theme-dark');
-    } else {
-      root.classList.add('theme-dark');
-      root.classList.remove('theme-light');
-      document.body.classList.add('theme-dark');
-      document.body.classList.remove('theme-light');
-    }
+    applyThemeToDOM(theme);
   }, [theme]);
 
-  function setTheme(newTheme) {
+  const setTheme = useCallback((newTheme) => {
     if (newTheme === 'light' || newTheme === 'dark') {
       setThemeState(newTheme);
     }
-  }
+  }, []);
 
-  function toggleTheme() {
-    setThemeState(prev => (prev === 'light' ? 'dark' : 'light'));
-  }
+  const toggleTheme = useCallback((event) => {
+    const nextTheme = theme === 'light' ? 'dark' : 'light';
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (
+      typeof document === 'undefined' ||
+      typeof document.startViewTransition !== 'function' ||
+      prefersReducedMotion
+    ) {
+      setThemeState(nextTheme);
+      return;
+    }
+
+    let x = window.innerWidth / 2;
+    let y = window.innerHeight / 2;
+    if (event?.currentTarget && typeof event.currentTarget.getBoundingClientRect === 'function') {
+      const rect = event.currentTarget.getBoundingClientRect();
+      x = rect.left + rect.width / 2;
+      y = rect.top + rect.height / 2;
+    } else if (typeof event?.clientX === 'number' && typeof event?.clientY === 'number' && (event.clientX !== 0 || event.clientY !== 0)) {
+      x = event.clientX;
+      y = event.clientY;
+    }
+
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const root = document.documentElement;
+    const isToLight = nextTheme === 'light';
+    const iconEl = event?.currentTarget?.querySelector?.('.theme-icon-morph') || null;
+    if (iconEl) {
+      iconEl.style.viewTransitionName = 'theme-toggle-icon';
+    }
+
+    root.style.setProperty('--theme-x', `${x}px`);
+    root.style.setProperty('--theme-y', `${y}px`);
+    root.style.setProperty('--theme-r', `${endRadius}px`);
+    root.classList.add('theme-transitioning');
+    root.classList.add(isToLight ? 'theme-transition-to-light' : 'theme-transition-to-dark');
+
+    const transition = document.startViewTransition(() => {
+      flushSync(() => {
+        setThemeState(nextTheme);
+      });
+      applyThemeToDOM(nextTheme);
+    });
+
+    transition.finished.finally(() => {
+      root.classList.remove(
+        'theme-transitioning',
+        'theme-transition-to-light',
+        'theme-transition-to-dark'
+      );
+      if (iconEl) {
+        iconEl.style.viewTransitionName = '';
+      }
+    });
+  }, [theme]);
 
   const value = useMemo(() => ({
     theme,
     isDark: theme === 'dark',
     toggleTheme,
     setTheme
-  }), [theme]);
+  }), [theme, toggleTheme, setTheme]);
 
   return (
     <ThemeContext.Provider value={value}>

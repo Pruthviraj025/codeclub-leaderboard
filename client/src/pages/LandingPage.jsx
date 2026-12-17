@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
-import { Sun, Moon } from 'lucide-react';
 import { api, warmUpServer } from "../api";
 import { useAuth } from "../context/AuthContext";
 import { useTheme } from "../context/ThemeContext";
+import ThemeToggleIcon from '../components/ThemeToggleIcon';
 import GrainMass from '../components/GrainMass';
 import ccLogo from '../assets/cc-logo-white.png';
 import '../styles/LandingPage.css';
@@ -223,11 +223,7 @@ export default function LandingPage() {
         title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
         aria-label="Toggle dark and light theme"
       >
-        {isDark ? (
-          <Sun size={15} strokeWidth={2} style={{ color: '#FCD34D' }} />
-        ) : (
-          <Moon size={15} strokeWidth={2} style={{ color: '#4300FF' }} />
-        )}
+        <ThemeToggleIcon showSun={isDark} size={15} />
         <span>{isDark ? 'Light' : 'Dark'}</span>
       </button>
 
