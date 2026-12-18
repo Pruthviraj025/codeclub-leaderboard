@@ -251,6 +251,17 @@ const UserSchema = new mongoose.Schema({
         default: null
     },
 
+    tufUsername: {
+        type: String,
+        default: null,
+        trim: true
+    },
+
+    tufTotalSolved: {
+        type: Number,
+        default: null
+    },
+
     createdAt: {
         type: Date,
         default: Date.now

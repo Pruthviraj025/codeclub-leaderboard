@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Trophy, CalendarDays, BarChart3, Rocket, Shield, User, LogOut, Menu, X, MessageSquarePlus, MessageCircle, Sun, Moon } from 'lucide-react';
+import { Trophy, CalendarDays, BarChart3, Rocket, Shield, User, LogOut, Menu, X, MessageSquarePlus, MessageCircle, Sun, Moon, BookOpen } from 'lucide-react';
 import { getSessionUser, clearSession } from '../api';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
@@ -12,6 +12,7 @@ const NAV_ITEMS = [
   { key: 'contests', label: 'Contests', icon: CalendarDays, path: '/contests' },
   { key: 'hackathons', label: 'Hackathons', icon: Rocket, path: '/hackathons' },
   { key: 'analytics', label: 'Analytics', icon: BarChart3, path: '/analytics' },
+  { key: 'sheets', label: 'Sheets', icon: BookOpen, path: '/sheets' },
   { key: 'discuss', label: 'Discuss', icon: MessageCircle, path: '/discuss' }
 ];
 

@@ -14,76 +14,76 @@ const BORDER_EMPTY_LIGHT = "rgba(15, 23, 42, 0.1)";
 
 const PALETTES_DARK = {
     cf: {
-        light: { bg: "rgba(56, 189, 248, 0.4)", border: "rgba(56, 189, 248, 0.65)", glow: "#38BDF8" },
-        dark: { bg: "#38BDF8", border: "#0284C7", glow: "#38BDF8" },
-        darker: { bg: "#0284C7", border: "#7DD3FC", glow: "#0284C7" }
+        light: { bg: "rgba(37, 99, 235, 0.38)", border: "rgba(37, 99, 235, 0.6)", glow: "#2563EB" },
+        dark: { bg: "#2563EB", border: "#1D4ED8", glow: "#2563EB" },
+        darker: { bg: "#1D4ED8", border: "#60A5FA", glow: "#1D4ED8" }
     },
     lc: {
-        light: { bg: "rgba(251, 146, 60, 0.45)", border: "rgba(251, 146, 60, 0.7)", glow: "#FB923C" },
-        dark: { bg: "#FB923C", border: "#EA580C", glow: "#FB923C" },
-        darker: { bg: "#EA580C", border: "#FED7AA", glow: "#EA580C" }
+        light: { bg: "rgba(249, 115, 22, 0.38)", border: "rgba(249, 115, 22, 0.6)", glow: "#F97316" },
+        dark: { bg: "#F97316", border: "#EA580C", glow: "#F97316" },
+        darker: { bg: "#EA580C", border: "#FDBA74", glow: "#EA580C" }
     },
     cc: {
-        light: { bg: "rgba(192, 132, 252, 0.4)", border: "rgba(192, 132, 252, 0.65)", glow: "#C084FC" },
-        dark: { bg: "#C084FC", border: "#9333EA", glow: "#C084FC" },
-        darker: { bg: "#9333EA", border: "#E9D5FF", glow: "#9333EA" }
+        light: { bg: "rgba(154, 107, 76, 0.42)", border: "rgba(154, 107, 76, 0.65)", glow: "#9A6B4C" },
+        dark: { bg: "#9A6B4C", border: "#7C4D32", glow: "#9A6B4C" },
+        darker: { bg: "#7C4D32", border: "#C49A7C", glow: "#7C4D32" }
     },
     ac: {
-        light: { bg: "rgba(74, 222, 128, 0.4)", border: "rgba(74, 222, 128, 0.65)", glow: "#4ADE80" },
-        dark: { bg: "#4ADE80", border: "#16A34A", glow: "#4ADE80" },
-        darker: { bg: "#16A34A", border: "#BBF7D0", glow: "#16A34A" }
+        light: { bg: "rgba(156, 163, 175, 0.35)", border: "rgba(156, 163, 175, 0.58)", glow: "#9CA3AF" },
+        dark: { bg: "#9CA3AF", border: "#6B7280", glow: "#9CA3AF" },
+        darker: { bg: "#6B7280", border: "#D1D5DB", glow: "#6B7280" }
     },
     twoPlats: {
-        light: { bg: "rgba(94, 234, 212, 0.45)", border: "rgba(94, 234, 212, 0.7)", glow: "#5EEAD4" },
-        dark: { bg: "#2DD4BF", border: "#0D9488", glow: "#2DD4BF" },
-        darker: { bg: "#0D9488", border: "#5EEAD4", glow: "#0D9488" }
+        light: { bg: "rgba(46, 160, 67, 0.4)", border: "rgba(46, 160, 67, 0.62)", glow: "#2EA043" },
+        dark: { bg: "#2EA043", border: "#238636", glow: "#2EA043" },
+        darker: { bg: "#238636", border: "#56D364", glow: "#238636" }
     },
     threePlats: {
-        light: { bg: "rgba(52, 211, 153, 0.45)", border: "rgba(52, 211, 153, 0.7)", glow: "#34D399" },
-        dark: { bg: "#34D399", border: "#059669", glow: "#34D399" },
-        darker: { bg: "#059669", border: "#A7F3D0", glow: "#059669" }
+        light: { bg: "rgba(63, 185, 80, 0.42)", border: "rgba(63, 185, 80, 0.65)", glow: "#3FB950" },
+        dark: { bg: "#3FB950", border: "#2EA043", glow: "#3FB950" },
+        darker: { bg: "#238636", border: "#7EE787", glow: "#238636" }
     }
 };
 
 const PALETTES_LIGHT = {
     cf: {
-        light: { bg: "rgba(2, 132, 199, 0.28)", border: "rgba(2, 132, 199, 0.5)", glow: "#0284C7" },
-        dark: { bg: "#38BDF8", border: "#0284C7", glow: "#38BDF8" },
-        darker: { bg: "#0284C7", border: "#0369A1", glow: "#0284C7" }
+        light: { bg: "rgba(37, 99, 235, 0.24)", border: "rgba(37, 99, 235, 0.45)", glow: "#2563EB" },
+        dark: { bg: "#2563EB", border: "#1D4ED8", glow: "#2563EB" },
+        darker: { bg: "#1E40AF", border: "#1E3A8A", glow: "#1E40AF" }
     },
     lc: {
-        light: { bg: "rgba(234, 88, 12, 0.28)", border: "rgba(234, 88, 12, 0.5)", glow: "#EA580C" },
-        dark: { bg: "#FB923C", border: "#EA580C", glow: "#FB923C" },
-        darker: { bg: "#EA580C", border: "#C2410C", glow: "#EA580C" }
+        light: { bg: "rgba(234, 88, 12, 0.26)", border: "rgba(234, 88, 12, 0.48)", glow: "#EA580C" },
+        dark: { bg: "#F97316", border: "#EA580C", glow: "#F97316" },
+        darker: { bg: "#C2410C", border: "#9A3412", glow: "#C2410C" }
     },
     cc: {
-        light: { bg: "rgba(147, 51, 234, 0.26)", border: "rgba(147, 51, 234, 0.5)", glow: "#9333EA" },
-        dark: { bg: "#C084FC", border: "#9333EA", glow: "#C084FC" },
-        darker: { bg: "#9333EA", border: "#7E22CE", glow: "#9333EA" }
+        light: { bg: "rgba(124, 77, 50, 0.28)", border: "rgba(124, 77, 50, 0.5)", glow: "#7C4D32" },
+        dark: { bg: "#9A6B4C", border: "#7C4D32", glow: "#9A6B4C" },
+        darker: { bg: "#5C3722", border: "#452818", glow: "#5C3722" }
     },
     ac: {
-        light: { bg: "rgba(22, 163, 74, 0.28)", border: "rgba(22, 163, 74, 0.5)", glow: "#16A34A" },
-        dark: { bg: "#22C55E", border: "#16A34A", glow: "#22C55E" },
-        darker: { bg: "#16A34A", border: "#15803D", glow: "#16A34A" }
+        light: { bg: "rgba(107, 114, 128, 0.26)", border: "rgba(107, 114, 128, 0.48)", glow: "#6B7280" },
+        dark: { bg: "#9CA3AF", border: "#6B7280", glow: "#9CA3AF" },
+        darker: { bg: "#4B5563", border: "#374151", glow: "#4B5563" }
     },
     twoPlats: {
-        light: { bg: "rgba(13, 148, 136, 0.28)", border: "rgba(13, 148, 136, 0.5)", glow: "#0D9488" },
-        dark: { bg: "#2DD4BF", border: "#0D9488", glow: "#2DD4BF" },
-        darker: { bg: "#0D9488", border: "#0F766E", glow: "#0D9488" }
+        light: { bg: "rgba(46, 160, 67, 0.26)", border: "rgba(46, 160, 67, 0.48)", glow: "#2EA043" },
+        dark: { bg: "#2EA043", border: "#238636", glow: "#2EA043" },
+        darker: { bg: "#196C2E", border: "#114D20", glow: "#196C2E" }
     },
     threePlats: {
-        light: { bg: "rgba(16, 185, 129, 0.28)", border: "rgba(16, 185, 129, 0.5)", glow: "#10B981" },
-        dark: { bg: "#34D399", border: "#059669", glow: "#34D399" },
-        darker: { bg: "#059669", border: "#047857", glow: "#059669" }
+        light: { bg: "rgba(35, 134, 54, 0.3)", border: "rgba(35, 134, 54, 0.52)", glow: "#238636" },
+        dark: { bg: "#2EA043", border: "#238636", glow: "#2EA043" },
+        darker: { bg: "#196C2E", border: "#0F461C", glow: "#196C2E" }
     }
 };
 
-const COLOR_CF = "#7DD3FC";
-const COLOR_LC = "#FB923C";
-const COLOR_CC = "#D8B4FE";
-const COLOR_AC = "#4ADE80";
-const COLOR_2PLATS = "#5EEAD4";
-const COLOR_3PLATS = "#34D399";
+const COLOR_CF = "#2563EB";
+const COLOR_LC = "#F97316";
+const COLOR_CC = "#9A6B4C";
+const COLOR_AC = "#9CA3AF";
+const COLOR_2PLATS = "#2EA043";
+const COLOR_3PLATS = "#3FB950";
 
 function getShadeKey(count) {
     if (count <= 1) return "light";
@@ -120,10 +120,10 @@ export default function ProfileHeatmap({ activityMap = {}, userCreatedAt = null 
         const now = new Date();
         const currentYear = now.getFullYear();
 
-        let startYear = currentYear;
+        let startYear = Math.min(2023, currentYear);
         if (userCreatedAt) {
             const parsed = new Date(userCreatedAt).getFullYear();
-            if (parsed && !isNaN(parsed) && parsed <= currentYear) {
+            if (parsed && !isNaN(parsed) && parsed < startYear) {
                 startYear = parsed;
             }
         }
@@ -378,17 +378,24 @@ export default function ProfileHeatmap({ activityMap = {}, userCreatedAt = null 
 
         // Light for 1 question, Dark for 2 questions, Darker for 3+ questions
         const shade = getShadeKey(day.total);
+        const fireTile = day.total >= 3
+            ? {
+                bg: isDark ? "rgba(220, 38, 38, 0.85)" : "#EF4444",
+                border: isDark ? "rgba(248, 113, 113, 0.85)" : "#DC2626",
+                glow: "#EF4444"
+            }
+            : null;
 
         if (activeCount >= 3) {
             return {
-                ...PALETTES.threePlats[shade],
+                ...(fireTile || PALETTES.threePlats[shade]),
                 label: "3+ Platforms"
             };
         }
 
         if (activeCount === 2) {
             return {
-                ...PALETTES.twoPlats[shade],
+                ...(fireTile || PALETTES.twoPlats[shade]),
                 label: "2 Platforms"
             };
         }
@@ -396,25 +403,25 @@ export default function ProfileHeatmap({ activityMap = {}, userCreatedAt = null 
         // Exactly 1 platform
         if (hasCf) {
             return {
-                ...PALETTES.cf[shade],
+                ...(fireTile || PALETTES.cf[shade]),
                 label: "Codeforces"
             };
         }
         if (hasLc) {
             return {
-                ...PALETTES.lc[shade],
+                ...(fireTile || PALETTES.lc[shade]),
                 label: "LeetCode"
             };
         }
         if (hasCc) {
             return {
-                ...PALETTES.cc[shade],
+                ...(fireTile || PALETTES.cc[shade]),
                 label: "CodeChef"
             };
         }
         if (hasAc) {
             return {
-                ...PALETTES.ac[shade],
+                ...(fireTile || PALETTES.ac[shade]),
                 label: "AtCoder"
             };
         }
@@ -761,76 +768,6 @@ export default function ProfileHeatmap({ activityMap = {}, userCreatedAt = null 
                 </div>
             </div>
 
-            {/* Streak & Activity Information Bar */}
-            <div className="profile-heatmap-stats-bar">
-                {/* 1. Current Streak */}
-                <div className="profile-heatmap-stat-box stat-box-current-streak">
-                    <div style={styles.statBoxHeader}>
-                        <span style={{ ...styles.statBoxLabel, color: "var(--lc-color, #FB923C)" }}>CURRENT STREAK</span>
-                        <span style={{ fontSize: "14px" }}>🔥</span>
-                    </div>
-                    <div style={{ ...styles.statBoxValue, color: currentStreak > 0 ? "var(--lc-color, #FB923C)" : "var(--text-subtle, rgba(255, 255, 255, 0.45))" }}>
-                        {currentStreak} <span style={styles.statBoxUnit}>{currentStreak === 1 ? "day" : "days"}</span>
-                    </div>
-                    <div style={styles.statBoxCaption}>
-                        {currentStreak > 0 ? formatRangeText(currentStreakStart, currentStreakEnd) : "No active streak"}
-                    </div>
-                </div>
-
-                {/* 2. Longest Streak */}
-                <div className="profile-heatmap-stat-box stat-box-longest-streak">
-                    <div style={styles.statBoxHeader}>
-                        <span style={{ ...styles.statBoxLabel, color: "var(--accent-gold, #FCD34D)" }}>LONGEST STREAK</span>
-                        <span style={{ fontSize: "14px" }}>⚡</span>
-                    </div>
-                    <div style={{ ...styles.statBoxValue, color: longestStreak > 0 ? "var(--accent-gold, #FCD34D)" : "var(--text-subtle, rgba(255, 255, 255, 0.45))" }}>
-                        {longestStreak} <span style={styles.statBoxUnit}>{longestStreak === 1 ? "day" : "days"}</span>
-                    </div>
-                    <div style={styles.statBoxCaption}>
-                        {longestStreak > 0 ? formatRangeText(longestStreakStart, longestStreakEnd) : "No streak in range"}
-                    </div>
-                </div>
-
-                {/* 3. Active Days */}
-                <div className="profile-heatmap-stat-box stat-box-active-days">
-                    <div style={styles.statBoxHeader}>
-                        <span style={{ ...styles.statBoxLabel, color: "var(--accent-green, #5EEAD4)" }}>ACTIVE DAYS</span>
-                        <span style={{ fontSize: "14px" }}>📅</span>
-                    </div>
-                    <div style={{ ...styles.statBoxValue, color: activeDays > 0 ? "var(--accent-green, #5EEAD4)" : "var(--text-subtle, rgba(255, 255, 255, 0.45))" }}>
-                        {activeDays} <span style={styles.statBoxUnit}>{activeDays === 1 ? "day" : "days"}</span>
-                    </div>
-                    <div style={styles.statBoxCaption}>
-                        {totalDaysInRange > 0 ? `${activeDays} of ${totalDaysInRange} days (${Math.round((activeDays / totalDaysInRange) * 100)}%)` : "Days with submissions"}
-                    </div>
-                </div>
-
-                {/* 4. Solves Breakdown */}
-                <div className="profile-heatmap-stat-box stat-box-solves">
-                    <div style={styles.statBoxHeader}>
-                        <span style={{ ...styles.statBoxLabel, color: "var(--cc-color, #D8B4FE)" }}>PLATFORM SOLVES</span>
-                        <span style={{ fontSize: "14px" }}>🎯</span>
-                    </div>
-                    <div style={{ ...styles.statBoxValue, color: "var(--text, #FFFFFF)" }}>
-                        {totalSolves} <span style={styles.statBoxUnit}>{totalSolves === 1 ? "solve" : "solves"}</span>
-                    </div>
-                    <div style={styles.statBoxPlatformPills}>
-                        <span className="profile-stat-platform-pill" style={{ ...styles.statPlatformPill, color: COLOR_CF, borderColor: "var(--cf-border, rgba(56, 189, 248, 0.3))" }}>
-                            CF {platformTotals.cf}
-                        </span>
-                        <span className="profile-stat-platform-pill" style={{ ...styles.statPlatformPill, color: COLOR_LC, borderColor: "var(--lc-border, rgba(251, 146, 60, 0.3))" }}>
-                            LC {platformTotals.lc}
-                        </span>
-                        <span className="profile-stat-platform-pill" style={{ ...styles.statPlatformPill, color: COLOR_CC, borderColor: "var(--cc-border, rgba(192, 132, 252, 0.3))" }}>
-                            CC {platformTotals.cc}
-                        </span>
-                        <span className="profile-stat-platform-pill" style={{ ...styles.statPlatformPill, color: COLOR_AC, borderColor: "var(--ac-border, rgba(74, 222, 128, 0.3))" }}>
-                            AC {platformTotals.ac}
-                        </span>
-                    </div>
-                </div>
-            </div>
-
             {/* Mobile Swipe Cue */}
             <div className="profile-heatmap-mobile-cue">
                 <span>◀ swipe to view full year ▶</span>
@@ -845,7 +782,7 @@ export default function ProfileHeatmap({ activityMap = {}, userCreatedAt = null 
                 <div style={styles.gridContainer}>
                     {/* Month labels along the top */}
                     <div style={styles.monthRow}>
-                        <div style={{ width: "22px", flexShrink: 0 }} /> {/* spacer for weekday labels */}
+                        <div style={{ width: "24px", flexShrink: 0 }} /> {/* spacer for weekday labels */}
                         <div style={styles.monthLabelsTrack}>
                             {weeks.map((_, wIdx) => {
                                 const m = monthLabels.find((item) => item.colIndex === wIdx);
@@ -885,14 +822,18 @@ export default function ProfileHeatmap({ activityMap = {}, userCreatedAt = null 
                                         return (
                                             <div
                                                 key={dIdx}
-                                                className="profile-cell-interactive"
+                                                className={`profile-cell-interactive${day.total >= 3 ? " heatmap-fire-cell" : ""}`}
                                                 style={{
                                                     ...styles.cell,
                                                     background: meta.bg,
                                                     border: `1px solid ${meta.border}`,
                                                     transform: isHovered ? "scale(1.4)" : "scale(1)",
                                                     zIndex: isHovered ? 10 : 1,
-                                                    boxShadow: isHovered ? `0 0 10px ${meta.glow || meta.bg}` : "none"
+                                                    ...(isHovered
+                                                        ? { boxShadow: `0 0 10px ${meta.glow || meta.bg}` }
+                                                        : day.total >= 3
+                                                            ? { animationDelay: `${((wIdx * 5 + dIdx) % 6) * -0.3}s` }
+                                                            : { boxShadow: "none" })
                                                 }}
                                                 onClick={(e) => {
                                                     e.stopPropagation();
@@ -922,7 +863,35 @@ export default function ProfileHeatmap({ activityMap = {}, userCreatedAt = null 
                                                         setHoveredCell(null);
                                                     }
                                                 }}
-                                            />
+                                            >
+                                                {day.total >= 3 && (
+                                                    <div className="real-fire" aria-hidden="true">
+                                                        <span
+                                                            className="real-fire-left"
+                                                            style={{ animationDelay: `${((wIdx * 3 + dIdx) % 5) * -0.14}s` }}
+                                                        />
+                                                        <span
+                                                            className="real-fire-right"
+                                                            style={{ animationDelay: `${((wIdx * 5 + dIdx) % 4) * -0.18}s` }}
+                                                        />
+                                                        <span
+                                                            className="real-fire-outer"
+                                                            style={{ animationDelay: `${((wIdx * 7 + dIdx) % 6) * -0.13}s` }}
+                                                        />
+                                                        <span
+                                                            className="real-fire-core"
+                                                            style={{ animationDelay: `${((wIdx + dIdx) % 4) * -0.15}s` }}
+                                                        />
+                                                        <span
+                                                            className="real-fire-ember"
+                                                            style={{
+                                                                "--ember-dx": (wIdx + dIdx) % 2 === 0 ? "2px" : "-2px",
+                                                                animationDelay: `${((wIdx * 2 + dIdx) % 5) * -0.23}s`
+                                                            }}
+                                                        />
+                                                    </div>
+                                                )}
+                                            </div>
                                         );
                                     })}
                                 </div>
@@ -936,23 +905,23 @@ export default function ProfileHeatmap({ activityMap = {}, userCreatedAt = null 
             <div style={styles.legendRow}>
                 <div style={styles.legendPlatforms}>
                     <div className="profile-legend-item" style={styles.legendItem}>
-                        <span style={{ ...styles.legendDot, background: "#38BDF8", border: "1px solid #0284C7" }} />
+                        <span style={{ ...styles.legendDot, background: PALETTES.cf.dark.bg, border: `1px solid ${PALETTES.cf.dark.border}` }} />
                         <span style={styles.legendText}>Codeforces</span>
                     </div>
                     <div className="profile-legend-item" style={styles.legendItem}>
-                        <span style={{ ...styles.legendDot, background: "#FB923C", border: "1px solid #EA580C" }} />
+                        <span style={{ ...styles.legendDot, background: PALETTES.lc.dark.bg, border: `1px solid ${PALETTES.lc.dark.border}` }} />
                         <span style={styles.legendText}>LeetCode</span>
                     </div>
                     <div className="profile-legend-item" style={styles.legendItem}>
-                        <span style={{ ...styles.legendDot, background: "#C084FC", border: "1px solid #9333EA" }} />
+                        <span style={{ ...styles.legendDot, background: PALETTES.cc.dark.bg, border: `1px solid ${PALETTES.cc.dark.border}` }} />
                         <span style={styles.legendText}>CodeChef</span>
                     </div>
                     <div className="profile-legend-item" style={styles.legendItem}>
-                        <span style={{ ...styles.legendDot, background: "#4ADE80", border: "1px solid #16A34A" }} />
+                        <span style={{ ...styles.legendDot, background: PALETTES.ac.dark.bg, border: `1px solid ${PALETTES.ac.dark.border}` }} />
                         <span style={styles.legendText}>AtCoder</span>
                     </div>
                     <div className="profile-legend-item" style={styles.legendItem}>
-                        <span style={{ ...styles.legendDot, background: "#2DD4BF", border: "1px solid #0D9488" }} />
+                        <span style={{ ...styles.legendDot, background: PALETTES.twoPlats.dark.bg, border: `1px solid ${PALETTES.twoPlats.dark.border}` }} />
                         <span style={styles.legendText}>Multi-Platform</span>
                     </div>
                 </div>
@@ -1178,17 +1147,17 @@ const styles = {
     monthRow: {
         display: "flex",
         alignItems: "center",
-        gap: "6px",
+        gap: "8px",
         height: "18px",
         position: "relative"
     },
     monthLabelsTrack: {
         display: "flex",
-        gap: "2.5px",
+        gap: "3.5px",
         height: "18px"
     },
     monthLabelSlot: {
-        width: "11px",
+        width: "15px",
         flexShrink: 0,
         position: "relative",
         height: "18px"
@@ -1204,36 +1173,39 @@ const styles = {
     },
     bodyRow: {
         display: "flex",
-        gap: "6px"
+        gap: "8px"
     },
     weekdayCol: {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        width: "22px",
-        height: "92px",
+        width: "24px",
+        height: "126px",
         paddingTop: "1px"
     },
     weekdayLabel: {
         fontSize: "11px",
         color: "var(--text-dim, rgba(255, 255, 255, 0.55))",
-        lineHeight: "11px",
+        lineHeight: "15px",
         fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         userSelect: "none"
     },
     weeksTrack: {
         display: "flex",
-        gap: "2.5px"
+        gap: "3.5px"
     },
     weekColumn: {
         display: "flex",
         flexDirection: "column",
-        gap: "2.5px"
+        gap: "3.5px"
     },
     cell: {
-        width: "11px",
-        height: "11px",
-        borderRadius: "2.5px",
+        width: "15px",
+        height: "15px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        borderRadius: "3.5px",
         cursor: "pointer",
         transition: "transform 0.12s ease, box-shadow 0.12s ease"
     },

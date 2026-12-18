@@ -3,6 +3,8 @@ const mongoose = require('mongoose');
 const { requireAuth } = require('../middleware/auth');
 const User = require('../models/User');
 const ScoredSubmission = require('../models/ScoredSubmission');
+const { getLifetimeHeatmap } = require('../services/lifetimeHeatmapService');
+const SheetProgress = require('../models/SheetProgress');
 
 const router = express.Router();
 
@@ -163,27 +165,28 @@ router.get('/:userId', requireAuth, async (req, res) => {
 
     const tz = safeTimezone(req.query.tz);
 
-    const heatmapAgg = await ScoredSubmission.aggregate([
-      {
-        $match: {
-          userId: new mongoose.Types.ObjectId(user._id)
+    const [heatmapAgg, lifetimeResults] = await Promise.all([
+      ScoredSubmission.aggregate([
+        {
+          $match: {
+            userId: new mongoose.Types.ObjectId(user._id)
+          }
+        },
+        {
+          $group: {
+            _id: {
+              date: { $dateToString: { format: "%Y-%m-%d", date: "$solvedAt", timezone: tz } },
+              platform: "$platform"
+            },
+            count: { $sum: 1 }
+          }
         }
-      },
-      {
-        $group: {
-          _id: {
-            date: { $dateToString: { format: "%Y-%m-%d", date: "$solvedAt", timezone: tz } },
-            platform: "$platform"
-          },
-          count: { $sum: 1 }
-        }
-      }
+      ]),
+      getLifetimeHeatmap(user, tz)
     ]);
 
     const activityMap = {};
-    for (const row of heatmapAgg) {
-      const d = row._id.date;
-      const plat = row._id.platform || 'codeforces';
+    const ensureDay = (d) => {
       if (!activityMap[d]) {
         activityMap[d] = {
           total: 0,
@@ -194,11 +197,33 @@ router.get('/:userId', requireAuth, async (req, res) => {
           platforms: []
         };
       }
-      activityMap[d][plat] = (activityMap[d][plat] || 0) + row.count;
-      activityMap[d].total += row.count;
-      if (!activityMap[d].platforms.includes(plat)) {
-        activityMap[d].platforms.push(plat);
+      return activityMap[d];
+    };
+
+    for (const row of heatmapAgg) {
+      const d = row._id.date;
+      const plat = row._id.platform || 'codeforces';
+      const entry = ensureDay(d);
+      entry[plat] = Math.max(entry[plat] || 0, row.count);
+    }
+
+    for (const { platform: plat, counts } of lifetimeResults) {
+      for (const [d, count] of Object.entries(counts || {})) {
+        if (!count || count <= 0) continue;
+        const entry = ensureDay(d);
+        entry[plat] = Math.max(entry[plat] || 0, count);
       }
+    }
+
+    for (const entry of Object.values(activityMap)) {
+      entry.total =
+        (entry.codeforces || 0) +
+        (entry.leetcode || 0) +
+        (entry.codechef || 0) +
+        (entry.atcoder || 0);
+      entry.platforms = ['codeforces', 'leetcode', 'codechef', 'atcoder'].filter(
+        (p) => (entry[p] || 0) > 0
+      );
     }
 
     const profile = {

@@ -112,139 +112,46 @@ export default function HackathonsPage() {
       <div style={styles.container}>
         <div style={styles.headerRow} className="hackathons-header-row">
           <div>
-            <div style={styles.eyebrow}>
-              <Sparkles size={13} style={{ marginRight: '6px', color: '#5EEAD4' }} />
-              UNSTOP · DEVFOLIO · HACKEREARTH
-            </div>
             <h1 style={styles.title}>Hackathons &amp; Builds</h1>
-            <p style={styles.subtitle}>
-              Discover live hackathons, build innovative projects, win prizes, and boost your developer rank across top global platforms.
-            </p>
           </div>
 
-          <button
-            style={styles.refreshBtn}
-            onClick={fetchHackathons}
-            disabled={loading}
-            title="Refresh Hackathons"
-          >
-            <RefreshCw size={14} className={loading ? 'spin' : ''} />
-            {loading ? 'Fetching...' : 'Refresh'}
-          </button>
-        </div>
+          <div style={styles.headerControls}>
+            <button
+              style={styles.refreshBtn}
+              onClick={fetchHackathons}
+              disabled={loading}
+              title="Refresh Hackathons"
+            >
+              <RefreshCw size={14} className={loading ? 'spin' : ''} />
+              {loading ? 'Fetching...' : 'Refresh'}
+            </button>
 
-        <div style={styles.statsRow} className="mobile-grid-2">
-          <div
-            style={{
-              ...styles.statCard,
-              borderColor: platform === 'all' ? '#5EEAD4' : 'rgba(255, 255, 255, 0.08)',
-              boxShadow: platform === 'all'
-                ? '0 12px 30px rgba(0, 0, 0, 0.55), 0 0 16px rgba(94, 234, 212, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
-                : '0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
-              cursor: 'pointer'
-            }}
-            onClick={() => setPlatform('all')}
-          >
-            <div style={{ ...styles.statIconWrapper, background: 'rgba(94, 234, 212, 0.12)', color: '#5EEAD4' }}>
-              <Rocket size={18} />
-            </div>
-            <div>
-              <div style={styles.statValue}>{loading ? '-' : stats.total}</div>
-              <div style={styles.statLabel}>Active Builds</div>
-            </div>
-          </div>
-
-          <div
-            style={{
-              ...styles.statCard,
-              borderColor: platform === 'unstop' ? '#38BDF8' : 'rgba(255, 255, 255, 0.08)',
-              boxShadow: platform === 'unstop'
-                ? '0 12px 30px rgba(0, 0, 0, 0.55), 0 0 16px rgba(56, 189, 248, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
-                : '0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
-              cursor: 'pointer'
-            }}
-            onClick={() => setPlatform(platform === 'unstop' ? 'all' : 'unstop')}
-          >
-            <div style={{ ...styles.statIconWrapper, background: 'rgba(56, 189, 248, 0.12)', color: '#38BDF8' }}>
-              <Layers size={18} />
-            </div>
-            <div>
-              <div style={styles.statValue}>{loading ? '-' : stats.unstopCount}</div>
-              <div style={styles.statLabel}>Unstop</div>
-            </div>
-          </div>
-
-          <div
-            style={{
-              ...styles.statCard,
-              borderColor: platform === 'devfolio' ? '#60A5FA' : 'rgba(255, 255, 255, 0.08)',
-              boxShadow: platform === 'devfolio'
-                ? '0 12px 30px rgba(0, 0, 0, 0.55), 0 0 16px rgba(96, 165, 250, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
-                : '0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
-              cursor: 'pointer'
-            }}
-            onClick={() => setPlatform(platform === 'devfolio' ? 'all' : 'devfolio')}
-          >
-            <div style={{ ...styles.statIconWrapper, background: 'rgba(96, 165, 250, 0.12)', color: '#60A5FA' }}>
-              <CheckCircle2 size={18} />
-            </div>
-            <div>
-              <div style={styles.statValue}>{loading ? '-' : stats.devfolioCount}</div>
-              <div style={styles.statLabel}>Devfolio</div>
-            </div>
-          </div>
-
-          <div
-            style={{
-              ...styles.statCard,
-              borderColor: platform === 'hackerearth' ? '#C084FC' : 'rgba(255, 255, 255, 0.08)',
-              boxShadow: platform === 'hackerearth'
-                ? '0 12px 30px rgba(0, 0, 0, 0.55), 0 0 16px rgba(192, 132, 252, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
-                : '0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
-              cursor: 'pointer'
-            }}
-            onClick={() => setPlatform(platform === 'hackerearth' ? 'all' : 'hackerearth')}
-          >
-            <div style={{ ...styles.statIconWrapper, background: 'rgba(192, 132, 252, 0.12)', color: '#C084FC' }}>
-              <Code2 size={18} />
-            </div>
-            <div>
-              <div style={styles.statValue}>{loading ? '-' : stats.hackerEarthCount}</div>
-              <div style={styles.statLabel}>HackerEarth</div>
+            <div style={styles.platformPickerWrap}>
+              <span style={styles.platformPickerLabel}>PLATFORM</span>
+              <select
+                value={platform}
+                onChange={e => setPlatform(e.target.value)}
+                style={styles.platformSelect}
+                aria-label="Select hackathon platform"
+              >
+                <option value="all" style={styles.selectOption}>
+                  All Platforms ({loading ? '-' : stats.total})
+                </option>
+                <option value="unstop" style={styles.selectOption}>
+                  Unstop ({loading ? '-' : stats.unstopCount})
+                </option>
+                <option value="devfolio" style={styles.selectOption}>
+                  Devfolio ({loading ? '-' : stats.devfolioCount})
+                </option>
+                <option value="hackerearth" style={styles.selectOption}>
+                  HackerEarth ({loading ? '-' : stats.hackerEarthCount})
+                </option>
+              </select>
             </div>
           </div>
         </div>
 
         <div style={styles.controlsBar} className="mobile-stack">
-          <div style={styles.tabsContainer} className="scroll-x-touch mobile-full-width">
-            <button
-              style={{ ...styles.tab, ...(platform === 'all' ? styles.tabActive : {}) }}
-              onClick={() => setPlatform('all')}
-            >
-              All Platforms
-            </button>
-            <button
-              style={{ ...styles.tab, ...(platform === 'unstop' ? styles.tabActiveUnstop : {}) }}
-              onClick={() => setPlatform('unstop')}
-            >
-              <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#38BDF8', marginRight: '6px' }}></span>
-              Unstop
-            </button>
-            <button
-              style={{ ...styles.tab, ...(platform === 'devfolio' ? styles.tabActiveDevfolio : {}) }}
-              onClick={() => setPlatform('devfolio')}
-            >
-              <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#60A5FA', marginRight: '6px' }}></span>
-              Devfolio
-            </button>
-            <button
-              style={{ ...styles.tab, ...(platform === 'hackerearth' ? styles.tabActiveHackerEarth : {}) }}
-              onClick={() => setPlatform('hackerearth')}
-            >
-              <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#C084FC', marginRight: '6px' }}></span>
-              HackerEarth
-            </button>
-          </div>
 
           <div style={styles.searchAndFilters} className="mobile-stack">
             <div style={styles.searchWrapper} className="mobile-full-width">
@@ -366,25 +273,6 @@ export default function HackathonsPage() {
                     >
                       {platformLabel}
                     </div>
-
-                    <div
-                      style={{
-                        ...styles.modeBadge,
-                        background: modeBg,
-                        color: modeColor,
-                        borderColor: modeBorder
-                      }}
-                    >
-                      {isOnline ? (
-                        <>
-                          <Globe size={11} style={{ marginRight: '4px' }} /> Online
-                        </>
-                      ) : (
-                        <>
-                          <MapPin size={11} style={{ marginRight: '4px' }} /> In-Person
-                        </>
-                      )}
-                    </div>
                   </div>
 
                   <div style={styles.cardBody}>
@@ -476,10 +364,46 @@ const styles = {
   headerRow: {
     display: 'flex',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: '26px',
+    alignItems: 'flex-end',
+    marginBottom: '22px',
     gap: '16px',
     flexWrap: 'wrap'
+  },
+  headerControls: {
+    display: 'flex',
+    alignItems: 'flex-end',
+    gap: '10px',
+    flexWrap: 'nowrap',
+    flexShrink: 0
+  },
+  platformPickerWrap: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '6px',
+    minWidth: '210px'
+  },
+  platformPickerLabel: {
+    fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    fontSize: '11px',
+    fontWeight: 600,
+    letterSpacing: '1.6px',
+    color: 'var(--text-dim, rgba(255, 255, 255, 0.55))'
+  },
+  platformSelect: {
+    background: 'var(--input-bg, rgba(10, 13, 19, 0.85))',
+    color: 'var(--input-text, #FFFFFF)',
+    border: '1px solid var(--input-border, rgba(255, 255, 255, 0.14))',
+    borderRadius: '10px',
+    padding: '9px 14px',
+    fontSize: '13.5px',
+    fontWeight: 600,
+    fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    outline: 'none',
+    cursor: 'pointer'
+  },
+  selectOption: {
+    background: 'var(--dropdown-bg, #0C1017)',
+    color: 'var(--text, #FFFFFF)'
   },
   eyebrow: {
     display: 'flex',
@@ -640,13 +564,12 @@ const styles = {
     gap: '10px',
     flexWrap: 'wrap',
     flex: 1,
-    justifyContent: 'flex-end'
+    justifyContent: 'space-between'
   },
   searchWrapper: {
     position: 'relative',
-    minWidth: '200px',
-    flex: 1,
-    maxWidth: '360px'
+    minWidth: '240px',
+    flex: 1
   },
   searchIcon: {
     position: 'absolute',

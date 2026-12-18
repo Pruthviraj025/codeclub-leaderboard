@@ -110,7 +110,12 @@ export const api = {
     hackathons: (params = {}) => {
         const query = new URLSearchParams(params).toString();
         return request(`/hackathons${query ? `?${query}` : ''}`);
-    }
+    },
+    sheetsProgress: () => request("/sheets/progress"),
+    sheetsSync: () => request("/sheets/sync", { method: "POST" }),
+    sheetsToggle: (sheetId, problemId, solved) => request("/sheets/toggle", { method: "POST", body: JSON.stringify({ sheetId, problemId, solved }) }),
+    sheetsImportLc: slugs => request("/sheets/import-lc", { method: "POST", body: JSON.stringify({ slugs }) }),
+    sheetsConnectTuf: tufUsername => request("/sheets/tuf", { method: "POST", body: JSON.stringify({ tufUsername }) })
 };
 
 export function saveSession(token, user, rememberMe = true) {
