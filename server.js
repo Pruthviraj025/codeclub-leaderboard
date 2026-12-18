@@ -18,6 +18,7 @@ const contestsRoutes = require('./routes/contests');
 const suggestionsRoutes = require('./routes/suggestions');
 const hackathonsRoutes = require('./routes/hackathons');
 const discussRoutes = require('./routes/discuss');
+const sheetsRoutes = require('./routes/sheets');
 const { startLeaderboardSync } = require('./jobs/leaderboardSync');
 
 const app = express();
@@ -37,6 +38,7 @@ app.use('/api/contests', contestsRoutes);
 app.use('/api/suggestions', suggestionsRoutes);
 app.use('/api/hackathons', hackathonsRoutes);
 app.use('/api/discuss', discussRoutes);
+app.use('/api/sheets', sheetsRoutes);
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
 const PORT = process.env.PORT || 5000;

@@ -30,6 +30,28 @@ function AtCoderIcon({ size = 18, color = '#4ADE80', style = {} }) {
   );
 }
 
+function limitGroupedContests(grouped = {}, maxFinishedPerGroup = 3) {
+  const filteredGrouped = {};
+  let count = 0;
+
+  for (const [key, list] of Object.entries(grouped)) {
+    if (!Array.isArray(list)) continue;
+
+    const active = list.filter(c => c.phase === 'BEFORE' || c.phase === 'CODING');
+    const finished = list
+      .filter(c => c.phase !== 'BEFORE' && c.phase !== 'CODING')
+      .sort((a, b) => (b.startTimeSeconds || 0) - (a.startTimeSeconds || 0))
+      .slice(0, maxFinishedPerGroup);
+
+    const kept = [...active, ...finished];
+    if (kept.length > 0) {
+      filteredGrouped[key] = kept;
+      count += kept.length;
+    }
+  }
+  return { grouped: filteredGrouped, count };
+}
+
 export default function ContestsPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -60,11 +82,23 @@ export default function ContestsPage() {
 
   if (!user) return null;
 
-  const cfGrouped = data?.codeforces?.grouped || {};
-  const lcGrouped = data?.leetcode?.grouped || {};
-  const ccGrouped = data?.codechef?.grouped || {};
-  const acGrouped = data?.atcoder?.grouped || {};
-  const stats = data?.stats || { totalCount: 0, cfCount: 0, lcCount: 0, ccCount: 0, acCount: 0, upcomingCount: 0, liveCount: 0 };
+  const cfLimited = limitGroupedContests(data?.codeforces?.grouped);
+  const lcLimited = limitGroupedContests(data?.leetcode?.grouped);
+  const ccLimited = limitGroupedContests(data?.codechef?.grouped);
+  const acLimited = limitGroupedContests(data?.atcoder?.grouped);
+
+  const cfGrouped = cfLimited.grouped;
+  const lcGrouped = lcLimited.grouped;
+  const ccGrouped = ccLimited.grouped;
+  const acGrouped = acLimited.grouped;
+  const stats = {
+    ...(data?.stats || { upcomingCount: 0, liveCount: 0 }),
+    cfCount: cfLimited.count,
+    lcCount: lcLimited.count,
+    ccCount: ccLimited.count,
+    acCount: acLimited.count,
+    totalCount: cfLimited.count + lcLimited.count + ccLimited.count + acLimited.count
+  };
 
   const cfDivisions = CF_DIVISION_ORDER.filter(d => cfGrouped[d]?.length);
   const lcCategories = LC_CATEGORY_ORDER.filter(c => lcGrouped[c]?.length);
@@ -96,172 +130,49 @@ export default function ContestsPage() {
       <div style={styles.container}>
         <div style={styles.headerRow} className="contests-header-row">
           <div>
-            <div style={styles.eyebrow}>
-              <Sparkles size={13} style={{ marginRight: '6px', color: '#5EEAD4' }} />
-              CODEFORCES, LEETCODE, CODECHEF &amp; ATCODER CONTESTS
-            </div>
             <h1 style={styles.title}>Contests &amp; Competitions</h1>
-            <p style={styles.subtitle}>
-              Track upcoming and live programming contests across Codeforces, LeetCode, CodeChef, and AtCoder. Never miss a round!
-            </p>
           </div>
 
-          <button
-            style={styles.refreshBtn}
-            onClick={fetchContests}
-            disabled={loading}
-            title="Refresh Contests"
-          >
-            <RefreshCw size={14} className={loading ? 'spin' : ''} />
-            {loading ? 'Fetching...' : 'Refresh'}
-          </button>
-        </div>
+          <div style={styles.headerControls}>
+            <button
+              style={styles.refreshBtn}
+              onClick={fetchContests}
+              disabled={loading}
+              title="Refresh Contests"
+            >
+              <RefreshCw size={14} className={loading ? 'spin' : ''} />
+              {loading ? 'Fetching...' : 'Refresh'}
+            </button>
 
-        <div style={styles.statsRow} className="mobile-grid-2">
-          <div
-            style={{
-              ...styles.statCard,
-              borderColor: platform === 'all' ? '#5EEAD4' : 'rgba(255, 255, 255, 0.08)',
-              boxShadow: platform === 'all'
-                ? '0 12px 30px rgba(0, 0, 0, 0.55), 0 0 16px rgba(94, 234, 212, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
-                : '0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
-              cursor: 'pointer'
-            }}
-            onClick={() => setPlatform('all')}
-          >
-            <div style={{ ...styles.statIconWrapper, background: 'rgba(94, 234, 212, 0.12)', color: '#5EEAD4' }}>
-              <CalendarDays size={18} />
-            </div>
-            <div>
-              <div style={styles.statValue}>{loading ? '-' : stats.totalCount}</div>
-              <div style={styles.statLabel}>Total Contests</div>
-            </div>
-          </div>
-
-          <div
-            style={{
-              ...styles.statCard,
-              borderColor: platform === 'codeforces' ? '#7DD3FC' : 'rgba(255, 255, 255, 0.08)',
-              boxShadow: platform === 'codeforces'
-                ? '0 12px 30px rgba(0, 0, 0, 0.55), 0 0 16px rgba(125, 211, 252, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
-                : '0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
-              cursor: 'pointer'
-            }}
-            onClick={() => setPlatform(platform === 'codeforces' ? 'all' : 'codeforces')}
-          >
-            <div style={{ ...styles.statIconWrapper, background: 'rgba(99, 223, 255, 0.12)', color: '#7DD3FC' }}>
-              <Trophy size={18} />
-            </div>
-            <div>
-              <div style={styles.statValue}>{loading ? '-' : stats.cfCount}</div>
-              <div style={styles.statLabel}>Codeforces</div>
-            </div>
-          </div>
-
-          <div
-            style={{
-              ...styles.statCard,
-              borderColor: platform === 'leetcode' ? '#FCD34D' : 'rgba(255, 255, 255, 0.08)',
-              boxShadow: platform === 'leetcode'
-                ? '0 12px 30px rgba(0, 0, 0, 0.55), 0 0 16px rgba(252, 211, 77, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
-                : '0 12px 30px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
-              cursor: 'pointer'
-            }}
-            onClick={() => setPlatform(platform === 'leetcode' ? 'all' : 'leetcode')}
-          >
-            <div style={{ ...styles.statIconWrapper, background: 'rgba(252, 211, 77, 0.12)', color: '#FCD34D' }}>
-              <Flame size={18} />
-            </div>
-            <div>
-              <div style={styles.statValue}>{loading ? '-' : stats.lcCount}</div>
-              <div style={styles.statLabel}>LeetCode</div>
-            </div>
-          </div>
-
-          <div
-            style={{
-              ...styles.statCard,
-              borderColor: platform === 'codechef' ? '#D48843' : 'var(--border)',
-              cursor: 'pointer'
-            }}
-            onClick={() => setPlatform(platform === 'codechef' ? 'all' : 'codechef')}
-          >
-            <div style={{ ...styles.statIconWrapper, background: 'rgba(212, 136, 67, 0.15)', color: '#D48843' }}>
-              <CodeChefIcon size={18} />
-            </div>
-            <div>
-              <div style={styles.statValue}>{loading ? '-' : stats.ccCount || 0}</div>
-              <div style={styles.statLabel}>CodeChef</div>
-            </div>
-          </div>
-
-          <div
-            style={{
-              ...styles.statCard,
-              borderColor: platform === 'atcoder' ? '#4ADE80' : 'var(--border)',
-              cursor: 'pointer'
-            }}
-            onClick={() => setPlatform(platform === 'atcoder' ? 'all' : 'atcoder')}
-          >
-            <div style={{ ...styles.statIconWrapper, background: 'rgba(74, 222, 128, 0.15)', color: '#4ADE80' }}>
-              <AtCoderIcon size={18} />
-            </div>
-            <div>
-              <div style={styles.statValue}>{loading ? '-' : stats.acCount || 0}</div>
-              <div style={styles.statLabel}>AtCoder</div>
-            </div>
-          </div>
-
-          <div style={styles.statCard}>
-            <div style={{ ...styles.statIconWrapper, background: 'rgba(216, 180, 254, 0.12)', color: '#D8B4FE' }}>
-              <Clock size={18} />
-            </div>
-            <div>
-              <div style={styles.statValue}>
-                {loading ? '-' : `${stats.upcomingCount} Up / ${stats.liveCount} Live`}
-              </div>
-              <div style={styles.statLabel}>Active Contests</div>
+            <div style={styles.platformPickerWrap}>
+              <span style={styles.platformPickerLabel}>PLATFORM</span>
+              <select
+                value={platform}
+                onChange={e => setPlatform(e.target.value)}
+                style={styles.platformSelect}
+                aria-label="Select contest platform"
+              >
+                <option value="all" style={styles.selectOption}>
+                  All Platforms ({loading ? '-' : stats.totalCount})
+                </option>
+                <option value="codeforces" style={styles.selectOption}>
+                  Codeforces ({loading ? '-' : stats.cfCount})
+                </option>
+                <option value="leetcode" style={styles.selectOption}>
+                  LeetCode ({loading ? '-' : stats.lcCount})
+                </option>
+                <option value="codechef" style={styles.selectOption}>
+                  CodeChef ({loading ? '-' : stats.ccCount || 0})
+                </option>
+                <option value="atcoder" style={styles.selectOption}>
+                  AtCoder ({loading ? '-' : stats.acCount || 0})
+                </option>
+              </select>
             </div>
           </div>
         </div>
 
         <div style={styles.controlsBar} className="mobile-stack">
-          <div style={styles.tabsContainer} className="scroll-x-touch mobile-full-width">
-            <button
-              style={{ ...styles.tab, ...(platform === 'all' ? styles.tabActive : {}) }}
-              onClick={() => setPlatform('all')}
-            >
-              All Platforms
-            </button>
-            <button
-              style={{ ...styles.tab, ...(platform === 'codeforces' ? styles.tabActiveCF : {}) }}
-              onClick={() => setPlatform('codeforces')}
-            >
-              <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#7DD3FC', marginRight: '6px' }}></span>
-              Codeforces
-            </button>
-            <button
-              style={{ ...styles.tab, ...(platform === 'leetcode' ? styles.tabActiveLC : {}) }}
-              onClick={() => setPlatform('leetcode')}
-            >
-              <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#FCD34D', marginRight: '6px' }}></span>
-              LeetCode
-            </button>
-            <button
-              style={{ ...styles.tab, ...(platform === 'codechef' ? styles.tabActiveCC : {}) }}
-              onClick={() => setPlatform('codechef')}
-            >
-              <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#D48843', marginRight: '6px' }}></span>
-              CodeChef
-            </button>
-            <button
-              style={{ ...styles.tab, ...(platform === 'atcoder' ? styles.tabActiveAC : {}) }}
-              onClick={() => setPlatform('atcoder')}
-            >
-              <span style={{ display: 'inline-block', width: '8px', height: '8px', borderRadius: '50%', background: '#4ADE80', marginRight: '6px' }}></span>
-              AtCoder
-            </button>
-          </div>
 
           <div style={styles.searchAndFilters} className="mobile-stack">
             <div style={styles.searchWrapper} className="mobile-full-width">
@@ -572,10 +483,46 @@ const styles = {
   headerRow: {
     display: 'flex',
     justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: '26px',
+    alignItems: 'flex-end',
+    marginBottom: '22px',
     gap: '16px',
     flexWrap: 'wrap'
+  },
+  headerControls: {
+    display: 'flex',
+    alignItems: 'flex-end',
+    gap: '10px',
+    flexWrap: 'nowrap',
+    flexShrink: 0
+  },
+  platformPickerWrap: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '6px',
+    minWidth: '215px'
+  },
+  platformPickerLabel: {
+    fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    fontSize: '11px',
+    fontWeight: 600,
+    letterSpacing: '1.6px',
+    color: 'var(--text-dim, rgba(255, 255, 255, 0.55))'
+  },
+  platformSelect: {
+    background: 'var(--input-bg, rgba(10, 13, 19, 0.85))',
+    color: 'var(--input-text, #FFFFFF)',
+    border: '1px solid var(--input-border, rgba(255, 255, 255, 0.14))',
+    borderRadius: '10px',
+    padding: '9px 14px',
+    fontSize: '13.5px',
+    fontWeight: 600,
+    fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    outline: 'none',
+    cursor: 'pointer'
+  },
+  selectOption: {
+    background: 'var(--dropdown-bg, #0C1017)',
+    color: 'var(--text, #FFFFFF)'
   },
   eyebrow: {
     display: 'flex',
@@ -739,13 +686,12 @@ const styles = {
     gap: '10px',
     flexWrap: 'wrap',
     flex: 1,
-    justifyContent: 'flex-end'
+    justifyContent: 'space-between'
   },
   searchWrapper: {
     position: 'relative',
-    minWidth: '200px',
-    flex: 1,
-    maxWidth: '320px'
+    minWidth: '240px',
+    flex: 1
   },
   searchIcon: {
     position: 'absolute',
