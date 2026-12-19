@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import LandingPage from "./pages/LandingPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
 import LeaderboardPage from "./pages/LeaderboardPage";
@@ -11,9 +11,18 @@ import SuggestionsPage from "./pages/SuggestionsPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DiscussPage from "./pages/DiscussPage";
 import SheetsPage from "./pages/SheetsPage";
-export default function App() {
+import SnowfallOverlay from "./components/SnowfallOverlay";
+
+const SNOW_SURFACE_SELECTOR =
+    '.snow-surface, .leaderboard-queue, .refresh-btn, .page-main input[type="text"], .page-main select, .analytics-chart-card, .analytics-tabs-row, .contests-header-row button, .hackathons-header-row button, .discuss-composer, .discuss-card, .profile-back-btn, .profile-main-card, .app-sidebar .nav-link.active, .theme-toggle-btn, .suggestion-btn';
+
+function AppRoutes() {
+    const location = useLocation();
+    const showSnow = location.pathname !== "/" && location.pathname !== "/forgot-password";
+
     return (
-        <BrowserRouter>
+        <>
+            {showSnow && <SnowfallOverlay surfaceSelector={SNOW_SURFACE_SELECTOR} />}
             <Routes>
                 <Route path="/" element={<LandingPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
@@ -27,6 +36,14 @@ export default function App() {
                 <Route path="/discuss" element={<ProtectedRoute><DiscussPage /></ProtectedRoute>} />
                 <Route path="/sheets" element={<ProtectedRoute><SheetsPage /></ProtectedRoute>} />
             </Routes>
+        </>
+    );
+}
+
+export default function App() {
+    return (
+        <BrowserRouter>
+            <AppRoutes />
         </BrowserRouter>
     );
 }

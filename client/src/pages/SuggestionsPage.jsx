@@ -134,7 +134,7 @@ export default function SuggestionsPage() {
         </div>
 
         {user.role === 'admin' && (
-          <div style={styles.adminBanner}>
+          <div style={styles.adminBanner} className="snow-surface">
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <Shield size={16} color="var(--accent-gold)" />
               <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--accent-gold)' }}>
@@ -152,6 +152,7 @@ export default function SuggestionsPage() {
 
         <form onSubmit={handleSubmit} style={styles.form}>
           <textarea
+            className="snow-surface"
             style={styles.textarea}
             placeholder="What should we build, fix, or improve?"
             value={text}
@@ -191,7 +192,7 @@ export default function SuggestionsPage() {
 
         {loadingMine && <div style={styles.empty}>Loading your suggestions…</div>}
         {!loadingMine && mine.length === 0 && (
-          <div style={styles.empty}>You haven&apos;t sent any suggestions yet.</div>
+          <div style={styles.empty} className="snow-surface">You haven&apos;t sent any suggestions yet.</div>
         )}
 
         <div style={styles.list}>
@@ -201,7 +202,7 @@ export default function SuggestionsPage() {
             const meta = STATUS_META[s.status] || STATUS_META.pending;
 
             return (
-              <div key={s._id} style={styles.card}>
+              <div key={s._id} style={styles.card} className="snow-surface">
                 <div style={styles.cardHead}>
                   <span style={styles.time}>
                     {fmt(s.createdAt)}

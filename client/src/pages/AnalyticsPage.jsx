@@ -74,10 +74,6 @@ export default function AnalyticsPage() {
       <div style={styles.container}>
         <div style={styles.titleRow}>
           <div>
-            <div style={styles.eyebrow}>
-              <Sparkles size={13} style={{ marginRight: '6px', color: 'var(--accent-green, #5EEAD4)' }} />
-              YOUR ACTIVITY
-            </div>
             <h1 style={styles.title}>Analytics &amp; Insights</h1>
             <p style={styles.subtitle}>
               Track your problem-solving frequency, distribution across difficulty ratings, and expiring points.
