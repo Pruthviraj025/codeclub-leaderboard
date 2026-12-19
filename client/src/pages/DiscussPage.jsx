@@ -181,10 +181,6 @@ export default function DiscussPage() {
     <SidebarLayout active="discuss">
       <div style={styles.wrap}>
         <div style={styles.header}>
-          <div style={styles.eyebrow}>
-            <Sparkles size={13} style={{ marginRight: '6px', color: 'var(--accent-green, #5EEAD4)' }} />
-            COMMUNITY &amp; DISCUSSIONS
-          </div>
           <h1 style={styles.title}>Discuss</h1>
           <p style={styles.subtitle}>
             Open to everyone in CodeClub. Ask questions, share resources, and talk competitive programming.

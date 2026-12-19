@@ -861,7 +861,7 @@ export default function ProfilePage() {
 
                 <div
                     style={styles.card}
-                    className="fade-up profile-card-responsive"
+                    className="fade-up profile-card-responsive profile-main-card"
                 >
 
                     <div style={styles.nameRow}>
