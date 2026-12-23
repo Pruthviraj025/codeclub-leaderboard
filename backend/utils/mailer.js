@@ -1,6 +1,8 @@
 const dns = require('dns');
 const nodemailer = require('nodemailer');
 
+dns.setDefaultResultOrder('ipv4first');
+
 const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
 const smtpPort = process.env.SMTP_PORT ? Number(process.env.SMTP_PORT) : null;
 const smtpUser = process.env.SMTP_USER;
@@ -26,17 +28,23 @@ const htmlBody = otp =>
     <p style="font-size: 13px; color: #94a3b8;">This code expires in <b>10 minutes</b>. If you did not request a password reset, please ignore this email.</p>
   </div>`;
 
-function createTransport(port, secure) {
+async function resolveIpv4Host(hostname) {
+  try {
+    const addresses = await dns.promises.resolve4(hostname);
+    if (addresses && addresses.length > 0) return addresses[0];
+  } catch {
+    // Fallback to dns.lookup with family: 4
+  }
+  const { address } = await dns.promises.lookup(hostname, { family: 4 });
+  return address;
+}
+
+function createTransport(resolvedHost, port, secure) {
   return nodemailer.createTransport({
-    host: smtpHost,
+    host: resolvedHost,
     port,
     secure,
     requireTLS: !secure,
-    family: 4,
-    lookup: (hostname, options, callback) => {
-      const opts = typeof options === 'object' && options !== null ? { ...options, family: 4 } : { family: 4 };
-      dns.lookup(hostname, opts, callback);
-    },
     connectionTimeout: 10000,
     greetingTimeout: 8000,
     socketTimeout: 12000,
@@ -56,6 +64,8 @@ async function sendOtpEmail(toEmail, otp) {
     throw new Error('SMTP_USER and SMTP_PASS are not configured');
   }
 
+  const resolvedHost = await resolveIpv4Host(smtpHost);
+
   const attempts = smtpPort
     ? [{ port: smtpPort, secure: smtpPort === 465 }]
     : [
@@ -66,7 +76,7 @@ async function sendOtpEmail(toEmail, otp) {
   let lastErr = null;
   for (const { port, secure } of attempts) {
     try {
-      const transport = createTransport(port, secure);
+      const transport = createTransport(resolvedHost, port, secure);
       const info = await transport.sendMail({
         from: `CodeClub <${smtpUser}>`,
         to: toEmail,
@@ -74,10 +84,10 @@ async function sendOtpEmail(toEmail, otp) {
         text: textBody(otp),
         html: htmlBody(otp),
       });
-      console.log(`OTP email sent via nodemailer (${smtpHost}:${port}) to`, toEmail, 'id:', info.messageId);
+      console.log(`OTP email sent via nodemailer (${smtpHost} [${resolvedHost}]:${port}) to`, toEmail, 'id:', info.messageId);
       return { provider: 'nodemailer', id: info.messageId };
     } catch (err) {
-      console.warn(`Nodemailer ${smtpHost}:${port} failed:`, err.message);
+      console.warn(`Nodemailer ${smtpHost} [${resolvedHost}]:${port} failed:`, err.message);
       lastErr = err;
     }
   }
