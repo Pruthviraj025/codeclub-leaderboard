@@ -125,7 +125,7 @@ router.post('/verify-otp', async (req, res) => {
       return res.status(429).json({ error: 'Too many attempts. Request a new OTP.' });
     }
 
-    const match = await bcrypt.compare(otp, user.resetOtpHash);
+    const match = await bcrypt.compare(cleanOtp, user.resetOtpHash);
     if (!match) {
       user.resetOtpAttempts += 1;
       await user.save();
