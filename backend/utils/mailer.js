@@ -7,10 +7,12 @@ const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
 const smtpPort = process.env.SMTP_PORT ? Number(process.env.SMTP_PORT) : null;
 const smtpUser = process.env.SMTP_USER;
 const smtpPass = (process.env.SMTP_PASS || '').replace(/\s+/g, '');
+const smtpFrom = process.env.SMTP_FROM || (smtpUser && smtpUser.includes('@') ? smtpUser : 'ptvrj25@gmail.com');
 
 console.log('Mailer config (nodemailer):', {
   host: smtpHost,
   port: smtpPort || 'auto (465/587)',
+  from: smtpFrom,
   smtp: smtpUser && smtpPass ? 'configured' : 'off',
   smtpUser: smtpUser || 'none',
 });
@@ -78,7 +80,7 @@ async function sendOtpEmail(toEmail, otp) {
     try {
       const transport = createTransport(resolvedHost, port, secure);
       const info = await transport.sendMail({
-        from: `CodeClub <${smtpUser}>`,
+        from: `CodeClub <${smtpFrom}>`,
         to: toEmail,
         subject: SUBJECT,
         text: textBody(otp),
