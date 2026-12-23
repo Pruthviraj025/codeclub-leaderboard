@@ -1,8 +1,10 @@
 node_modules/
 .env
-client/node_modules/
-client/dist/
+backend/node_modules/
+backend/.env
+frontend/node_modules/
+frontend/dist/
 .agents/
-client/.agents/
+frontend/.agents/
 skills-lock.json
-client/skills-lock.json
+frontend/skills-lock.json
