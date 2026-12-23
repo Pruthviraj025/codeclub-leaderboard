@@ -2,7 +2,7 @@
 
 A competitive programming leaderboard and practice hub built for CodeClub, KLE Tech's competitive programming club.
 
-The idea started with a simple problem: summer vacation kills momentum. People stop solving problems, ratings stagnate, and by the time the semester starts again half the club has gone quiet. This site exists to fix that — it pulls everyone's **Codeforces**, **LeetCode**, **CodeChef**, and **AtCoder** stats automatically and puts them side by side on a ranked leaderboard, so members can see where they stand against each other and (hopefully) feel a little competitive pressure to keep grinding.
+It pulls everyone's **Codeforces**, **LeetCode**, **CodeChef**, and **AtCoder** stats automatically and puts them side by side on a ranked leaderboard, so members can track their consistency, see where they stand against each other, and keep the momentum going year-round.
 
 Rankings aren't based on raw rating or a plain problem count. Points come from problems solved, weighted by how hard each problem is. A Codeforces problem rated 3000 is worth 4600 points; an unrated one is worth 100. LeetCode problems score dynamically based on difficulty, acceptance rate, and submission volume. CodeChef and AtCoder problems scale by rating/task points as well. Grinding easy problems for volume doesn't get you far up the board.
 
