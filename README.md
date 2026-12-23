@@ -57,11 +57,40 @@ Points depend on difficulty, acceptance rate, and total submissions:
 
 ### CodeChef
 
-Points scale with problem difficulty rating (from 100 pts at 500 rating / unrated up to 5500 pts at 3000+ rating).
+Points scale with problem difficulty rating:
+
+| Rating | Points | Rating | Points | Rating | Points |
+|---|---|---|---|---|---|
+| unrated / < 500 | 100 | 1400+ | 900 | 2300+ | 3200 |
+| 500+ | 100 | 1500+ | 1100 | 2400+ | 3500 |
+| 600+ | 150 | 1600+ | 1300 | 2500+ | 3800 |
+| 700+ | 200 | 1700+ | 1500 | 2600+ | 4100 |
+| 800+ | 250 | 1800+ | 1800 | 2700+ | 4400 |
+| 900+ | 300 | 1900+ | 2000 | 2800+ | 4700 |
+| 1000+ | 400 | 2000+ | 2300 | 2900+ | 5000 |
+| 1100+ | 500 | 2100+ | 2600 | 3000+ | 5500 |
+| 1200+ | 600 | 2200+ | 2900 | | |
+| 1300+ | 700 | | | | |
 
 ### AtCoder
 
-Points scale with AtCoder task points (from 200 pts for 100-pt tasks up to 5500 pts for 1200+ pt tasks, with a difficulty rating fallback and 100 pts for unrated tasks).
+Points scale with AtCoder task points (with a difficulty rating fallback if task points are unavailable or `0`):
+
+| Task Points | Difficulty Fallback | Leaderboard Points |
+|---|---|---|
+| unrated | — | 100 |
+| 100 | 0–199 | 200 |
+| 200 | 200–399 | 400 |
+| 300 | 400–799 | 500 |
+| 400 | 800–1199 | 800 |
+| 500 | 1200–1399 | 1400 |
+| 600 | 1400–1599 | 2000 |
+| 700 | 1600–1799 | 2600 |
+| 800 | 1800–1999 | 3200 |
+| 900 | 2000–2199 | 3800 |
+| 1000 | 2200–2399 | 4400 |
+| 1100 | 2400–2599 | 5000 |
+| 1200+ | 2600+ | 5500 |
 
 ## Project Structure
 
