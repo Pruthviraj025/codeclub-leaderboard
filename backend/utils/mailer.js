@@ -1,3 +1,4 @@
+const dns = require('dns');
 const nodemailer = require('nodemailer');
 
 const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
@@ -32,6 +33,10 @@ function createTransport(port, secure) {
     secure,
     requireTLS: !secure,
     family: 4,
+    lookup: (hostname, options, callback) => {
+      const opts = typeof options === 'object' && options !== null ? { ...options, family: 4 } : { family: 4 };
+      dns.lookup(hostname, opts, callback);
+    },
     connectionTimeout: 10000,
     greetingTimeout: 8000,
     socketTimeout: 12000,
@@ -40,6 +45,7 @@ function createTransport(port, secure) {
       pass: smtpPass,
     },
     tls: {
+      servername: smtpHost,
       rejectUnauthorized: false,
     },
   });
