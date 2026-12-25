@@ -104,7 +104,6 @@ export default function LeaderboardPage() {
     <SidebarLayout active="leaderboard">
       <div style={styles.titleRow} className="title-row">
         <div>
-          <div style={styles.eyebrow}>TRAILING 7 DAYS · LIVE STANDINGS</div>
           <div style={styles.titleWithInfo}>
             <h1 style={styles.title}>Leaderboard</h1>
             <button
