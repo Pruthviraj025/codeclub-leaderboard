@@ -9,6 +9,7 @@ const router = express.Router();
 
 const OTP_EXPIRY_MS = 10 * 60 * 1000;
 const MAX_OTP_ATTEMPTS = 5;
+const USN_REGEX = /^01FE\d{2}[BMR](CS|EC|CI)\d{3}$/;
 
 function generateOtp() {
   return crypto.randomInt(100000, 999999).toString();
@@ -21,11 +22,16 @@ router.post('/signup', async (req, res) => {
       return res.status(400).json({ error: 'name, usn, email, and password are all required' });
     }
 
-    const existing = await User.findOne({ $or: [{ email: email.toLowerCase() }, { usn: usn.toUpperCase() }] });
+    const cleanUsn = String(usn).trim().toUpperCase();
+    if (!USN_REGEX.test(cleanUsn)) {
+      return res.status(400).json({ error: 'Invalid USN format (expected e.g. 01FE24BCS229)' });
+    }
+
+    const existing = await User.findOne({ $or: [{ email: email.toLowerCase() }, { usn: cleanUsn }] });
     if (existing) return res.status(409).json({ error: 'Email or USN already registered' });
 
     const passwordHash = await bcrypt.hash(password, 10);
-    const user = await User.create({ name, usn, email, passwordHash });
+    const user = await User.create({ name, usn: cleanUsn, email, passwordHash });
 
     const expiresIn = rememberMe === false ? '1d' : '90d';
     const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn });

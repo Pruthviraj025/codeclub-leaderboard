@@ -158,12 +158,19 @@ export default function LandingPage() {
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
+
+    const cleanUsn = form.usn.trim().toUpperCase();
+    if (mode === 'join' && !/^01FE\d{2}[BMR](CS|EC|CI)\d{3}$/.test(cleanUsn)) {
+      setError('Invalid USN format (expected e.g. 01FE24BCS229)');
+      return;
+    }
+
     setLoading(true);
     setSlowHint(false);
     const slowTimer = setTimeout(() => setSlowHint(true), 2500);
     try {
       const data = mode === 'join'
-        ? await api.signup({ ...form, rememberMe })
+        ? await api.signup({ ...form, usn: cleanUsn, rememberMe })
         : await api.login({ email: form.email, password: form.password, rememberMe });
       if (mode === 'login') {
         if (rememberMe) {
