@@ -825,7 +825,7 @@ input:focus {
 
 .refresh-btn:hover:not(:disabled) {
   background: #2F3339 !important;
-  border-color: rgba(255, 255, 255, 0.16) !important;
+  border-color: #6B7280 !important;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35) !important;
   transform: translateY(-1.5px) !important;
 }
@@ -1636,13 +1636,13 @@ input:focus {
 /* Platform Refresh Buttons in Light Theme */
 [data-theme="light"] .refresh-btn {
   background: #F3F4F6 !important;
-  border-color: rgba(15, 23, 42, 0.08) !important;
+  border-color: #9CA3AF !important;
   color: #334155 !important;
 }
 
 [data-theme="light"] .refresh-btn:hover:not(:disabled) {
   background: #E5E7EB !important;
-  border-color: rgba(15, 23, 42, 0.16) !important;
+  border-color: #6B7280 !important;
   box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08) !important;
 }
 

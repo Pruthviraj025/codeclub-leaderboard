@@ -706,7 +706,7 @@ const styles = {
     gap: '8px',
     flex: 1,
     background: '#26292E',
-    border: '1px solid rgba(255, 255, 255, 0.08)',
+    border: '1px solid #4B5563',
     color: '#E5E7EB',
     borderRadius: '10px',
     padding: '10px 18px',
