@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { RefreshCw } from 'lucide-react';
 import { api, getSessionUser } from '../api';
 import SidebarLayout from '../components/SidebarLayout';
 
@@ -118,18 +119,26 @@ export default function LeaderboardPage() {
           </div>
         </div>
         <div style={styles.refreshBtnGroup} className="refresh-btn-group">
-          <button style={styles.refreshBtnCf} className="refresh-btn refresh-btn-cf" onClick={handleRefreshCf} disabled={refreshingCf}>
-            {refreshingCf ? 'Checking…' : '↻ Refresh CF'}
-          </button>
-          <button style={styles.refreshBtnLc} className="refresh-btn refresh-btn-lc" onClick={handleRefreshLc} disabled={refreshingLc}>
-            {refreshingLc ? 'Checking…' : '↻ Refresh LC'}
-          </button>
-          <button style={styles.refreshBtnCc} className="refresh-btn refresh-btn-cc" onClick={handleRefreshCc} disabled={refreshingCc}>
-            {refreshingCc ? 'Checking…' : '↻ Refresh CC'}
-          </button>
-          <button style={styles.refreshBtnAc} className="refresh-btn refresh-btn-ac" onClick={handleRefreshAc} disabled={refreshingAc}>
-            {refreshingAc ? 'Checking…' : '↻ Refresh AC'}
-          </button>
+          {[
+            { key: 'cf', label: 'Refresh Codeforces', color: '#0EA5E9', loading: refreshingCf, onClick: handleRefreshCf, icon: <CfIcon /> },
+            { key: 'lc', label: 'Refresh LeetCode', color: '#FFA116', loading: refreshingLc, onClick: handleRefreshLc, icon: <LeetCodeIcon /> },
+            { key: 'cc', label: 'Refresh CodeChef', color: '#D48843', loading: refreshingCc, onClick: handleRefreshCc, icon: <CodeChefIcon /> },
+            { key: 'ac', label: 'Refresh AtCoder', color: '#94A3B8', loading: refreshingAc, onClick: handleRefreshAc, icon: <AtCoderIcon /> },
+          ].map(({ key, label, color, loading, onClick, icon }) => (
+            <button
+              key={key}
+              style={styles.refreshBtn}
+              className={`refresh-btn refresh-btn-${key}`}
+              onClick={onClick}
+              disabled={loading}
+              aria-label={label}
+              title={label}
+            >
+              <RefreshCw size={15} color={color} strokeWidth={2.2} className={loading ? 'spin-icon' : ''} />
+              <span>{loading ? 'Checking…' : 'Refresh'}</span>
+              {icon}
+            </button>
+          ))}
         </div>
       </div>
 
@@ -690,76 +699,21 @@ const styles = {
     flexWrap: 'wrap',
     flex: 1
   },
-  refreshBtnCf: {
+  refreshBtn: {
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: '8px',
     flex: 1,
-    background: 'var(--cf-dim, rgba(99, 223, 255, 0.04))',
-    border: '1px solid var(--cf-border, rgba(99, 223, 255, 0.22))',
-    color: 'var(--cf-color, #7DD3FC)',
+    background: '#26292E',
+    border: '1px solid rgba(255, 255, 255, 0.08)',
+    color: '#E5E7EB',
     borderRadius: '10px',
-    padding: '10px 20px',
+    padding: '10px 18px',
     fontSize: '14px',
     fontWeight: 600,
-    letterSpacing: '0.4px',
+    letterSpacing: '0.2px',
     fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    backdropFilter: 'blur(8px)',
-    WebkitBackdropFilter: 'blur(8px)',
-    cursor: 'pointer'
-  },
-  refreshBtnLc: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    background: 'var(--lc-dim, rgba(252, 211, 77, 0.04))',
-    border: '1px solid var(--lc-border, rgba(252, 211, 77, 0.22))',
-    color: 'var(--lc-color, #FCD34D)',
-    borderRadius: '10px',
-    padding: '10px 20px',
-    fontSize: '14px',
-    fontWeight: 600,
-    letterSpacing: '0.4px',
-    fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    backdropFilter: 'blur(8px)',
-    WebkitBackdropFilter: 'blur(8px)',
-    cursor: 'pointer'
-  },
-  refreshBtnCc: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    background: 'var(--cc-dim, rgba(216, 180, 254, 0.04))',
-    border: '1px solid var(--cc-border, rgba(216, 180, 254, 0.22))',
-    color: 'var(--cc-color, #D8B4FE)',
-    borderRadius: '10px',
-    padding: '10px 20px',
-    fontSize: '14px',
-    fontWeight: 600,
-    letterSpacing: '0.4px',
-    fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    backdropFilter: 'blur(8px)',
-    WebkitBackdropFilter: 'blur(8px)',
-    cursor: 'pointer'
-  },
-  refreshBtnAc: {
-    display: 'inline-flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    background: 'var(--ac-dim, rgba(74, 222, 128, 0.04))',
-    border: '1px solid var(--ac-border, rgba(74, 222, 128, 0.22))',
-    color: 'var(--ac-color, #4ADE80)',
-    borderRadius: '10px',
-    padding: '10px 20px',
-    fontSize: '14px',
-    fontWeight: 600,
-    letterSpacing: '0.4px',
-    fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    backdropFilter: 'blur(8px)',
-    WebkitBackdropFilter: 'blur(8px)',
     cursor: 'pointer'
   },
   refreshMsg: {
