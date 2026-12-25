@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { RefreshCw } from 'lucide-react';
 import { api, getSessionUser } from '../api';
@@ -270,7 +271,7 @@ export default function LeaderboardPage() {
         <div>by PTVRJ</div>
       </div>
 
-      {showInfo && <InfoModal onClose={() => setShowInfo(false)} />}
+      {showInfo && createPortal(<InfoModal onClose={() => setShowInfo(false)} />, document.body)}
     </SidebarLayout>
   );
 }
