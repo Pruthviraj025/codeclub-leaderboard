@@ -164,6 +164,7 @@ export default function SuggestionsPage() {
             <span style={styles.charCount}>{text.length}/{MAX_LEN}</span>
             <button
               type="submit"
+              className="refresh-btn"
               style={{
                 ...styles.submitBtn,
                 opacity: submitting || !text.trim() ? 0.6 : 1,
@@ -338,6 +339,7 @@ function PanelEditor({ label, draft, setDraft, onKeyDown, onCancel, onSave, savi
             <X size={13} style={{ marginRight: '4px' }} /> Cancel
           </button>
           <button
+            className="refresh-btn"
             style={{
               ...styles.saveBtn,
               opacity: saving || !draft.trim() ? 0.6 : 1,
@@ -418,9 +420,9 @@ const styles = {
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    background: 'var(--surface-raised, #26292E)',
-    border: '1px solid var(--border, #4B5563)',
-    color: 'var(--text, #E5E7EB)',
+    background: '#26292E',
+    border: '1px solid #4B5563',
+    color: '#E5E7EB',
     borderRadius: '10px',
     padding: '12px 24px',
     fontSize: '14px',
@@ -580,9 +582,9 @@ const styles = {
   saveBtn: {
     display: 'inline-flex',
     alignItems: 'center',
-    background: 'rgba(16, 185, 129, 0.15)',
-    border: '1px solid var(--accent-green)',
-    color: 'var(--accent-green)',
+    background: '#26292E',
+    border: '1px solid #4B5563',
+    color: '#E5E7EB',
     borderRadius: 'var(--radius-sm)',
     padding: '6px 12px',
     fontSize: '12px',

@@ -1865,9 +1865,9 @@ const styles = {
     },
 
     smallBtn: {
-        background: "var(--surface-raised, #26292E)",
-        color: "var(--text, #E5E7EB)",
-        border: "1px solid var(--border, #4B5563)",
+        background: "#26292E",
+        color: "#E5E7EB",
+        border: "1px solid #4B5563",
         borderRadius: "10px",
         padding: "11px 22px",
         cursor: "pointer",

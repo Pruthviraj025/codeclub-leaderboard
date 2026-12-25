@@ -203,7 +203,7 @@ export default function DiscussPage() {
             </span>
             <button
               type="submit"
-              className="discuss-send-btn"
+              className="discuss-send-btn refresh-btn"
               style={{
                 ...styles.sendBtn,
                 opacity: sending || !text.trim() ? 0.6 : 1,
@@ -306,6 +306,7 @@ export default function DiscussPage() {
                           <X size={13} style={{ marginRight: '4px' }} /> Cancel
                         </button>
                         <button
+                          className="refresh-btn"
                           style={{
                             ...styles.saveBtn,
                             opacity: savingEdit || !editText.trim() ? 0.6 : 1,
@@ -417,17 +418,15 @@ const styles = {
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    background: 'var(--surface-raised, #26292E)',
-    border: '1px solid var(--border, #4B5563)',
-    color: 'var(--text, #E5E7EB)',
+    background: '#26292E',
+    border: '1px solid #4B5563',
+    color: '#E5E7EB',
     borderRadius: '10px',
     padding: '9px 20px',
     fontSize: '13px',
     fontWeight: 600,
     fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
     letterSpacing: '0.3px',
-    backdropFilter: 'blur(8px)',
-    WebkitBackdropFilter: 'blur(8px)',
     boxShadow: '0 4px 14px rgba(0, 0, 0, 0.2)',
     transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)'
   },
@@ -598,9 +597,9 @@ const styles = {
   saveBtn: {
     display: 'inline-flex',
     alignItems: 'center',
-    background: 'var(--surface-raised, #26292E)',
-    border: '1px solid var(--border, #4B5563)',
-    color: 'var(--text, #E5E7EB)',
+    background: '#26292E',
+    border: '1px solid #4B5563',
+    color: '#E5E7EB',
     borderRadius: '8px',
     padding: '6px 14px',
     fontSize: '12px',
