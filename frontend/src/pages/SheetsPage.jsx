@@ -252,6 +252,7 @@ export default function SheetsPage() {
           <div style={styles.headerControls}>
             <button
               style={styles.syncBtn}
+              className="refresh-btn"
               onClick={isAccountConnected ? handleManualSync : () => navigate(`/profile/${user.id}`)}
               disabled={syncing || loading}
               title={
@@ -260,7 +261,12 @@ export default function SheetsPage() {
                   : `Connect ${activeSheet.platformLabel} account`
               }
             >
-              <RefreshCw size={14} className={syncing ? 'spin-icon' : ''} />
+              <RefreshCw
+                size={15}
+                color={isCfSheet ? '#0EA5E9' : '#FFA116'}
+                strokeWidth={2.2}
+                className={syncing ? 'spin-icon' : ''}
+              />
               {syncing ? 'Refreshing…' : isAccountConnected ? 'Refresh' : `Connect ${activeSheet.platformLabel}`}
             </button>
 
@@ -722,13 +728,13 @@ const styles = {
   syncBtn: {
     display: 'inline-flex',
     alignItems: 'center',
-    gap: '7px',
-    background: 'var(--accent-green-dim, rgba(94, 234, 212, 0.12))',
-    border: '1px solid var(--accent-green, rgba(94, 234, 212, 0.4))',
-    color: 'var(--accent-green, #5EEAD4)',
-    borderRadius: '9px',
-    padding: '9px 14px',
-    fontSize: '13px',
+    gap: '8px',
+    background: '#26292E',
+    border: '1px solid #4B5563',
+    color: '#E5E7EB',
+    borderRadius: '10px',
+    padding: '10px 18px',
+    fontSize: '14px',
     fontWeight: 600,
     cursor: 'pointer',
     fontFamily: "'Space Grotesk', sans-serif"
