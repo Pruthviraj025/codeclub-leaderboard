@@ -1553,7 +1553,7 @@ export default function ProfilePage() {
                                                 <span style={{
                                                     fontSize: "12px",
                                                     fontWeight: 500,
-                                                    color: "var(--text-dim, rgba(255, 255, 255, 0.7))",
+                                                    color: "var(--text, #FFFFFF)",
                                                     background: "var(--card-bg, rgba(255, 255, 255, 0.04))",
                                                     border: "1px solid var(--border, rgba(255, 255, 255, 0.08))",
                                                     padding: "2px 8px",
