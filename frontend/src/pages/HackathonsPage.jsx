@@ -328,18 +328,8 @@ export default function HackathonsPage() {
                         href={h.url}
                         target="_blank"
                         rel="noreferrer"
-                        style={{
-                          ...styles.applyBtn,
-                          background: isDevfolio
-                            ? 'rgba(96, 165, 250, 0.12)'
-                            : (isHackerEarth ? 'rgba(192, 132, 252, 0.12)' : 'rgba(94, 234, 212, 0.12)'),
-                          color: isDevfolio
-                            ? '#60A5FA'
-                            : (isHackerEarth ? '#C084FC' : '#5EEAD4'),
-                          borderColor: isDevfolio
-                            ? 'rgba(96, 165, 250, 0.35)'
-                            : (isHackerEarth ? 'rgba(192, 132, 252, 0.35)' : 'rgba(94, 234, 212, 0.35)')
-                        }}
+                        className="refresh-btn"
+                        style={styles.applyBtn}
                       >
                         Apply <ExternalLink size={13} style={{ marginLeft: '4px' }} />
                       </a>
@@ -784,10 +774,10 @@ const styles = {
     fontSize: '13px',
     fontWeight: 600,
     fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    border: '1px solid transparent',
+    background: '#26292E',
+    color: '#E5E7EB',
+    border: '1px solid #4B5563',
     textDecoration: 'none',
-    backdropFilter: 'blur(8px)',
-    WebkitBackdropFilter: 'blur(8px)',
     transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
     whiteSpace: 'nowrap'
   },
