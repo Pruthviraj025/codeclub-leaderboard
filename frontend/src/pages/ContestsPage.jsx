@@ -12,19 +12,9 @@ const AC_CATEGORY_ORDER = ['Upcoming & Live', 'ABC', 'ARC', 'AGC', 'AHC', 'Other
 function CodeChefIcon({ size = 18, style = {} }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" style={style} xmlns="http://www.w3.org/2000/svg">
-      <rect x="2" y="2" width="20" height="20" rx="4" fill="#5B3219" />
-      <text
-        x="12"
-        y="15.8"
-        textAnchor="middle"
-        fill="#FFFFFF"
-        fontSize="12.5"
-        fontWeight="800"
-        fontFamily="Arial, Helvetica, sans-serif"
-        letterSpacing="-0.5"
-      >
-        cc
-      </text>
+      <rect x="2" y="2" width="20" height="20" rx="4.5" fill="#5B3219" />
+      <path d="M10.7 10.05A2.75 2.75 0 1 0 10.7 13.95" stroke="#FFFFFF" strokeWidth="2.35" strokeLinecap="round" />
+      <path d="M17.5 10.05A2.75 2.75 0 1 0 17.5 13.95" stroke="#FFFFFF" strokeWidth="2.35" strokeLinecap="round" />
     </svg>
   );
 }
