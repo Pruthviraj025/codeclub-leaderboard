@@ -370,13 +370,6 @@ export default function ProfileHeatmap({ activityMap = {}, userCreatedAt = null 
             };
         }
 
-        const hasCf = day.codeforces > 0;
-        const hasLc = day.leetcode > 0;
-        const hasCc = day.codechef > 0;
-        const hasAc = day.atcoder > 0;
-        const activeCount = (hasCf ? 1 : 0) + (hasLc ? 1 : 0) + (hasCc ? 1 : 0) + (hasAc ? 1 : 0);
-
-        // Light for 1 question, Dark for 2 questions, Darker for 3+ questions
         const shade = getShadeKey(day.total);
         const fireTile = day.total >= 3
             ? {
@@ -386,50 +379,28 @@ export default function ProfileHeatmap({ activityMap = {}, userCreatedAt = null 
             }
             : null;
 
-        if (activeCount >= 3) {
+        if (fireTile) {
             return {
-                ...(fireTile || PALETTES.threePlats[shade]),
-                label: "3+ Platforms"
+                ...fireTile,
+                label: `${day.total} solves`
             };
         }
 
-        if (activeCount === 2) {
-            return {
-                ...(fireTile || PALETTES.twoPlats[shade]),
-                label: "2 Platforms"
+        const greenLevels = isDark
+            ? {
+                light: { bg: "#0E4429", border: "#166534", glow: "#0E4429" },
+                medium: { bg: "#006D32", border: "#15803D", glow: "#006D32" },
+                dark: { bg: "#26A641", border: "#39D353", glow: "#26A641" }
+            }
+            : {
+                light: { bg: "#BCE57A", border: "#A3D95B", glow: "#BCE57A" },
+                medium: { bg: "#66C45B", border: "#4EB144", glow: "#66C45B" },
+                dark: { bg: "#1F9D3B", border: "#15803D", glow: "#1F9D3B" }
             };
-        }
-
-        // Exactly 1 platform
-        if (hasCf) {
-            return {
-                ...(fireTile || PALETTES.cf[shade]),
-                label: "Codeforces"
-            };
-        }
-        if (hasLc) {
-            return {
-                ...(fireTile || PALETTES.lc[shade]),
-                label: "LeetCode"
-            };
-        }
-        if (hasCc) {
-            return {
-                ...(fireTile || PALETTES.cc[shade]),
-                label: "CodeChef"
-            };
-        }
-        if (hasAc) {
-            return {
-                ...(fireTile || PALETTES.ac[shade]),
-                label: "AtCoder"
-            };
-        }
 
         return {
-            bg: COLOR_EMPTY,
-            border: BORDER_EMPTY,
-            label: "No solves"
+            ...(greenLevels[shade] || greenLevels.light),
+            label: `${day.total} solve${day.total === 1 ? "" : "s"}`
         };
     }
 
@@ -901,37 +872,33 @@ export default function ProfileHeatmap({ activityMap = {}, userCreatedAt = null 
                 </div>
             </div>
 
-            {/* Platform & Activity Level Legend */}
-            <div style={styles.legendRow}>
-                <div style={styles.legendPlatforms}>
-                    <div className="profile-legend-item" style={styles.legendItem}>
-                        <span style={{ ...styles.legendDot, background: PALETTES.cf.dark.bg, border: `1px solid ${PALETTES.cf.dark.border}` }} />
-                        <span style={styles.legendText}>Codeforces</span>
-                    </div>
-                    <div className="profile-legend-item" style={styles.legendItem}>
-                        <span style={{ ...styles.legendDot, background: PALETTES.lc.dark.bg, border: `1px solid ${PALETTES.lc.dark.border}` }} />
-                        <span style={styles.legendText}>LeetCode</span>
-                    </div>
-                    <div className="profile-legend-item" style={styles.legendItem}>
-                        <span style={{ ...styles.legendDot, background: PALETTES.cc.dark.bg, border: `1px solid ${PALETTES.cc.dark.border}` }} />
-                        <span style={styles.legendText}>CodeChef</span>
-                    </div>
-                    <div className="profile-legend-item" style={styles.legendItem}>
-                        <span style={{ ...styles.legendDot, background: PALETTES.ac.dark.bg, border: `1px solid ${PALETTES.ac.dark.border}` }} />
-                        <span style={styles.legendText}>AtCoder</span>
-                    </div>
-                    <div className="profile-legend-item" style={styles.legendItem}>
-                        <span style={{ ...styles.legendDot, background: PALETTES.twoPlats.dark.bg, border: `1px solid ${PALETTES.twoPlats.dark.border}` }} />
-                        <span style={styles.legendText}>Multi-Platform</span>
-                    </div>
-                </div>
-
+            {/* Activity Level Legend */}
+            <div style={{ ...styles.legendRow, justifyContent: "flex-end" }}>
                 <div style={styles.legendScale}>
                     <span style={{ ...styles.legendScaleLabel, color: isDark ? "rgba(255, 255, 255, 0.5)" : "#64748B" }}>Less</span>
                     <span style={{ ...styles.legendCell, background: COLOR_EMPTY, border: `1px solid ${BORDER_EMPTY}` }} title="0 solves" />
-                    <span style={{ ...styles.legendCell, background: isDark ? "rgba(255, 255, 255, 0.18)" : "rgba(15, 23, 42, 0.15)", border: `1px solid ${isDark ? "rgba(255, 255, 255, 0.3)" : "rgba(15, 23, 42, 0.25)"}` }} title="1 solve" />
-                    <span style={{ ...styles.legendCell, background: isDark ? "rgba(255, 255, 255, 0.5)" : "rgba(15, 23, 42, 0.45)", border: `1px solid ${isDark ? "rgba(255, 255, 255, 0.7)" : "rgba(15, 23, 42, 0.6)"}` }} title="2 solves" />
-                    <span style={{ ...styles.legendCell, background: isDark ? "#FFFFFF" : "#0F172A", border: `1px solid ${isDark ? "#FFFFFF" : "#0F172A"}` }} title="3+ solves" />
+                    <span style={{ ...styles.legendCell, background: isDark ? "#0E4429" : "#BCE57A", border: `1px solid ${isDark ? "#166534" : "#A3D95B"}` }} title="1 solve" />
+                    <span style={{ ...styles.legendCell, background: isDark ? "#006D32" : "#66C45B", border: `1px solid ${isDark ? "#15803D" : "#4EB144"}` }} title="2 solves" />
+                    <span style={{ ...styles.legendCell, background: isDark ? "#26A641" : "#1F9D3B", border: `1px solid ${isDark ? "#39D353" : "#15803D"}` }} title="Active" />
+                    <span
+                        className="heatmap-fire-cell"
+                        style={{
+                            ...styles.legendCell,
+                            position: "relative",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            background: isDark ? "rgba(220, 38, 38, 0.85)" : "#EF4444",
+                            border: `1px solid ${isDark ? "rgba(248, 113, 113, 0.85)" : "#DC2626"}`
+                        }}
+                        title="3+ solves"
+                    >
+                        <div className="real-fire" aria-hidden="true">
+                            <span className="rf-outer" />
+                            <span className="rf-mid" />
+                            <span className="rf-core" />
+                        </div>
+                    </span>
                     <span style={{ ...styles.legendScaleLabel, color: isDark ? "rgba(255, 255, 255, 0.5)" : "#64748B" }}>More</span>
                 </div>
             </div>
