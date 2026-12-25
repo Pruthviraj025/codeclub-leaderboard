@@ -85,17 +85,24 @@ export default function AnalyticsPage() {
             details: d.details || {}
           })));
         } else {
-          const fallbackTotal = Array.isArray(res.breakdown)
-            ? res.breakdown.reduce((sum, b) => sum + (b.count || 0), 0)
-            : 0;
-          setDailyBars([{
-            date: 'range',
-            label: 'Past 7 days',
-            fullLabel: 'Past 7 days',
-            value: res.totalCount ?? fallbackTotal,
-            platforms: res.platforms || {},
-            details: res.details || {}
-          }]);
+          const dayList = days.length ? days : (await api.analyticsDays()).days;
+          const perDay = await Promise.all(
+            dayList.map(async d => {
+              const dayRes = await api.analyticsForDay(d.date);
+              const fallbackTotal = Array.isArray(dayRes.breakdown)
+                ? dayRes.breakdown.reduce((sum, b) => sum + (b.count || 0), 0)
+                : 0;
+              return {
+                date: d.date,
+                label: d.shortLabel || d.label,
+                fullLabel: d.label,
+                value: dayRes.totalCount ?? fallbackTotal,
+                platforms: dayRes.platforms || {},
+                details: dayRes.details || {}
+              };
+            })
+          );
+          setDailyBars(perDay);
         }
       }
     } catch (err) {
