@@ -23,8 +23,9 @@ export default function AnalyticsPage() {
   const [mode, setMode] = useState('range');
   const [days, setDays] = useState([]);
   const [selectedDay, setSelectedDay] = useState('');
-  const [analytics, setAnalytics] = useState({ totalCount: 0, platforms: {}, details: {} });
-  const [selectedPlatform, setSelectedPlatform] = useState(null);
+  const [dailyBars, setDailyBars] = useState([]);
+  const [drilldown, setDrilldown] = useState(null); // { title, platforms, details }
+  const [selectedPlatform, setSelectedPlatform] = useState('codeforces');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [expiringToday, setExpiringToday] = useState(null);
@@ -58,17 +59,45 @@ export default function AnalyticsPage() {
     setLoading(true);
     setError('');
     try {
-      const res = mode === 'day'
-        ? await api.analyticsForDay(selectedDay)
-        : await api.analyticsRange();
-      const fallbackTotal = Array.isArray(res.breakdown)
-        ? res.breakdown.reduce((sum, b) => sum + (b.count || 0), 0)
-        : 0;
-      setAnalytics({
-        totalCount: res.totalCount ?? fallbackTotal,
-        platforms: res.platforms || {},
-        details: res.details || {}
-      });
+      if (mode === 'day') {
+        const res = await api.analyticsForDay(selectedDay);
+        const dayMeta = days.find(d => d.date === selectedDay);
+        const fallbackTotal = Array.isArray(res.breakdown)
+          ? res.breakdown.reduce((sum, b) => sum + (b.count || 0), 0)
+          : 0;
+        setDailyBars([{
+          date: selectedDay,
+          label: dayMeta?.shortLabel || selectedDay,
+          fullLabel: dayMeta?.label || selectedDay,
+          value: res.totalCount ?? fallbackTotal,
+          platforms: res.platforms || {},
+          details: res.details || {}
+        }]);
+      } else {
+        const res = await api.analyticsRange();
+        if (Array.isArray(res.daily) && res.daily.length > 0) {
+          setDailyBars(res.daily.map(d => ({
+            date: d.date,
+            label: d.label,
+            fullLabel: d.fullLabel || d.label,
+            value: d.totalCount ?? 0,
+            platforms: d.platforms || {},
+            details: d.details || {}
+          })));
+        } else {
+          const fallbackTotal = Array.isArray(res.breakdown)
+            ? res.breakdown.reduce((sum, b) => sum + (b.count || 0), 0)
+            : 0;
+          setDailyBars([{
+            date: 'range',
+            label: 'Past 7 days',
+            fullLabel: 'Past 7 days',
+            value: res.totalCount ?? fallbackTotal,
+            platforms: res.platforms || {},
+            details: res.details || {}
+          }]);
+        }
+      }
     } catch (err) {
       setError(err.message);
     } finally {
@@ -79,16 +108,22 @@ export default function AnalyticsPage() {
   if (!user) return null;
 
   const activePlatformMeta = PLATFORMS.find(p => p.key === selectedPlatform);
-  const overviewData = [{ label: 'Problems Solved', value: analytics.totalCount }];
-  const detailData = selectedPlatform
-    ? (analytics.details[selectedPlatform] || []).map(d => ({ label: d.label, value: d.count }))
+  const detailData = drilldown
+    ? (drilldown.details[selectedPlatform] || []).map(d => ({ label: d.label, value: d.count }))
     : [];
-  const chartData = selectedPlatform ? detailData : overviewData;
+  const chartData = drilldown ? detailData : dailyBars;
+  const hasAnySolves = dailyBars.some(b => b.value > 0);
 
-  function openDrilldown() {
-    if (analytics.totalCount === 0) return;
-    const firstActive = PLATFORMS.find(p => (analytics.platforms[p.key] || 0) > 0);
+  function handleBarClick(entry) {
+    const bar = entry?.payload || entry;
+    if (!bar || !bar.value) return;
+    const firstActive = PLATFORMS.find(p => (bar.platforms?.[p.key] || 0) > 0);
     setSelectedPlatform(firstActive ? firstActive.key : 'codeforces');
+    setDrilldown({
+      title: bar.fullLabel || bar.label,
+      platforms: bar.platforms || {},
+      details: bar.details || {}
+    });
   }
 
   function renderTooltip({ active, payload, label }) {
@@ -102,26 +137,30 @@ export default function AnalyticsPage() {
       fontSize: 13,
       fontFamily: "'Space Grotesk', sans-serif",
       boxShadow: isDark ? '0 12px 30px rgba(0, 0, 0, 0.7)' : '0 8px 24px rgba(15, 23, 42, 0.08)',
-      minWidth: 175
+      minWidth: 185
     };
 
-    if (!selectedPlatform) {
+    if (!drilldown) {
+      const bar = payload[0].payload || {};
+      const plats = bar.platforms || {};
       return (
         <div style={cardStyle}>
           <div style={{ fontWeight: 700, marginBottom: 6 }}>
-            Total Solved: {analytics.totalCount}
+            {bar.fullLabel || label} · Solved: {bar.value ?? 0}
           </div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
             {PLATFORMS.map(p => (
               <div key={p.key} style={{ display: 'flex', justifyContent: 'space-between', gap: 14, fontSize: 12.5 }}>
                 <span style={{ color: p.color, fontWeight: 600 }}>{p.label}</span>
-                <span style={{ fontWeight: 600 }}>{analytics.platforms[p.key] || 0}</span>
+                <span style={{ fontWeight: 600 }}>{plats[p.key] || 0}</span>
               </div>
             ))}
           </div>
-          <div style={{ marginTop: 8, fontSize: 11, color: isDark ? 'rgba(255,255,255,0.5)' : '#64748B' }}>
-            Click bar for rating / difficulty details
-          </div>
+          {(bar.value || 0) > 0 && (
+            <div style={{ marginTop: 8, fontSize: 11, color: isDark ? 'rgba(255,255,255,0.5)' : '#64748B' }}>
+              Click bar for rating / difficulty details
+            </div>
+          )}
         </div>
       );
     }
@@ -150,7 +189,7 @@ export default function AnalyticsPage() {
             {MODES.map(m => (
               <button
                 key={m.key}
-                onClick={() => { setMode(m.key); setSelectedPlatform(null); }}
+                onClick={() => { setMode(m.key); setDrilldown(null); }}
                 style={{ ...styles.tab, ...(mode === m.key ? styles.tabActive : {}) }}
               >
                 {m.label}
@@ -163,7 +202,7 @@ export default function AnalyticsPage() {
               style={styles.select}
               className="mobile-full-width"
               value={selectedDay}
-              onChange={(e) => { setSelectedDay(e.target.value); setSelectedPlatform(null); }}
+              onChange={(e) => { setSelectedDay(e.target.value); setDrilldown(null); }}
             >
               {days.map(d => (
                 <option key={d.date} value={d.date}>{d.label}</option>
@@ -185,21 +224,21 @@ export default function AnalyticsPage() {
           <div style={{ ...styles.chartHeader, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
             <div>
               <div style={styles.chartTitle}>
-                {selectedPlatform ? `${activePlatformMeta?.label} Breakdown` : 'Solved Problems'}
+                {drilldown ? `${drilldown.title} · ${activePlatformMeta?.label}` : 'Solved Problems'}
               </div>
               <div style={styles.chartSubtitle}>
-                {selectedPlatform
+                {drilldown
                   ? (selectedPlatform === 'leetcode'
                     ? 'Grouped by Easy, Medium, and Hard'
                     : `Grouped by ${activePlatformMeta?.label} rating`)
-                  : 'Hover for per-platform counts · Click bar for rating / difficulty breakdown'}
+                  : 'Hover a date for per-platform counts · Click a bar for rating / difficulty breakdown'}
               </div>
             </div>
 
-            {selectedPlatform && (
+            {drilldown && (
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
                 <button
-                  onClick={() => setSelectedPlatform(null)}
+                  onClick={() => setDrilldown(null)}
                   style={{
                     ...styles.backBtn,
                     background: isDark ? '#26292E' : '#F3F4F6',
@@ -227,7 +266,7 @@ export default function AnalyticsPage() {
                         })
                       }}
                     >
-                      {p.label} ({analytics.platforms[p.key] || 0})
+                      {p.label} ({drilldown.platforms[p.key] || 0})
                     </button>
                   ))}
                 </div>
@@ -237,10 +276,10 @@ export default function AnalyticsPage() {
 
           {loading ? (
             <div style={styles.empty}>Loading analytics…</div>
-          ) : chartData.length === 0 || chartData.every(d => d.value === 0) ? (
+          ) : (!drilldown && !hasAnySolves) || (drilldown && chartData.length === 0) ? (
             <div style={styles.empty}>
-              {selectedPlatform
-                ? `No ${activePlatformMeta?.label} solves in this window.`
+              {drilldown
+                ? `No ${activePlatformMeta?.label} solves on ${drilldown.title}.`
                 : 'Nothing solved in this window yet.'}
             </div>
           ) : (
@@ -253,7 +292,7 @@ export default function AnalyticsPage() {
                     tick={{ fill: isDark ? 'rgba(255, 255, 255, 0.65)' : 'rgba(51, 65, 85, 0.85)', fontSize: 12, fontFamily: "'Space Grotesk', sans-serif" }}
                     stroke={isDark ? "rgba(255, 255, 255, 0.15)" : "rgba(15, 23, 42, 0.15)"}
                     label={{
-                      value: selectedPlatform ? activePlatformMeta?.xLabel : 'Total',
+                      value: drilldown ? activePlatformMeta?.xLabel : 'Date',
                       position: 'insideBottom',
                       offset: -14,
                       fill: isDark ? 'rgba(255, 255, 255, 0.55)' : 'rgba(100, 116, 139, 0.9)',
@@ -275,9 +314,9 @@ export default function AnalyticsPage() {
                   <Bar
                     dataKey="value"
                     radius={[6, 6, 0, 0]}
-                    maxBarSize={selectedPlatform ? 90 : 140}
-                    cursor={selectedPlatform ? 'default' : 'pointer'}
-                    onClick={!selectedPlatform ? openDrilldown : undefined}
+                    maxBarSize={drilldown ? 90 : 72}
+                    cursor={drilldown ? 'default' : 'pointer'}
+                    onClick={!drilldown ? handleBarClick : undefined}
                   >
                     {chartData.map((_, i) => (
                       <Cell key={i} fill={isDark ? "#9CA3AF" : "#64748B"} />

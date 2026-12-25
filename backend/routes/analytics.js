@@ -19,7 +19,8 @@ function trailingDays() {
     const d = new Date(now.getTime() - i * DAY_MS);
     days.push({
       date: dayKey(d),
-      label: d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
+      label: d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }),
+      shortLabel: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
     });
   }
   return days;
@@ -36,11 +37,7 @@ function sortBuckets(platform, entries) {
   });
 }
 
-async function buildAnalyticsData(matchQuery) {
-  const subs = await ScoredSubmission.find(matchQuery)
-    .select('platform problemRating difficulty')
-    .lean();
-
+function summarizeSubmissions(subs) {
   const platforms = { codeforces: 0, leetcode: 0, codechef: 0, atcoder: 0 };
   const maps = {
     codeforces: new Map(),
@@ -97,11 +94,14 @@ router.get('/day/:date', requireAuth, async (req, res) => {
     if (isNaN(start.getTime())) return res.status(400).json({ error: 'Invalid date' });
     const end = new Date(start.getTime() + DAY_MS);
 
-    const payload = await buildAnalyticsData({
+    const subs = await ScoredSubmission.find({
       userId: req.user._id,
       solvedAt: { $gte: start, $lt: end }
-    });
+    })
+      .select('platform problemRating difficulty solvedAt')
+      .lean();
 
+    const payload = summarizeSubmissions(subs);
     res.json({ date, ...payload });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -110,14 +110,38 @@ router.get('/day/:date', requireAuth, async (req, res) => {
 
 router.get('/range', requireAuth, async (req, res) => {
   try {
-    const windowStart = new Date(Date.now() - WINDOW_MS);
+    const days = trailingDays();
+    const start = new Date(`${days[0].date}T00:00:00.000Z`);
 
-    const payload = await buildAnalyticsData({
+    const subs = await ScoredSubmission.find({
       userId: req.user._id,
-      solvedAt: { $gte: windowStart }
+      solvedAt: { $gte: start }
+    })
+      .select('platform problemRating difficulty solvedAt')
+      .lean();
+
+    const byDate = new Map(days.map(d => [d.date, []]));
+    for (const s of subs) {
+      const key = dayKey(new Date(s.solvedAt));
+      if (byDate.has(key)) {
+        byDate.get(key).push(s);
+      }
+    }
+
+    const daily = days.map(d => {
+      const summary = summarizeSubmissions(byDate.get(d.date) || []);
+      return {
+        date: d.date,
+        label: d.shortLabel,
+        fullLabel: d.label,
+        totalCount: summary.totalCount,
+        platforms: summary.platforms,
+        details: summary.details
+      };
     });
 
-    res.json({ windowStart, ...payload });
+    const overall = summarizeSubmissions(subs);
+    res.json({ windowStart: start, daily, ...overall });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
