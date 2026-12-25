@@ -1157,11 +1157,11 @@ export default function ProfilePage() {
                     {isOwner &&
                         (profile.cfConnected || profile.lcConnected || profile.ccConnected || profile.atcoderConnected) && (
                             <div style={styles.cfConnect}>
-                                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "12px 18px" }}>
+                                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "16px" }}>
                                     {[
                                         profile.cfConnected && {
                                             key: "cf",
-                                            label: "CF",
+                                            label: "CODEFORCES",
                                             handle: profile.cfHandle,
                                             href: `https://codeforces.com/profile/${profile.cfHandle}`,
                                             title: "Open Codeforces profile",
@@ -1169,7 +1169,7 @@ export default function ProfilePage() {
                                         },
                                         profile.lcConnected && {
                                             key: "lc",
-                                            label: "LC",
+                                            label: "LEETCODE",
                                             handle: profile.lcUsername,
                                             href: `https://leetcode.com/${profile.lcUsername}/`,
                                             title: "Open LeetCode profile",
@@ -1177,7 +1177,7 @@ export default function ProfilePage() {
                                         },
                                         profile.ccConnected && {
                                             key: "cc",
-                                            label: "CC",
+                                            label: "CODECHEF",
                                             handle: profile.ccHandle,
                                             href: `https://www.codechef.com/users/${profile.ccHandle}`,
                                             title: "Open CodeChef profile",
@@ -1185,29 +1185,31 @@ export default function ProfilePage() {
                                         },
                                         profile.atcoderConnected && {
                                             key: "ac",
-                                            label: "AC",
+                                            label: "ATCODER",
                                             handle: profile.atcoderHandle,
                                             href: `https://atcoder.jp/users/${profile.atcoderHandle}`,
                                             title: "Open AtCoder profile",
                                             onDisconnect: handleDisconnectAtcoder
                                         }
                                     ].filter(Boolean).map(item => (
-                                        <div key={item.key} style={{ display: "inline-flex", alignItems: "center", gap: "8px", flexWrap: "nowrap" }}>
-                                            <span style={{ ...styles.eyebrow, marginBottom: 0 }}>
-                                                {item.label}
-                                            </span>
-                                            <a
-                                                href={item.href}
-                                                target="_blank"
-                                                rel="noreferrer"
-                                                style={{ color: "var(--text, #FFFFFF)", fontWeight: 600, fontSize: "13.5px", textDecoration: "none", whiteSpace: "nowrap" }}
-                                                title={item.title}
-                                            >
-                                                {item.handle} ↗
-                                            </a>
+                                        <div key={item.key} style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "8px" }}>
+                                            <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                                                <span style={{ ...styles.eyebrow, marginBottom: 0 }}>
+                                                    {item.label}
+                                                </span>
+                                                <a
+                                                    href={item.href}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    style={{ color: "var(--text, #FFFFFF)", fontWeight: 600, fontSize: "14px", textDecoration: "none", whiteSpace: "nowrap" }}
+                                                    title={item.title}
+                                                >
+                                                    {item.handle} ↗
+                                                </a>
+                                            </div>
                                             <button
                                                 className="profile-btn profile-btn-disconnect"
-                                                style={{ padding: "4px 10px", fontSize: "11px" }}
+                                                style={{ padding: "5px 12px", fontSize: "12px" }}
                                                 onClick={item.onDisconnect}
                                             >
                                                 Disconnect
