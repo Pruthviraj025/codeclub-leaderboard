@@ -53,15 +53,15 @@ html {
   --lc-accent: #FB923C;
   --lc-dim: rgba(252, 211, 77, 0.14);
   --lc-border: rgba(252, 211, 77, 0.35);
-  --cc-color: #D8B4FE;
-  --cc-accent: #D8B4FE;
-  --cc-dim: rgba(216, 180, 254, 0.14);
-  --cc-border: rgba(216, 180, 254, 0.35);
+  --cc-color: #D48843;
+  --cc-accent: #D48843;
+  --cc-dim: rgba(212, 136, 67, 0.14);
+  --cc-border: rgba(212, 136, 67, 0.35);
 
-  --ac-color: #4ADE80;
-  --ac-accent: #22C55E;
-  --ac-dim: rgba(74, 222, 128, 0.14);
-  --ac-border: rgba(74, 222, 128, 0.35);
+  --ac-color: #9CA3AF;
+  --ac-accent: #9CA3AF;
+  --ac-dim: rgba(156, 163, 175, 0.14);
+  --ac-border: rgba(156, 163, 175, 0.35);
   --admin-gold: #FFC12B;
   --admin-gold-dim: rgba(255, 193, 43, 0.12);
   --admin-accent: #FFC12B;
@@ -145,15 +145,15 @@ html {
   --lc-accent: #EA580C;
   --lc-dim: rgba(234, 88, 12, 0.08);
   --lc-border: rgba(234, 88, 12, 0.35);
-  --cc-color: #9333EA;
-  --cc-accent: #9333EA;
-  --cc-dim: rgba(147, 51, 234, 0.08);
-  --cc-border: rgba(147, 51, 234, 0.35);
+  --cc-color: #8B4513;
+  --cc-accent: #8B4513;
+  --cc-dim: rgba(139, 69, 19, 0.1);
+  --cc-border: rgba(139, 69, 19, 0.35);
 
-  --ac-color: #16A34A;
-  --ac-accent: #15803D;
-  --ac-dim: rgba(22, 163, 74, 0.08);
-  --ac-border: rgba(22, 163, 74, 0.35);
+  --ac-color: #64748B;
+  --ac-accent: #475569;
+  --ac-dim: rgba(100, 116, 139, 0.1);
+  --ac-border: rgba(100, 116, 139, 0.35);
   --admin-gold: #D97706;
   --admin-gold-dim: rgba(217, 119, 6, 0.1);
   --admin-accent: #D97706;

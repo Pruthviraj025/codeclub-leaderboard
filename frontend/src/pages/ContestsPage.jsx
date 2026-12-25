@@ -394,8 +394,8 @@ export default function ContestsPage() {
         {!loading && (platform === 'all' || platform === 'atcoder') && (
           <div style={{ marginBottom: '40px' }}>
             <div style={styles.platformHeader}>
-              <AtCoderIcon size={18} color="#4ADE80" style={{ marginRight: '8px' }} />
-              <span style={{ color: '#4ADE80' }}>AtCoder Contests</span>
+              <AtCoderIcon size={18} style={{ marginRight: '8px' }} />
+              <span style={{ color: 'var(--ac-color, #9CA3AF)' }}>AtCoder Contests</span>
             </div>
 
             {acCategories.map(cat => {
@@ -674,7 +674,7 @@ const styles = {
   tabActiveAC: {
     background: 'rgba(74, 222, 128, 0.2)',
     border: '1px solid rgba(74, 222, 128, 0.4)',
-    color: '#4ADE80',
+    color: 'var(--ac-color, #9CA3AF)',
     fontWeight: 600
   },
   searchAndFilters: {

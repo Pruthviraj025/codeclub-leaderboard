@@ -1328,7 +1328,7 @@ export default function ProfilePage() {
                         <div style={styles.cfConnect}>
                             {!profile.ccConnected && (
                                 <>
-                                    <div style={{ ...styles.eyebrow, color: "#D8B4FE" }}>
+                                    <div style={{ ...styles.eyebrow, color: "var(--cc-color, #D48843)" }}>
                                         CONNECT CODECHEF
                                     </div>
                                     <div style={{ ...styles.privateLine, marginBottom: 12 }}>
@@ -1356,7 +1356,7 @@ export default function ProfilePage() {
                                                     href={ccVerifyInfo.problemUrl}
                                                     target="_blank"
                                                     rel="noreferrer"
-                                                    style={{ ...styles.link, color: "#D8B4FE" }}
+                                                    style={{ ...styles.link, color: "var(--cc-color, #D48843)" }}
                                                 >
                                                     problem {ccVerifyInfo.problemCode}
                                                 </a>{" "}
@@ -1385,7 +1385,7 @@ export default function ProfilePage() {
                         <div style={styles.cfConnect}>
                             {!profile.atcoderConnected && (
                                 <>
-                                    <div style={{ ...styles.eyebrow, color: "#4ADE80" }}>
+                                    <div style={{ ...styles.eyebrow, color: "var(--ac-color, #9CA3AF)" }}>
                                         CONNECT ATCODER
                                     </div>
                                     <div style={{ ...styles.privateLine, marginBottom: 12 }}>
@@ -1413,7 +1413,7 @@ export default function ProfilePage() {
                                                     href={acVerifyInfo.settingsUrl || "https://atcoder.jp/settings"}
                                                     target="_blank"
                                                     rel="noreferrer"
-                                                    style={{ ...styles.link, color: "#4ADE80" }}
+                                                    style={{ ...styles.link, color: "var(--ac-color, #9CA3AF)" }}
                                                 >
                                                     Profile Settings
                                                 </a>{" "}
@@ -1427,7 +1427,7 @@ export default function ProfilePage() {
                                                     borderRadius: "10px",
                                                     background: "rgba(74, 222, 128, 0.08)",
                                                     fontFamily: "'Space Grotesk', sans-serif",
-                                                    color: "#4ADE80",
+                                                    color: "var(--ac-color, #9CA3AF)",
                                                     fontSize: "15px",
                                                     fontWeight: 700,
                                                     display: "inline-block"
@@ -1500,7 +1500,7 @@ export default function ProfilePage() {
                                                     padding: "3px 8px",
                                                     borderRadius: "6px",
                                                     fontFamily: "'Space Grotesk', sans-serif",
-                                                    color: isCf ? "#7DD3FC" : isCc ? "#D8B4FE" : isAc ? "#4ADE80" : "#FB923C",
+                                                    color: isCf ? "#7DD3FC" : isCc ? "var(--cc-color, #D48843)" : isAc ? "var(--ac-color, #9CA3AF)" : "#FB923C",
                                                     background: isCf ? "rgba(99, 223, 255, 0.12)" : isCc ? "rgba(216, 180, 254, 0.12)" : isAc ? "rgba(74, 222, 128, 0.12)" : "rgba(251, 146, 60, 0.12)",
                                                     border: `1px solid ${isCf ? "rgba(99, 223, 255, 0.25)" : isCc ? "rgba(216, 180, 254, 0.25)" : isAc ? "rgba(74, 222, 128, 0.25)" : "rgba(251, 146, 60, 0.25)"}`
                                                 }}

@@ -145,8 +145,8 @@ export default function LeaderboardPage() {
 
       {cfMsg && <div style={{ ...styles.refreshMsg, color: '#7DD3FC' }}>{cfMsg}</div>}
       {lcMsg && <div style={{ ...styles.refreshMsg, color: '#FCD34D' }}>{lcMsg}</div>}
-      {ccMsg && <div style={{ ...styles.refreshMsg, color: '#D8B4FE' }}>{ccMsg}</div>}
-      {acMsg && <div style={{ ...styles.refreshMsg, color: 'var(--ac-color, #4ADE80)' }}>{acMsg}</div>}
+      {ccMsg && <div style={{ ...styles.refreshMsg, color: 'var(--cc-color, #D48843)' }}>{ccMsg}</div>}
+      {acMsg && <div style={{ ...styles.refreshMsg, color: 'var(--ac-color, #9CA3AF)' }}>{acMsg}</div>}
       {error && <div style={styles.error}>{error}</div>}
 
       <div style={styles.queue} className="leaderboard-queue">
@@ -490,7 +490,7 @@ function InfoModal({ onClose }) {
               {CODECHEF_MAP.map(([range, points]) => (
                 <div key={range} style={styles.ratingCell}>
                   <span className="mono" style={{ ...styles.ratingNum, fontSize: '9px' }}>{range}</span>
-                  <span className="mono" style={{ ...styles.ratingPts, color: '#D8B4FE' }}>{points}</span>
+                  <span className="mono" style={{ ...styles.ratingPts, color: 'var(--cc-color, #D48843)' }}>{points}</span>
                 </div>
               ))}
             </div>
@@ -502,7 +502,7 @@ function InfoModal({ onClose }) {
               {ATCODER_MAP.map(([range, points]) => (
                 <div key={range} style={styles.ratingCell}>
                   <span className="mono" style={{ ...styles.ratingNum, fontSize: '9px' }}>{range}</span>
-                  <span className="mono" style={{ ...styles.ratingPts, color: '#4ADE80' }}>{points}</span>
+                  <span className="mono" style={{ ...styles.ratingPts, color: 'var(--ac-color, #9CA3AF)' }}>{points}</span>
                 </div>
               ))}
             </div>
