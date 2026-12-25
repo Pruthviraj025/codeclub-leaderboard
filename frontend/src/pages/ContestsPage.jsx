@@ -9,13 +9,22 @@ const LC_CATEGORY_ORDER = ['Upcoming & Live', 'Weekly Contest', 'Biweekly Contes
 const CC_CATEGORY_ORDER = ['Upcoming & Live', 'Starters', 'Cook-Off', 'Lunchtime', 'DSA Challenges', 'Other Contests'];
 const AC_CATEGORY_ORDER = ['Upcoming & Live', 'ABC', 'ARC', 'AGC', 'AHC', 'Other Contests'];
 
-function CodeChefIcon({ size = 18, color = '#D48843', style = {} }) {
+function CodeChefIcon({ size = 18, style = {} }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" style={style} xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 3C8.5 3 6.5 5.5 6.5 8.5C5.5 8.8 4 9.8 4 12C4 14.5 6 15.5 7 15.8V19C7 19.6 7.4 20 8 20H16C16.6 20 17 19.6 17 19V15.8C18 15.5 20 14.5 20 12C20 9.8 18.5 8.8 17.5 8.5C17.5 5.5 15.5 3 12 3Z" fill={color} />
-      <circle cx="9.5" cy="11.5" r="1.3" fill="#1A1815" />
-      <circle cx="14.5" cy="11.5" r="1.3" fill="#1A1815" />
-      <path d="M10 15C11 15.8 13 15.8 14 15" stroke="#1A1815" strokeWidth="1.2" strokeLinecap="round" />
+      <rect x="2" y="2" width="20" height="20" rx="4" fill="#5B3219" />
+      <text
+        x="12"
+        y="15.8"
+        textAnchor="middle"
+        fill="#FFFFFF"
+        fontSize="12.5"
+        fontWeight="800"
+        fontFamily="Arial, Helvetica, sans-serif"
+        letterSpacing="-0.5"
+      >
+        cc
+      </text>
     </svg>
   );
 }
