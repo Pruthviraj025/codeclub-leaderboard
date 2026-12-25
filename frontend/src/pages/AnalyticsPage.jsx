@@ -75,9 +75,6 @@ export default function AnalyticsPage() {
         <div style={styles.titleRow}>
           <div>
             <h1 style={styles.title}>Analytics &amp; Insights</h1>
-            <p style={styles.subtitle}>
-              Track your problem-solving frequency, distribution across difficulty ratings, and expiring points.
-            </p>
           </div>
         </div>
 
