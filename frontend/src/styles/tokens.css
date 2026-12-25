@@ -521,8 +521,8 @@ input:focus {
   right: 14px;
   height: 1.5px;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(112, 66, 255, 0.3) 0%, rgba(139, 92, 246, 0.75) 50%, rgba(112, 66, 255, 0.3) 100%);
-  box-shadow: 0 0 8px rgba(112, 66, 255, 0.35);
+  background: linear-gradient(90deg, rgba(255, 193, 43, 0.25) 0%, rgba(252, 211, 77, 0.85) 50%, rgba(255, 193, 43, 0.25) 100%);
+  box-shadow: 0 0 8px rgba(255, 193, 43, 0.35);
   opacity: 0;
   transform: scaleX(0.3);
   transform-origin: center;
@@ -561,8 +561,8 @@ input:focus {
   opacity: 1 !important;
   transform: scaleX(1) !important;
   height: 2px !important;
-  background: linear-gradient(90deg, rgba(112, 66, 255, 0.5) 0%, #8B5CF6 50%, rgba(112, 66, 255, 0.5) 100%) !important;
-  box-shadow: 0 0 10px rgba(112, 66, 255, 0.5) !important;
+  background: linear-gradient(90deg, rgba(255, 193, 43, 0.45) 0%, #FBBF24 50%, rgba(255, 193, 43, 0.45) 100%) !important;
+  box-shadow: 0 0 10px rgba(255, 193, 43, 0.45) !important;
 }
 
 .nav-link.active:hover,
@@ -587,12 +587,12 @@ input:focus {
 }
 
 .nav-link:hover svg {
-  color: #C4B5FD;
+  color: #FDE68A;
 }
 
 .nav-link.active svg {
-  color: #A78BFA;
-  filter: drop-shadow(0 0 8px rgba(67, 0, 255, 0.65));
+  color: #FBBF24;
+  filter: drop-shadow(0 0 8px rgba(255, 193, 43, 0.55));
 }
 
 /* Sidebar Admin Navigation — Minimal Grain Mass Yellowish-Orange (#FFC12B) (NO CARD) */
@@ -1810,19 +1810,19 @@ input:focus {
 
 [data-theme="light"] .nav-link:hover svg,
 .theme-light .nav-link:hover svg {
-  color: #4300FF !important;
+  color: #D97706 !important;
 }
 
 [data-theme="light"] .nav-link.active svg,
 .theme-light .nav-link.active svg {
-  color: #4300FF !important;
-  filter: drop-shadow(0 0 6px rgba(67, 0, 255, 0.35)) !important;
+  color: #D97706 !important;
+  filter: drop-shadow(0 0 6px rgba(217, 119, 6, 0.35)) !important;
 }
 
 [data-theme="light"] .nav-link::after,
 .theme-light .nav-link::after {
-  background: linear-gradient(90deg, rgba(67, 0, 255, 0.4) 0%, #4300FF 50%, rgba(67, 0, 255, 0.4) 100%) !important;
-  box-shadow: 0 0 8px rgba(67, 0, 255, 0.35) !important;
+  background: linear-gradient(90deg, rgba(217, 119, 6, 0.4) 0%, #D97706 50%, rgba(217, 119, 6, 0.4) 100%) !important;
+  box-shadow: 0 0 8px rgba(217, 119, 6, 0.35) !important;
 }
 
 [data-theme="light"] .nav-link-admin,
