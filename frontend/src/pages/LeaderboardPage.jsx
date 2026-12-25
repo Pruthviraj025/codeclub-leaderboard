@@ -639,7 +639,7 @@ const styles = {
     fontSize: '13px',
     letterSpacing: '1px',
     fontWeight: 600,
-    color: 'var(--accent-green, #5EEAD4)',
+    color: 'var(--accent-gold, #FBBF24)',
     marginBottom: 'var(--space-2)'
   },
   list: {
