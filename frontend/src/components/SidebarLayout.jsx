@@ -278,6 +278,8 @@ const styles = {
     gap: '6px',
     flex: 1,
     overflowY: 'auto',
+    overflowX: 'hidden',
+    padding: '2px 3px',
     minHeight: 0,
     position: 'relative',
     zIndex: 2
