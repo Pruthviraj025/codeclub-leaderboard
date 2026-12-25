@@ -8,7 +8,8 @@
     <script>
       (function() {
         try {
-          var saved = localStorage.getItem('cc_theme');
+          localStorage.removeItem('cc_theme');
+          var saved = sessionStorage.getItem('cc_theme');
           var theme = saved === 'dark' ? 'dark' : 'light';
           if (theme === 'dark') {
             document.documentElement.setAttribute('data-theme', 'dark');

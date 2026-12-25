@@ -29,24 +29,20 @@ function applyThemeToDOM(nextTheme) {
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(() => {
     try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      localStorage.removeItem(THEME_STORAGE_KEY);
+      const saved = sessionStorage.getItem(THEME_STORAGE_KEY);
       if (saved === 'light' || saved === 'dark') {
         return saved;
       }
-      // Default to dark mode for CodeClub, or check OS preference
-      if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
-        // If user explicitly configured OS to light and has no previous preference
-        return 'light';
-      }
     } catch {
-      // Ignore localStorage read errors (incognito mode, etc.)
+      // Ignore storage read errors
     }
     return 'light';
   });
 
   useEffect(() => {
     try {
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
+      sessionStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
       // Ignore
     }
