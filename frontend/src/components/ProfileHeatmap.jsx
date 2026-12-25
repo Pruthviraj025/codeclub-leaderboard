@@ -993,7 +993,7 @@ const styles = {
         fontSize: "12.5px",
         fontWeight: 600,
         letterSpacing: "2.5px",
-        color: "#5EEAD4",
+        color: "var(--text, #FFFFFF)",
         fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         textTransform: "uppercase"
     },

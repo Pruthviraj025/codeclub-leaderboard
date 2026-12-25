@@ -412,7 +412,7 @@ const styles = {
     fontSize: '12px',
     fontWeight: 600,
     letterSpacing: '2.5px',
-    color: '#5EEAD4',
+    color: 'var(--text, #FFFFFF)',
     marginBottom: '8px',
     textTransform: 'uppercase',
     userSelect: 'none'

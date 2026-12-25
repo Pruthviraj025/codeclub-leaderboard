@@ -1792,7 +1792,7 @@ const styles = {
     },
 
     eyebrow: {
-        color: "var(--accent-green, #5EEAD4)",
+        color: "var(--text, #FFFFFF)",
         fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         fontSize: "13px",
         fontWeight: 600,
