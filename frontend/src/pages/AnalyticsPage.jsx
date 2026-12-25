@@ -159,14 +159,14 @@ export default function AnalyticsPage() {
                       marginBottom: 4
                     }}
                     itemStyle={{
-                      color: isDark ? '#5EEAD4' : '#0F766E',
+                      color: isDark ? '#D1D5DB' : '#475569',
                       fontWeight: 500
                     }}
                     formatter={(value) => [value, yLabel]}
                   />
                   <Bar dataKey="value" radius={[6, 6, 0, 0]}>
                     {chartData.map((_, i) => (
-                      <Cell key={i} fill={isDark ? "#5EEAD4" : "#0D9488"} />
+                      <Cell key={i} fill={isDark ? "#9CA3AF" : "#64748B"} />
                     ))}
                   </Bar>
                 </BarChart>
