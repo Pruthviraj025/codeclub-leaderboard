@@ -61,8 +61,11 @@ export default function AnalyticsPage() {
       const res = mode === 'day'
         ? await api.analyticsForDay(selectedDay)
         : await api.analyticsRange();
+      const fallbackTotal = Array.isArray(res.breakdown)
+        ? res.breakdown.reduce((sum, b) => sum + (b.count || 0), 0)
+        : 0;
       setAnalytics({
-        totalCount: res.totalCount ?? 0,
+        totalCount: res.totalCount ?? fallbackTotal,
         platforms: res.platforms || {},
         details: res.details || {}
       });
