@@ -143,10 +143,10 @@ export default function LeaderboardPage() {
         </div>
       </div>
 
-      {cfMsg && <div style={{ ...styles.refreshMsg, color: '#7DD3FC' }}>{cfMsg}</div>}
-      {lcMsg && <div style={{ ...styles.refreshMsg, color: '#FCD34D' }}>{lcMsg}</div>}
-      {ccMsg && <div style={{ ...styles.refreshMsg, color: 'var(--cc-color, #A05A2C)' }}>{ccMsg}</div>}
-      {acMsg && <div style={{ ...styles.refreshMsg, color: 'var(--ac-color, #9CA3AF)' }}>{acMsg}</div>}
+      {cfMsg && <div style={{ ...styles.refreshMsg, color: 'var(--cf-color, #7DD3FC)' }}>{cfMsg}</div>}
+      {lcMsg && <div style={{ ...styles.refreshMsg, color: 'var(--lc-color, #FCD34D)' }}>{lcMsg}</div>}
+      {ccMsg && <div style={{ ...styles.refreshMsg, color: '#D48843' }}>{ccMsg}</div>}
+      {acMsg && <div style={{ ...styles.refreshMsg, color: 'var(--text, #E5E7EB)' }}>{acMsg}</div>}
       {error && <div style={styles.error}>{error}</div>}
 
       <div style={styles.queue} className="leaderboard-queue">
