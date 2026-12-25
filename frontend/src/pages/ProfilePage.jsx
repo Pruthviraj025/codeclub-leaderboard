@@ -439,25 +439,14 @@ export default function ProfilePage() {
                     .profile-stat-box:active {
                         transform: translateY(0) scale(0.99);
                     }
-                    .profile-stat-box-cf:hover {
-                        background: rgba(56, 189, 248, 0.07) !important;
-                        border-color: rgba(56, 189, 248, 0.4) !important;
-                        box-shadow: 0 10px 24px rgba(56, 189, 248, 0.12), inset 0 1px 0 rgba(125, 211, 252, 0.15) !important;
-                    }
-                    .profile-stat-box-lc:hover {
-                        background: rgba(251, 146, 60, 0.07) !important;
-                        border-color: rgba(251, 146, 60, 0.4) !important;
-                        box-shadow: 0 10px 24px rgba(251, 146, 60, 0.12), inset 0 1px 0 rgba(251, 146, 60, 0.15) !important;
-                    }
-                    .profile-stat-box-cc:hover {
-                        background: rgba(216, 180, 254, 0.07) !important;
-                        border-color: rgba(216, 180, 254, 0.4) !important;
-                        box-shadow: 0 10px 24px rgba(216, 180, 254, 0.12), inset 0 1px 0 rgba(216, 180, 254, 0.15) !important;
-                    }
+                    .profile-stat-box-cf:hover,
+                    .profile-stat-box-lc:hover,
+                    .profile-stat-box-cc:hover,
+                    .profile-stat-box-ac:hover,
                     .profile-stat-box-total:hover {
-                        background: rgba(94, 234, 212, 0.07) !important;
-                        border-color: rgba(94, 234, 212, 0.4) !important;
-                        box-shadow: 0 10px 24px rgba(94, 234, 212, 0.12), inset 0 1px 0 rgba(94, 234, 212, 0.15) !important;
+                        background: rgba(255, 255, 255, 0.05) !important;
+                        border-color: #6B7280 !important;
+                        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
                     }
 
                     .profile-platform-link {
@@ -895,31 +884,31 @@ export default function ProfilePage() {
                             variant="total"
                             label="TOTAL POINTS"
                             value={profile.totalPoints || 0}
-                            color="var(--accent-green, #5EEAD4)"
+                            color="var(--text, #FFFFFF)"
                         />
                         <Stat
                             variant="cf"
                             label="CF POINTS"
                             value={profile.codeforcesPoints || 0}
-                            color="var(--cf-color, #7DD3FC)"
+                            color="var(--text, #FFFFFF)"
                         />
                         <Stat
                             variant="lc"
                             label="LC POINTS"
                             value={profile.leetcodePoints || 0}
-                            color="var(--lc-color, #FB923C)"
+                            color="var(--text, #FFFFFF)"
                         />
                         <Stat
                             variant="cc"
                             label="CC POINTS"
                             value={profile.codechefPoints || 0}
-                            color="var(--cc-color, #D8B4FE)"
+                            color="var(--text, #FFFFFF)"
                         />
                         <Stat
                             variant="ac"
                             label="AC POINTS"
                             value={profile.atcoderPoints || 0}
-                            color="var(--ac-color, #4ADE80)"
+                            color="var(--text, #FFFFFF)"
                         />
                     </div>
 
@@ -1613,40 +1602,9 @@ function Stat({
     variant = "default"
 }) {
     const variantStyles = {
-        cf: {
-            bg: "var(--cf-dim, rgba(56, 189, 248, 0.035))",
-            border: "var(--cf-border, rgba(56, 189, 248, 0.16))",
-            labelColor: "var(--cf-accent, #7DD3FC)"
-        },
-        lc: {
-            bg: "var(--lc-dim, rgba(251, 146, 60, 0.035))",
-            border: "var(--lc-border, rgba(251, 146, 60, 0.16))",
-            labelColor: "var(--lc-accent, #FB923C)"
-        },
-        cc: {
-            bg: "var(--cc-dim, rgba(216, 180, 254, 0.035))",
-            border: "var(--cc-border, rgba(216, 180, 254, 0.16))",
-            labelColor: "var(--cc-accent, #D8B4FE)"
-        },
-        ac: {
-            bg: "var(--ac-dim, rgba(74, 222, 128, 0.035))",
-            border: "var(--ac-border, rgba(74, 222, 128, 0.16))",
-            labelColor: "var(--ac-accent, #4ADE80)"
-        },
-        total: {
-            bg: "var(--accent-green-dim, rgba(94, 234, 212, 0.035))",
-            border: "var(--accent-green-dim, rgba(94, 234, 212, 0.18))",
-            labelColor: "var(--accent-green, #5EEAD4)"
-        },
-        default: {
-            bg: "var(--surface-raised, rgba(255, 255, 255, 0.03))",
-            border: "var(--border, rgba(255, 255, 255, 0.07))",
-            labelColor: "var(--text-dim, rgba(255, 255, 255, 0.6))"
-        }
-    }[variant] || {
-        bg: "var(--surface-raised, rgba(255, 255, 255, 0.03))",
-        border: "var(--border, rgba(255, 255, 255, 0.07))",
-        labelColor: "var(--text-dim, rgba(255, 255, 255, 0.6))"
+        bg: "var(--surface-raised, #16191F)",
+        border: "var(--border, #374151)",
+        labelColor: "var(--text-dim, #9CA3AF)"
     };
 
     return (
