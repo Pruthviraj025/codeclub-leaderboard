@@ -19,12 +19,22 @@ function CodeChefIcon({ size = 18, style = {} }) {
   );
 }
 
-function AtCoderIcon({ size = 18, color = '#4ADE80', style = {} }) {
+function AtCoderIcon({ size = 18, style = {} }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" style={style} xmlns="http://www.w3.org/2000/svg">
-      <circle cx="12" cy="12" r="10" fill="#202020" stroke={color} strokeWidth="1.5" />
-      <path d="M12 6L6.5 18H9.5L10.8 15H13.2L14.5 18H17.5L12 6Z" fill={color} />
-      <path d="M11.2 13H12.8" stroke="#202020" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M7.5 5.2L9.2 3L12 4.6L14.8 3L16.5 5.2H7.5Z" fill="#D1D5DB" />
+      <path
+        d="M5.5 6.5H18.5V12.5C18.5 16.8 12 20.8 12 20.8C12 20.8 5.5 16.8 5.5 12.5V6.5Z"
+        fill="#1F242D"
+        stroke="#D1D5DB"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="10.8" r="2.7" stroke="#9CA3AF" strokeWidth="1" />
+      <ellipse cx="12" cy="10.8" rx="1.2" ry="2.7" stroke="#9CA3AF" strokeWidth="0.9" />
+      <line x1="9.3" y1="10.8" x2="14.7" y2="10.8" stroke="#9CA3AF" strokeWidth="0.9" />
+      <path d="M9.4 17.1L10.6 14.7L11.8 17.1" stroke="#F3F4F6" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M14.7 15.1A1.2 1.2 0 1 0 14.7 16.9" stroke="#F3F4F6" strokeWidth="1.25" strokeLinecap="round" />
     </svg>
   );
 }
