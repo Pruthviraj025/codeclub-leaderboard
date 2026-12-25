@@ -495,15 +495,21 @@ export default function ProfilePage() {
                         will-change: transform, box-shadow;
                     }
                     .profile-back-btn:hover {
-                        background: rgba(94, 234, 212, 0.08);
-                        border-color: rgba(94, 234, 212, 0.45);
-                        color: #5EEAD4;
+                        background: rgba(251, 191, 36, 0.08);
+                        border-color: rgba(251, 191, 36, 0.45);
+                        color: #FBBF24;
                         transform: translateY(-1.5px);
-                        box-shadow: 0 6px 20px rgba(94, 234, 212, 0.18), inset 0 1px 0 rgba(94, 234, 212, 0.2);
+                        box-shadow: 0 6px 20px rgba(251, 191, 36, 0.18), inset 0 1px 0 rgba(251, 191, 36, 0.2);
                     }
                     .profile-back-btn:active {
                         transform: translateY(1px) scale(0.98);
-                        background: rgba(94, 234, 212, 0.14);
+                        background: rgba(251, 191, 36, 0.14);
+                    }
+                    [data-theme="light"] .profile-back-btn:hover {
+                        background: rgba(217, 119, 6, 0.08);
+                        border-color: rgba(217, 119, 6, 0.45);
+                        color: #B45309;
+                        box-shadow: 0 6px 20px rgba(217, 119, 6, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.6);
                     }
 
                     .profile-btn {
