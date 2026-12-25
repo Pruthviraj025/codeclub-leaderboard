@@ -53,10 +53,10 @@ html {
   --lc-accent: #FB923C;
   --lc-dim: rgba(252, 211, 77, 0.14);
   --lc-border: rgba(252, 211, 77, 0.35);
-  --cc-color: #D48843;
-  --cc-accent: #D48843;
-  --cc-dim: rgba(212, 136, 67, 0.14);
-  --cc-border: rgba(212, 136, 67, 0.35);
+  --cc-color: #A05A2C;
+  --cc-accent: #A05A2C;
+  --cc-dim: rgba(160, 90, 44, 0.16);
+  --cc-border: rgba(160, 90, 44, 0.4);
 
   --ac-color: #9CA3AF;
   --ac-accent: #9CA3AF;
@@ -145,10 +145,10 @@ html {
   --lc-accent: #EA580C;
   --lc-dim: rgba(234, 88, 12, 0.08);
   --lc-border: rgba(234, 88, 12, 0.35);
-  --cc-color: #8B4513;
-  --cc-accent: #8B4513;
-  --cc-dim: rgba(139, 69, 19, 0.1);
-  --cc-border: rgba(139, 69, 19, 0.35);
+  --cc-color: #6B3410;
+  --cc-accent: #6B3410;
+  --cc-dim: rgba(107, 52, 16, 0.12);
+  --cc-border: rgba(107, 52, 16, 0.35);
 
   --ac-color: #64748B;
   --ac-accent: #475569;

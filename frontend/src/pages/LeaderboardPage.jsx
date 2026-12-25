@@ -145,7 +145,7 @@ export default function LeaderboardPage() {
 
       {cfMsg && <div style={{ ...styles.refreshMsg, color: '#7DD3FC' }}>{cfMsg}</div>}
       {lcMsg && <div style={{ ...styles.refreshMsg, color: '#FCD34D' }}>{lcMsg}</div>}
-      {ccMsg && <div style={{ ...styles.refreshMsg, color: 'var(--cc-color, #D48843)' }}>{ccMsg}</div>}
+      {ccMsg && <div style={{ ...styles.refreshMsg, color: 'var(--cc-color, #A05A2C)' }}>{ccMsg}</div>}
       {acMsg && <div style={{ ...styles.refreshMsg, color: 'var(--ac-color, #9CA3AF)' }}>{acMsg}</div>}
       {error && <div style={styles.error}>{error}</div>}
 
@@ -248,7 +248,7 @@ export default function LeaderboardPage() {
                 {row.leetcodePoints}
               </span>
 
-              <span style={{ ...styles.col, width: '70px', textAlign: 'right', color: 'var(--cc-color, #D8B4FE)', fontWeight: 600, fontSize: '15px' }} className="queue-col-cc">
+              <span style={{ ...styles.col, width: '70px', textAlign: 'right', color: 'var(--cc-color, #A05A2C)', fontWeight: 600, fontSize: '15px' }} className="queue-col-cc">
                 {row.codechefPoints || 0}
               </span>
 
@@ -490,7 +490,7 @@ function InfoModal({ onClose }) {
               {CODECHEF_MAP.map(([range, points]) => (
                 <div key={range} style={styles.ratingCell}>
                   <span className="mono" style={{ ...styles.ratingNum, fontSize: '9px' }}>{range}</span>
-                  <span className="mono" style={{ ...styles.ratingPts, color: 'var(--cc-color, #D48843)' }}>{points}</span>
+                  <span className="mono" style={{ ...styles.ratingPts, color: 'var(--cc-color, #A05A2C)' }}>{points}</span>
                 </div>
               ))}
             </div>

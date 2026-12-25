@@ -14,7 +14,7 @@ const MODES = [
 const PLATFORMS = [
   { key: 'codeforces', label: 'Codeforces', color: '#38BDF8', xLabel: 'Rating' },
   { key: 'leetcode', label: 'LeetCode', color: '#FB923C', xLabel: 'Difficulty' },
-  { key: 'codechef', label: 'CodeChef', color: '#D48843', xLabel: 'Rating' },
+  { key: 'codechef', label: 'CodeChef', color: '#A05A2C', xLabel: 'Rating' },
   { key: 'atcoder', label: 'AtCoder', color: '#9CA3AF', xLabel: 'Rating' }
 ];
 
