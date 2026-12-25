@@ -1411,8 +1411,8 @@ input:focus {
 }
 
 [data-theme="light"] .nav-link::after {
-  background: linear-gradient(90deg, rgba(67, 0, 255, 0.3) 0%, #4300FF 50%, rgba(67, 0, 255, 0.3) 100%) !important;
-  box-shadow: 0 0 8px rgba(67, 0, 255, 0.35) !important;
+  background: linear-gradient(90deg, rgba(217, 119, 6, 0.35) 0%, #D97706 50%, rgba(217, 119, 6, 0.35) 100%) !important;
+  box-shadow: 0 0 8px rgba(217, 119, 6, 0.35) !important;
 }
 
 [data-theme="light"] .nav-link:hover,
@@ -1426,9 +1426,10 @@ input:focus {
   font-weight: 600 !important;
 }
 
-[data-theme="light"] .nav-link.active::after {
-  background: linear-gradient(90deg, rgba(67, 0, 255, 0.5) 0%, #4300FF 50%, rgba(67, 0, 255, 0.5) 100%) !important;
-  box-shadow: 0 0 10px rgba(67, 0, 255, 0.45) !important;
+[data-theme="light"] .nav-link.active::after,
+.theme-light .nav-link.active::after {
+  background: linear-gradient(90deg, rgba(217, 119, 6, 0.5) 0%, #D97706 50%, rgba(217, 119, 6, 0.5) 100%) !important;
+  box-shadow: 0 0 10px rgba(217, 119, 6, 0.45) !important;
 }
 
 [data-theme="light"] .nav-link svg {
@@ -1436,12 +1437,12 @@ input:focus {
 }
 
 [data-theme="light"] .nav-link:hover svg {
-  color: #4300FF !important;
+  color: #D97706 !important;
 }
 
 [data-theme="light"] .nav-link.active svg {
-  color: #4300FF !important;
-  filter: drop-shadow(0 0 6px rgba(67, 0, 255, 0.35)) !important;
+  color: #D97706 !important;
+  filter: drop-shadow(0 0 6px rgba(217, 119, 6, 0.35)) !important;
 }
 
 /* Admin Sidebar Nav in Light Theme — Warm Amber/Orange Minimal Line */
