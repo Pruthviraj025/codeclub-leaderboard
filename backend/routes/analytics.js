@@ -5,9 +5,11 @@ const ScoredSubmission = require('../models/ScoredSubmission');
 const router = express.Router();
 const WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
+const PLATFORMS = ['codeforces', 'leetcode', 'codechef', 'atcoder'];
+const LC_ORDER = { Easy: 1, Medium: 2, Hard: 3, Unrated: 4 };
 
 function dayKey(date) {
-  return date.toISOString().slice(0, 10); 
+  return date.toISOString().slice(0, 10);
 }
 
 function trailingDays() {
@@ -23,27 +25,84 @@ function trailingDays() {
   return days;
 }
 
+function sortBuckets(platform, entries) {
+  return entries.sort((a, b) => {
+    if (platform === 'leetcode') {
+      return (LC_ORDER[a.label] || 99) - (LC_ORDER[b.label] || 99);
+    }
+    if (a.label === 'Unrated') return 1;
+    if (b.label === 'Unrated') return -1;
+    return Number(a.label) - Number(b.label);
+  });
+}
+
+async function buildAnalyticsData(matchQuery) {
+  const subs = await ScoredSubmission.find(matchQuery)
+    .select('platform problemRating difficulty')
+    .lean();
+
+  const platforms = { codeforces: 0, leetcode: 0, codechef: 0, atcoder: 0 };
+  const maps = {
+    codeforces: new Map(),
+    leetcode: new Map(),
+    codechef: new Map(),
+    atcoder: new Map()
+  };
+  const ratingMap = new Map();
+
+  for (const s of subs) {
+    const p = PLATFORMS.includes(s.platform) ? s.platform : null;
+    if (p) {
+      platforms[p] += 1;
+      const bucket = p === 'leetcode'
+        ? (s.difficulty || 'Unrated')
+        : (s.problemRating != null ? String(s.problemRating) : 'Unrated');
+      maps[p].set(bucket, (maps[p].get(bucket) || 0) + 1);
+    }
+
+    const rKey = s.problemRating != null ? String(s.problemRating) : 'Unrated';
+    ratingMap.set(rKey, (ratingMap.get(rKey) || 0) + 1);
+  }
+
+  const details = {};
+  for (const p of PLATFORMS) {
+    const entries = Array.from(maps[p].entries()).map(([label, count]) => ({ label, count }));
+    details[p] = sortBuckets(p, entries);
+  }
+
+  const breakdown = Array.from(ratingMap.entries())
+    .map(([rating, count]) => ({ rating: rating === 'Unrated' ? 'Unrated' : Number(rating), count }))
+    .sort((a, b) => {
+      if (a.rating === 'Unrated') return 1;
+      if (b.rating === 'Unrated') return -1;
+      return a.rating - b.rating;
+    });
+
+  return {
+    totalCount: subs.length,
+    platforms,
+    details,
+    breakdown
+  };
+}
+
 router.get('/days', requireAuth, (req, res) => {
   res.json({ days: trailingDays() });
 });
 
 router.get('/day/:date', requireAuth, async (req, res) => {
   try {
-    const { date } = req.params; 
+    const { date } = req.params;
     const start = new Date(`${date}T00:00:00.000Z`);
     if (isNaN(start.getTime())) return res.status(400).json({ error: 'Invalid date' });
     const end = new Date(start.getTime() + DAY_MS);
 
-    const rows = await ScoredSubmission.aggregate([
-      { $match: { userId: req.user._id, solvedAt: { $gte: start, $lt: end } } },
-      { $group: { _id: '$problemRating', count: { $sum: 1 } } },
-      { $sort: { _id: 1 } }
-    ]);
-
-    res.json({
-      date,
-      breakdown: rows.map(r => ({ rating: r._id ?? 'Unrated', count: r.count }))
+    const payload = await buildAnalyticsData({
+      userId: req.user._id,
+      solvedAt: { $gte: start, $lt: end }
     });
+
+    res.json({ date, ...payload });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -53,16 +112,12 @@ router.get('/range', requireAuth, async (req, res) => {
   try {
     const windowStart = new Date(Date.now() - WINDOW_MS);
 
-    const rows = await ScoredSubmission.aggregate([
-      { $match: { userId: req.user._id, solvedAt: { $gte: windowStart } } },
-      { $group: { _id: '$problemRating', count: { $sum: 1 } } },
-      { $sort: { _id: 1 } }
-    ]);
-
-    res.json({
-      windowStart,
-      breakdown: rows.map(r => ({ rating: r._id ?? 'Unrated', count: r.count }))
+    const payload = await buildAnalyticsData({
+      userId: req.user._id,
+      solvedAt: { $gte: windowStart }
     });
+
+    res.json({ windowStart, ...payload });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

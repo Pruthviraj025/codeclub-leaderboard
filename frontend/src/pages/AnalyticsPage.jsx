@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { Sparkles, AlertCircle } from 'lucide-react';
+import { AlertCircle, ArrowLeft } from 'lucide-react';
 import { api, getSessionUser } from '../api';
 import { useTheme } from '../context/ThemeContext';
 import SidebarLayout from '../components/SidebarLayout';
@@ -11,12 +11,20 @@ const MODES = [
   { key: 'day', label: 'Pick a day' }
 ];
 
+const PLATFORMS = [
+  { key: 'codeforces', label: 'Codeforces', color: '#38BDF8', xLabel: 'Rating' },
+  { key: 'leetcode', label: 'LeetCode', color: '#FB923C', xLabel: 'Difficulty' },
+  { key: 'codechef', label: 'CodeChef', color: '#D48843', xLabel: 'Rating' },
+  { key: 'atcoder', label: 'AtCoder', color: '#9CA3AF', xLabel: 'Rating' }
+];
+
 export default function AnalyticsPage() {
   const { isDark } = useTheme();
   const [mode, setMode] = useState('range');
   const [days, setDays] = useState([]);
   const [selectedDay, setSelectedDay] = useState('');
-  const [chartData, setChartData] = useState([]);
+  const [analytics, setAnalytics] = useState({ totalCount: 0, platforms: {}, details: {} });
+  const [selectedPlatform, setSelectedPlatform] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [expiringToday, setExpiringToday] = useState(null);
@@ -50,13 +58,14 @@ export default function AnalyticsPage() {
     setLoading(true);
     setError('');
     try {
-      if (mode === 'day') {
-        const res = await api.analyticsForDay(selectedDay);
-        setChartData(res.breakdown.map(b => ({ label: String(b.rating), value: b.count })));
-      } else {
-        const res = await api.analyticsRange();
-        setChartData(res.breakdown.map(b => ({ label: String(b.rating), value: b.count })));
-      }
+      const res = mode === 'day'
+        ? await api.analyticsForDay(selectedDay)
+        : await api.analyticsRange();
+      setAnalytics({
+        totalCount: res.totalCount ?? 0,
+        platforms: res.platforms || {},
+        details: res.details || {}
+      });
     } catch (err) {
       setError(err.message);
     } finally {
@@ -66,8 +75,63 @@ export default function AnalyticsPage() {
 
   if (!user) return null;
 
-  const yLabel = 'Problems solved';
-  const xLabel = 'Rating';
+  const activePlatformMeta = PLATFORMS.find(p => p.key === selectedPlatform);
+  const overviewData = [{ label: 'Problems Solved', value: analytics.totalCount }];
+  const detailData = selectedPlatform
+    ? (analytics.details[selectedPlatform] || []).map(d => ({ label: d.label, value: d.count }))
+    : [];
+  const chartData = selectedPlatform ? detailData : overviewData;
+
+  function openDrilldown() {
+    if (analytics.totalCount === 0) return;
+    const firstActive = PLATFORMS.find(p => (analytics.platforms[p.key] || 0) > 0);
+    setSelectedPlatform(firstActive ? firstActive.key : 'codeforces');
+  }
+
+  function renderTooltip({ active, payload, label }) {
+    if (!active || !payload || !payload.length) return null;
+    const cardStyle = {
+      background: isDark ? 'rgba(12, 16, 23, 0.96)' : 'rgba(255, 255, 255, 0.98)',
+      border: isDark ? '1px solid rgba(255, 255, 255, 0.14)' : '1px solid rgba(15, 23, 42, 0.12)',
+      borderRadius: 10,
+      padding: '10px 14px',
+      color: isDark ? '#FFFFFF' : '#0F172A',
+      fontSize: 13,
+      fontFamily: "'Space Grotesk', sans-serif",
+      boxShadow: isDark ? '0 12px 30px rgba(0, 0, 0, 0.7)' : '0 8px 24px rgba(15, 23, 42, 0.08)',
+      minWidth: 175
+    };
+
+    if (!selectedPlatform) {
+      return (
+        <div style={cardStyle}>
+          <div style={{ fontWeight: 700, marginBottom: 6 }}>
+            Total Solved: {analytics.totalCount}
+          </div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 3 }}>
+            {PLATFORMS.map(p => (
+              <div key={p.key} style={{ display: 'flex', justifyContent: 'space-between', gap: 14, fontSize: 12.5 }}>
+                <span style={{ color: p.color, fontWeight: 600 }}>{p.label}</span>
+                <span style={{ fontWeight: 600 }}>{analytics.platforms[p.key] || 0}</span>
+              </div>
+            ))}
+          </div>
+          <div style={{ marginTop: 8, fontSize: 11, color: isDark ? 'rgba(255,255,255,0.5)' : '#64748B' }}>
+            Click bar for rating / difficulty details
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div style={cardStyle}>
+        <div style={{ fontWeight: 600, marginBottom: 3 }}>{label}</div>
+        <div style={{ color: isDark ? '#D1D5DB' : '#475569' }}>
+          Problems solved: <strong style={{ color: isDark ? '#FFFFFF' : '#0F172A' }}>{payload[0].value}</strong>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <SidebarLayout active="analytics">
@@ -83,7 +147,7 @@ export default function AnalyticsPage() {
             {MODES.map(m => (
               <button
                 key={m.key}
-                onClick={() => setMode(m.key)}
+                onClick={() => { setMode(m.key); setSelectedPlatform(null); }}
                 style={{ ...styles.tab, ...(mode === m.key ? styles.tabActive : {}) }}
               >
                 {m.label}
@@ -96,7 +160,7 @@ export default function AnalyticsPage() {
               style={styles.select}
               className="mobile-full-width"
               value={selectedDay}
-              onChange={(e) => setSelectedDay(e.target.value)}
+              onChange={(e) => { setSelectedDay(e.target.value); setSelectedPlatform(null); }}
             >
               {days.map(d => (
                 <option key={d.date} value={d.date}>{d.label}</option>
@@ -115,15 +179,67 @@ export default function AnalyticsPage() {
         {error && <div style={styles.error}>{error}</div>}
 
         <div style={styles.chartCard} className="analytics-chart-card">
-          <div style={styles.chartHeader}>
-            <div style={styles.chartTitle}>Difficulty Breakdown</div>
-            <div style={styles.chartSubtitle}>Solved problems grouped by Codeforces rating bracket</div>
+          <div style={{ ...styles.chartHeader, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+            <div>
+              <div style={styles.chartTitle}>
+                {selectedPlatform ? `${activePlatformMeta?.label} Breakdown` : 'Solved Problems'}
+              </div>
+              <div style={styles.chartSubtitle}>
+                {selectedPlatform
+                  ? (selectedPlatform === 'leetcode'
+                    ? 'Grouped by Easy, Medium, and Hard'
+                    : `Grouped by ${activePlatformMeta?.label} rating`)
+                  : 'Hover for per-platform counts · Click bar for rating / difficulty breakdown'}
+              </div>
+            </div>
+
+            {selectedPlatform && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
+                <button
+                  onClick={() => setSelectedPlatform(null)}
+                  style={{
+                    ...styles.backBtn,
+                    background: isDark ? '#26292E' : '#F3F4F6',
+                    borderColor: isDark ? '#4B5563' : '#9CA3AF',
+                    color: isDark ? '#E5E7EB' : '#334155'
+                  }}
+                >
+                  <ArrowLeft size={14} />
+                  Back
+                </button>
+                <div style={styles.platformTabs}>
+                  {PLATFORMS.map(p => (
+                    <button
+                      key={p.key}
+                      onClick={() => setSelectedPlatform(p.key)}
+                      style={{
+                        ...styles.platformPill,
+                        ...(selectedPlatform === p.key ? {
+                          background: isDark ? '#26292E' : '#E5E7EB',
+                          borderColor: isDark ? '#6B7280' : '#9CA3AF',
+                          color: isDark ? '#FFFFFF' : '#0F172A',
+                          fontWeight: 600
+                        } : {
+                          color: isDark ? 'rgba(255,255,255,0.65)' : '#475569'
+                        })
+                      }}
+                    >
+                      {p.label} ({analytics.platforms[p.key] || 0})
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           {loading ? (
             <div style={styles.empty}>Loading analytics…</div>
           ) : chartData.length === 0 || chartData.every(d => d.value === 0) ? (
-            <div style={styles.empty}>Nothing solved in this window yet.</div>
+            <div style={styles.empty}>
+              {selectedPlatform
+                ? `No ${activePlatformMeta?.label} solves in this window.`
+                : 'Nothing solved in this window yet.'}
+            </div>
           ) : (
             <div style={{ width: '100%', minWidth: 0, overflow: 'hidden' }}>
               <ResponsiveContainer width="100%" height={340}>
@@ -133,38 +249,33 @@ export default function AnalyticsPage() {
                     dataKey="label"
                     tick={{ fill: isDark ? 'rgba(255, 255, 255, 0.65)' : 'rgba(51, 65, 85, 0.85)', fontSize: 12, fontFamily: "'Space Grotesk', sans-serif" }}
                     stroke={isDark ? "rgba(255, 255, 255, 0.15)" : "rgba(15, 23, 42, 0.15)"}
-                    label={{ value: xLabel, position: 'insideBottom', offset: -14, fill: isDark ? 'rgba(255, 255, 255, 0.55)' : 'rgba(100, 116, 139, 0.9)', fontSize: 12, fontFamily: "'Space Grotesk', sans-serif" }}
+                    label={{
+                      value: selectedPlatform ? activePlatformMeta?.xLabel : 'Total',
+                      position: 'insideBottom',
+                      offset: -14,
+                      fill: isDark ? 'rgba(255, 255, 255, 0.55)' : 'rgba(100, 116, 139, 0.9)',
+                      fontSize: 12,
+                      fontFamily: "'Space Grotesk', sans-serif"
+                    }}
                   />
                   <YAxis
                     tick={{ fill: isDark ? 'rgba(255, 255, 255, 0.65)' : 'rgba(51, 65, 85, 0.85)', fontSize: 12, fontFamily: "'Space Grotesk', sans-serif" }}
                     stroke={isDark ? "rgba(255, 255, 255, 0.15)" : "rgba(15, 23, 42, 0.15)"}
-                    label={{ value: yLabel, angle: -90, position: 'insideLeft', offset: 15, fill: isDark ? 'rgba(255, 255, 255, 0.55)' : 'rgba(100, 116, 139, 0.9)', fontSize: 12, fontFamily: "'Space Grotesk', sans-serif" }}
+                    label={{ value: 'Problems solved', angle: -90, position: 'insideLeft', offset: 15, fill: isDark ? 'rgba(255, 255, 255, 0.55)' : 'rgba(100, 116, 139, 0.9)', fontSize: 12, fontFamily: "'Space Grotesk', sans-serif" }}
                     allowDecimals={false}
                   />
 
                   <Tooltip
                     cursor={{ fill: isDark ? 'rgba(255, 255, 255, 0.04)' : 'rgba(15, 23, 42, 0.04)' }}
-                    contentStyle={{
-                      background: isDark ? 'rgba(12, 16, 23, 0.95)' : 'rgba(255, 255, 255, 0.98)',
-                      border: isDark ? '1px solid rgba(255, 255, 255, 0.14)' : '1px solid rgba(15, 23, 42, 0.12)',
-                      borderRadius: 10,
-                      color: isDark ? '#FFFFFF' : '#0F172A',
-                      fontSize: 13,
-                      fontFamily: "'Space Grotesk', sans-serif",
-                      boxShadow: isDark ? '0 12px 30px rgba(0, 0, 0, 0.7)' : '0 8px 24px rgba(15, 23, 42, 0.08)'
-                    }}
-                    labelStyle={{
-                      color: isDark ? '#FFFFFF' : '#0F172A',
-                      fontWeight: 600,
-                      marginBottom: 4
-                    }}
-                    itemStyle={{
-                      color: isDark ? '#D1D5DB' : '#475569',
-                      fontWeight: 500
-                    }}
-                    formatter={(value) => [value, yLabel]}
+                    content={renderTooltip}
                   />
-                  <Bar dataKey="value" radius={[6, 6, 0, 0]}>
+                  <Bar
+                    dataKey="value"
+                    radius={[6, 6, 0, 0]}
+                    maxBarSize={selectedPlatform ? 90 : 140}
+                    cursor={selectedPlatform ? 'default' : 'pointer'}
+                    onClick={!selectedPlatform ? openDrilldown : undefined}
+                  >
                     {chartData.map((_, i) => (
                       <Cell key={i} fill={isDark ? "#9CA3AF" : "#64748B"} />
                     ))}
@@ -186,18 +297,6 @@ const styles = {
     paddingBottom: '40px'
   },
   titleRow: { marginBottom: '26px' },
-  eyebrow: {
-    display: 'flex',
-    alignItems: 'center',
-    fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    fontSize: '12px',
-    fontWeight: 600,
-    letterSpacing: '2.5px',
-    color: 'var(--accent-green, #5EEAD4)',
-    marginBottom: '8px',
-    textTransform: 'uppercase',
-    userSelect: 'none'
-  },
   title: {
     fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
     fontSize: 'clamp(24px, 4vw, 32px)',
@@ -205,14 +304,6 @@ const styles = {
     margin: 0,
     letterSpacing: '-0.3px',
     color: 'var(--text, #FFFFFF)'
-  },
-  subtitle: {
-    fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-    color: 'var(--text-secondary, rgba(255, 255, 255, 0.65))',
-    fontSize: '14px',
-    lineHeight: '1.5',
-    margin: '8px 0 0 0',
-    maxWidth: '650px'
   },
   controls: {
     display: 'flex',
@@ -248,8 +339,8 @@ const styles = {
     transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)'
   },
   tabActive: {
-    background: 'rgba(67, 0, 255, 0.12)',
-    border: '1px solid rgba(67, 0, 255, 0.35)',
+    background: 'rgba(251, 191, 36, 0.12)',
+    border: '1px solid rgba(251, 191, 36, 0.35)',
     color: 'var(--text, #FFFFFF)',
     fontWeight: 600,
     boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)'
@@ -319,6 +410,33 @@ const styles = {
     fontSize: '13px',
     color: 'var(--text-dim, rgba(255, 255, 255, 0.55))',
     margin: 0
+  },
+  backBtn: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '6px',
+    border: '1px solid',
+    borderRadius: '8px',
+    padding: '6px 12px',
+    fontSize: '12.5px',
+    fontWeight: 600,
+    fontFamily: "'Space Grotesk', sans-serif",
+    cursor: 'pointer'
+  },
+  platformTabs: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: '6px'
+  },
+  platformPill: {
+    background: 'transparent',
+    border: '1px solid var(--border, rgba(255, 255, 255, 0.1))',
+    borderRadius: '8px',
+    padding: '6px 11px',
+    fontSize: '12px',
+    fontWeight: 500,
+    fontFamily: "'Space Grotesk', sans-serif",
+    cursor: 'pointer'
   },
   empty: {
     color: 'var(--text-dim, rgba(255, 255, 255, 0.55))',
