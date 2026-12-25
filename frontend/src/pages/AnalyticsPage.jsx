@@ -43,8 +43,7 @@ export default function AnalyticsPage() {
 
     api.analyticsDeductions()
       .then(res => {
-        const today = res.forecast?.[0];
-        setExpiringToday(today ? today.pointsExpiring : 0);
+        setExpiringToday(res.expiringToday ?? (res.forecast?.[0]?.pointsExpiring || 0));
       })
       .catch(() => setExpiringToday(null));
   }, []);

@@ -149,17 +149,39 @@ router.get('/range', requireAuth, async (req, res) => {
 
 router.get('/deductions', requireAuth, async (req, res) => {
   try {
-    const windowStart = new Date(Date.now() - WINDOW_MS);
+    const nowMs = Date.now();
+    const windowStart = new Date(nowMs - WINDOW_MS);
 
-    const rows = await ScoredSubmission.aggregate([
-      { $match: { userId: req.user._id, solvedAt: { $gte: windowStart } } },
-      {
-        $group: {
-          _id: { $dateToString: { format: '%Y-%m-%d', date: '$solvedAt' } },
-          points: { $sum: '$points' }
+    // tzOffset matches JS Date.getTimezoneOffset() (UTC - local, in minutes; e.g. -330 for IST)
+    const rawOffset = Number(req.query.tzOffset);
+    const tzOffsetMin = Number.isFinite(rawOffset) ? rawOffset : 0;
+    const shiftMs = tzOffsetMin * 60 * 1000;
+    const localNow = new Date(nowMs - shiftMs);
+    const localEndOfTodayMs = Date.UTC(
+      localNow.getUTCFullYear(),
+      localNow.getUTCMonth(),
+      localNow.getUTCDate() + 1,
+      0, 0, 0, 0
+    ) + shiftMs;
+    const expireCutoff = new Date(localEndOfTodayMs - WINDOW_MS);
+
+    const [expiringRows, rows] = await Promise.all([
+      ScoredSubmission.aggregate([
+        { $match: { userId: req.user._id, solvedAt: { $gte: windowStart, $lt: expireCutoff } } },
+        { $group: { _id: null, points: { $sum: '$points' } } }
+      ]),
+      ScoredSubmission.aggregate([
+        { $match: { userId: req.user._id, solvedAt: { $gte: windowStart } } },
+        {
+          $group: {
+            _id: { $dateToString: { format: '%Y-%m-%d', date: '$solvedAt' } },
+            points: { $sum: '$points' }
+          }
         }
-      }
+      ])
     ]);
+
+    const expiringToday = expiringRows[0]?.points || 0;
     const byDate = new Map(rows.map(r => [r._id, r.points]));
 
     const forecast = trailingDays().map(d => ({
@@ -169,7 +191,7 @@ router.get('/deductions', requireAuth, async (req, res) => {
       expiresOn: dayKey(new Date(new Date(`${d.date}T00:00:00.000Z`).getTime() + WINDOW_MS))
     }));
 
-    res.json({ forecast });
+    res.json({ expiringToday, forecast });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

@@ -84,7 +84,7 @@ export const api = {
     analyticsDays: () => request("/analytics/days"),
     analyticsForDay: date => request(`/analytics/day/${date}`),
     analyticsRange: () => request("/analytics/range"),
-    analyticsDeductions: () => request("/analytics/deductions"),
+    analyticsDeductions: () => request(`/analytics/deductions?tzOffset=${new Date().getTimezoneOffset()}`),
     adminListUsers: () => request("/admin/users"),
     adminListSubmissions: (status = "unreviewed") => request(`/admin/submissions?status=${status}`),
     adminSoftRemove: (userId, reason) => request(`/admin/users/${userId}/soft-remove`, { method: "POST", body: JSON.stringify({ reason }) }),
