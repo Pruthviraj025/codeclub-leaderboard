@@ -107,8 +107,6 @@ export default function SheetsPage() {
       setScoredSolved(res.scoredSolved || scoredSolved);
       if (res.warnings?.length) {
         setStatusMsg(res.warnings[0]);
-      } else {
-        setStatusMsg('Synced solved problems from your connected accounts.');
       }
     } catch (err) {
       setError(err.message);
