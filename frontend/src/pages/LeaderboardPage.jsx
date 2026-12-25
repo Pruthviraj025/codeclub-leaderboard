@@ -279,9 +279,9 @@ const MEDALS = { 1: '🥇', 2: '🥈', 3: '🥉' };
 
 function RankBadge({ rank }) {
   if (MEDALS[rank]) {
-    return <span>{MEDALS[rank]} <span style={{ color: 'var(--text-dim, rgba(255, 255, 255, 0.6))', fontSize: '13px', fontWeight: 600, fontFamily: "'Space Grotesk', sans-serif" }}>#{rank}</span></span>;
+    return <span>{MEDALS[rank]} <span style={{ color: 'var(--text, #FFFFFF)', fontSize: '13px', fontWeight: 600, fontFamily: "'Space Grotesk', sans-serif" }}>#{rank}</span></span>;
   }
-  return <span style={{ color: 'var(--text-dim, rgba(255, 255, 255, 0.6))', fontWeight: 600, fontSize: '14px', fontFamily: "'Space Grotesk', sans-serif" }}>#{rank}</span>;
+  return <span style={{ color: 'var(--text, #FFFFFF)', fontWeight: 600, fontSize: '14px', fontFamily: "'Space Grotesk', sans-serif" }}>#{rank}</span>;
 }
 
 function CfIcon() {
@@ -744,7 +744,7 @@ const styles = {
   col: {
     fontFamily: "'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
     fontSize: '13px',
-    color: 'var(--text-dim, rgba(255, 255, 255, 0.6))',
+    color: 'var(--text, #FFFFFF)',
     fontWeight: 600,
     letterSpacing: '1px'
   },
