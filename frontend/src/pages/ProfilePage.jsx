@@ -1567,9 +1567,9 @@ export default function ProfilePage() {
                                             )}
                                             <span
                                                 style={{
-                                                    color: "#5EEAD4",
-                                                    background: "rgba(94, 234, 212, 0.12)",
-                                                    border: "1px solid rgba(94, 234, 212, 0.3)",
+                                                    color: "var(--text, #E5E7EB)",
+                                                    background: "var(--surface-raised, #26292E)",
+                                                    border: "1px solid var(--border, #4B5563)",
                                                     borderRadius: "6px",
                                                     padding: "3px 10px",
                                                     fontSize: "13px",
