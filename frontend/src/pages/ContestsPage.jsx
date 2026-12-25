@@ -228,9 +228,6 @@ export default function ContestsPage() {
                       >
                         <div style={styles.cardTop}>
                           <div style={styles.badgeRow}>
-                            <span style={{ ...styles.platformBadge, background: 'var(--cf-dim, rgba(99, 223, 255, 0.12))', color: 'var(--cf-color, #7DD3FC)', border: '1px solid var(--cf-border, rgba(99, 223, 255, 0.25))' }}>
-                              Codeforces
-                            </span>
                             <span style={{ ...styles.phaseBadge, ...phaseStyle(c.phase) }}>
                               {phaseLabel(c.phase)}
                             </span>
@@ -291,9 +288,6 @@ export default function ContestsPage() {
                       >
                         <div style={styles.cardTop}>
                           <div style={styles.badgeRow}>
-                            <span style={{ ...styles.platformBadge, background: 'var(--lc-dim, rgba(252, 211, 77, 0.12))', color: 'var(--lc-color, #FCD34D)', border: '1px solid var(--lc-border, rgba(252, 211, 77, 0.25))' }}>
-                              LeetCode
-                            </span>
                             <span style={{ ...styles.phaseBadge, ...phaseStyle(c.phase) }}>
                               {phaseLabel(c.phase)}
                             </span>
@@ -354,9 +348,6 @@ export default function ContestsPage() {
                       >
                         <div style={styles.cardTop}>
                           <div style={styles.badgeRow}>
-                            <span style={{ ...styles.platformBadge, background: 'rgba(212, 136, 67, 0.2)', color: '#D48843' }}>
-                              CodeChef
-                            </span>
                             <span style={{ ...styles.phaseBadge, ...phaseStyle(c.phase) }}>
                               {phaseLabel(c.phase)}
                             </span>
@@ -417,9 +408,6 @@ export default function ContestsPage() {
                       >
                         <div style={styles.cardTop}>
                           <div style={styles.badgeRow}>
-                            <span style={{ ...styles.platformBadge, background: 'rgba(74, 222, 128, 0.2)', color: '#4ADE80' }}>
-                              AtCoder
-                            </span>
                             <span style={{ ...styles.phaseBadge, ...phaseStyle(c.phase) }}>
                               {phaseLabel(c.phase)}
                             </span>
