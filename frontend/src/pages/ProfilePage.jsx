@@ -669,9 +669,9 @@ export default function ProfilePage() {
                     }
 
                     .profile-edit-email-btn {
-                        background: rgba(94, 234, 212, 0.08);
-                        border: 1px solid rgba(94, 234, 212, 0.25);
-                        color: #5EEAD4;
+                        background: #26292E;
+                        border: 1px solid #4B5563;
+                        color: #E5E7EB;
                         border-radius: 6px;
                         padding: 2px 10px;
                         font-size: 12.5px;
@@ -682,10 +682,20 @@ export default function ProfilePage() {
                         margin-left: 10px;
                     }
                     .profile-edit-email-btn:hover {
-                        background: rgba(94, 234, 212, 0.18);
-                        border-color: rgba(94, 234, 212, 0.5);
+                        background: #2F3339;
+                        border-color: #6B7280;
                         transform: translateY(-1px);
-                        box-shadow: 0 4px 12px rgba(94, 234, 212, 0.15);
+                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+                    }
+                    [data-theme="light"] .profile-edit-email-btn {
+                        background: #F3F4F6;
+                        border-color: #9CA3AF;
+                        color: #334155;
+                    }
+                    [data-theme="light"] .profile-edit-email-btn:hover {
+                        background: #E5E7EB;
+                        border-color: #6B7280;
+                        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
                     }
                     .profile-edit-email-btn:active {
                         transform: translateY(1px) scale(0.96);
@@ -1855,9 +1865,9 @@ const styles = {
     },
 
     smallBtn: {
-        background: "var(--accent-green-dim, rgba(94, 234, 212, 0.12))",
-        color: "var(--accent-green, #5EEAD4)",
-        border: "1px solid var(--accent-green-dim, rgba(94, 234, 212, 0.35))",
+        background: "var(--surface-raised, #26292E)",
+        color: "var(--text, #E5E7EB)",
+        border: "1px solid var(--border, #4B5563)",
         borderRadius: "10px",
         padding: "11px 22px",
         cursor: "pointer",
