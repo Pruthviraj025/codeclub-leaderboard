@@ -805,8 +805,8 @@ const styles = {
     cursor: 'pointer'
   },
   queueRowSelf: {
-    background: 'rgba(99, 223, 255, 0.06)',
-    borderLeft: '2px solid var(--accent-aqua, rgba(99, 223, 255, 0.7))'
+    background: 'rgba(251, 191, 36, 0.08)',
+    borderLeft: '2px solid rgba(251, 191, 36, 0.85)'
   },
   cfIconLink: { display: 'flex', alignItems: 'center', flexShrink: 0 },
   nameLink: {
