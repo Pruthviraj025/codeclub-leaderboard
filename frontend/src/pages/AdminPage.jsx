@@ -110,8 +110,8 @@ function UsersTab() {
 
   const usersGridStyle = {
     display: 'grid',
-    gridTemplateColumns: 'minmax(220px, 1.6fr) repeat(3, minmax(150px, 1fr)) 88px 65px 195px',
-    columnGap: '20px',
+    gridTemplateColumns: 'minmax(220px, 1.5fr) repeat(4, minmax(120px, 1fr)) 88px 65px 195px',
+    columnGap: '16px',
     alignItems: 'center'
   };
 
@@ -127,6 +127,7 @@ function UsersTab() {
             <span style={styles.col}>CF HANDLE</span>
             <span style={styles.col}>LC HANDLE</span>
             <span style={styles.col}>CC HANDLE</span>
+            <span style={styles.col}>AC HANDLE</span>
             <span style={styles.col}>STATUS</span>
             <span style={styles.col}>ROLE</span>
             <span style={styles.col}>ACTIONS</span>
@@ -166,6 +167,17 @@ function UsersTab() {
                   <span style={styles.handleWrap}>
                     <span style={styles.handleText}>{u.ccHandle}</span>
                     {u.ccConnected && <span style={styles.verifiedDot} title="Verified">✓</span>}
+                  </span>
+                ) : (
+                  <span style={styles.dim}>—</span>
+                )}
+              </div>
+
+              <div style={styles.handleCell}>
+                {u.atcoderHandle ? (
+                  <span style={styles.handleWrap}>
+                    <span style={styles.handleText}>{u.atcoderHandle}</span>
+                    {u.atcoderConnected && <span style={styles.verifiedDot} title="Verified">✓</span>}
                   </span>
                 ) : (
                   <span style={styles.dim}>—</span>
