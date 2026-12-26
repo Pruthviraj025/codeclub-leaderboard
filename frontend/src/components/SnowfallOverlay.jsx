@@ -167,25 +167,7 @@ export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue,
         pile[pile.length - 1 - i] = Math.min(pile[pile.length - 1 - i], maxPile * taper);
       }
 
-      ctx.beginPath();
-      ctx.moveTo(left, top + 1);
-      for (let i = 0; i < pile.length; i++) {
-        const px = left + i * BUCKET_PX;
-        const py = top - pile[i];
-        if (i === 0) {
-          ctx.lineTo(px, py);
-        } else {
-          const prevX = left + (i - 1) * BUCKET_PX;
-          const prevY = top - pile[i - 1];
-          const midX = (prevX + px) / 2;
-          const midY = (prevY + py) / 2;
-          ctx.quadraticCurveTo(prevX, prevY, midX, midY);
-        }
-      }
-      ctx.lineTo(left + surfaceWidth, top + 1);
-      ctx.closePath();
-
-      const grad = ctx.createLinearGradient(0, top - maxPile, 0, top + 2);
+      const grad = ctx.createLinearGradient(0, top - maxPile, 0, top + 1);
       if (dark) {
         grad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
         grad.addColorStop(1, 'rgba(226, 232, 240, 0.72)');
@@ -194,7 +176,36 @@ export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue,
         grad.addColorStop(1, 'rgba(203, 213, 225, 0.8)');
       }
       ctx.fillStyle = grad;
-      ctx.fill();
+
+      let i = 0;
+      while (i < pile.length) {
+        if (pile[i] <= 0.08) {
+          i += 1;
+          continue;
+        }
+        const start = i;
+        while (i < pile.length && pile[i] > 0.08) {
+          i += 1;
+        }
+        const end = i - 1;
+
+        ctx.beginPath();
+        ctx.moveTo(left + start * BUCKET_PX, top);
+        for (let k = start; k <= end; k++) {
+          const px = left + k * BUCKET_PX;
+          const py = top - pile[k];
+          if (k === start) {
+            ctx.lineTo(px, py);
+          } else {
+            const prevX = left + (k - 1) * BUCKET_PX;
+            const prevY = top - pile[k - 1];
+            ctx.quadraticCurveTo(prevX, prevY, (prevX + px) / 2, (prevY + py) / 2);
+          }
+        }
+        ctx.lineTo(left + (end + 1) * BUCKET_PX, top);
+        ctx.closePath();
+        ctx.fill();
+      }
     }
 
     function draw() {
