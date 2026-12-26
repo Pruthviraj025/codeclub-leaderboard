@@ -347,24 +347,15 @@ html.theme-transitioning *::after {
   }
 }
 
-@keyframes heatmap-fire-glow {
-  0%, 100% {
-    box-shadow: 0 0 4px rgba(239, 68, 68, 0.55), inset 0 -2px 4px rgba(251, 146, 60, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 8px rgba(249, 115, 22, 0.8), inset 0 -2px 6px rgba(253, 224, 71, 0.5);
-  }
-}
-
 .heatmap-fire-cell {
-  animation: heatmap-fire-glow 1.4s ease-in-out infinite;
+  box-shadow: 0 0 5px rgba(239, 68, 68, 0.45);
   overflow: visible !important;
 }
 
 .real-fire {
   position: relative;
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   pointer-events: none;
 }
 
@@ -372,35 +363,14 @@ html.theme-transitioning *::after {
   position: absolute;
   left: 50%;
   bottom: 0.5px;
-  width: 10px;
-  height: 12px;
-  background: linear-gradient(to top, #b91c1c 0%, #f97316 45%, #fde047 92%);
+  width: 9px;
+  height: 11px;
+  border-radius: 50% 50% 42% 42% / 68% 68% 32% 32%;
+  background: linear-gradient(to top, #dc2626 0%, #f97316 50%, #fde047 95%);
+  transform: translateX(-50%);
   transform-origin: 50% 95%;
-  animation: fire-tongue-main 0.68s ease-in-out infinite;
-}
-
-.real-fire-left {
-  position: absolute;
-  left: 0.5px;
-  bottom: 0.5px;
-  width: 5.5px;
-  height: 8.5px;
-  clip-path: polygon(35% 0%, 85% 55%, 100% 100%, 10% 100%, 0% 55%);
-  background: linear-gradient(to top, #dc2626, #fb923c 60%, #fde047);
-  transform-origin: 50% 95%;
-  animation: fire-tongue-side 0.6s ease-in-out infinite;
-}
-
-.real-fire-right {
-  position: absolute;
-  right: 0.5px;
-  bottom: 0.5px;
-  width: 5.5px;
-  height: 8px;
-  clip-path: polygon(65% 0%, 100% 55%, 90% 100%, 0% 100%, 15% 55%);
-  background: linear-gradient(to top, #dc2626, #f97316 60%, #fde047);
-  transform-origin: 50% 95%;
-  animation: fire-tongue-side 0.66s ease-in-out infinite reverse;
+  will-change: transform;
+  animation: fire-tongue-main 0.75s ease-in-out infinite;
 }
 
 .real-fire-core {
@@ -408,23 +378,21 @@ html.theme-transitioning *::after {
   left: 50%;
   bottom: 1px;
   width: 4.5px;
-  height: 6.5px;
-  clip-path: polygon(50% 0%, 88% 60%, 75% 100%, 25% 100%, 12% 60%);
-  background: linear-gradient(to top, #fef08a 0%, #ffffff 70%);
+  height: 6px;
+  border-radius: 50% 50% 40% 40% / 70% 70% 30% 30%;
+  background: linear-gradient(to top, #fef08a 0%, #ffffff 75%);
+  transform: translateX(-50%);
   transform-origin: 50% 95%;
-  animation: fire-core-pulse 0.5s ease-in-out infinite;
+  will-change: transform;
+  animation: fire-core-pulse 0.55s ease-in-out infinite;
 }
 
-.real-fire-ember {
-  position: absolute;
-  left: 50%;
-  bottom: 8px;
-  width: 2px;
-  height: 2px;
-  border-radius: 50%;
-  background: #fde047;
-  box-shadow: 0 0 3px #f97316;
-  animation: fire-ember-rise 1.1s ease-out infinite;
+@media (max-width: 768px) {
+  .real-fire-outer,
+  .real-fire-core {
+    animation: none !important;
+    will-change: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

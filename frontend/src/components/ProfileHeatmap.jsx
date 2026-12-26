@@ -838,27 +838,12 @@ export default function ProfileHeatmap({ activityMap = {}, userCreatedAt = null 
                                                 {day.total >= 3 && (
                                                     <div className="real-fire" aria-hidden="true">
                                                         <span
-                                                            className="real-fire-left"
-                                                            style={{ animationDelay: `${((wIdx * 3 + dIdx) % 5) * -0.14}s` }}
-                                                        />
-                                                        <span
-                                                            className="real-fire-right"
-                                                            style={{ animationDelay: `${((wIdx * 5 + dIdx) % 4) * -0.18}s` }}
-                                                        />
-                                                        <span
                                                             className="real-fire-outer"
                                                             style={{ animationDelay: `${((wIdx * 7 + dIdx) % 6) * -0.13}s` }}
                                                         />
                                                         <span
                                                             className="real-fire-core"
                                                             style={{ animationDelay: `${((wIdx + dIdx) % 4) * -0.15}s` }}
-                                                        />
-                                                        <span
-                                                            className="real-fire-ember"
-                                                            style={{
-                                                                "--ember-dx": (wIdx + dIdx) % 2 === 0 ? "2px" : "-2px",
-                                                                animationDelay: `${((wIdx * 2 + dIdx) % 5) * -0.23}s`
-                                                            }}
                                                         />
                                                     </div>
                                                 )}
@@ -894,9 +879,8 @@ export default function ProfileHeatmap({ activityMap = {}, userCreatedAt = null 
                         title="3+ solves"
                     >
                         <div className="real-fire" aria-hidden="true">
-                            <span className="rf-outer" />
-                            <span className="rf-mid" />
-                            <span className="rf-core" />
+                            <span className="real-fire-outer" />
+                            <span className="real-fire-core" />
                         </div>
                     </span>
                     <span style={{ ...styles.legendScaleLabel, color: isDark ? "rgba(255, 255, 255, 0.5)" : "#64748B" }}>More</span>
