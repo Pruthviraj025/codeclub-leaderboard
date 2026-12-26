@@ -1,7 +1,10 @@
 import { useEffect, useRef } from 'react';
 import { useTheme } from '../context/ThemeContext';
 
-export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue, .refresh-btn' }) {
+export default function SnowfallOverlay({
+  surfaceSelector = '.leaderboard-queue, .refresh-btn',
+  snowballSelector = '.leaderboard-queue, .profile-main-card, .analytics-chart-card, .sheets-main-table, .discuss-composer'
+}) {
   const canvasRef = useRef(null);
   const { isDark, snowSpeed } = useTheme();
   const isDarkRef = useRef(isDark);
@@ -85,7 +88,7 @@ export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue,
       let scooped = 0;
       let hitTop = clientY;
       for (const s of activeSurfaces) {
-        const { left, right, top, pile } = s;
+        const { left, right, top, pile, canSnowball } = s;
         if (!pile.length) continue;
         if (
           clientX < left - 18 ||
@@ -96,7 +99,8 @@ export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue,
           continue;
         }
 
-        hitTop = top;
+        const useBall = collectBall && canSnowball;
+        if (useBall) hitTop = top;
         const centerBucket = Math.floor((clientX - left) / BUCKET_PX);
         const brushRadius = 7;
         let sweptAmount = 0;
@@ -111,9 +115,9 @@ export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue,
             pile[idx] = Math.max(0, pile[idx] - removed);
           }
         }
-        scooped += sweptAmount;
+        if (useBall) scooped += sweptAmount;
 
-        if (!collectBall) {
+        if (!useBall) {
           const puffCount = Math.min(7, Math.floor(sweptAmount * 0.9));
           for (let i = 0; i < puffCount; i++) {
             puffs.push({
@@ -305,7 +309,8 @@ export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue,
               top: r.top,
               width: sw,
               maxPile,
-              pile
+              pile,
+              canSnowball: Boolean(snowballSelector && el.matches(snowballSelector))
             };
             surfaces.push(surf);
             nextSurfaceMap.set(el, surf);
@@ -451,7 +456,7 @@ export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue,
       window.removeEventListener('touchstart', handleTouchStart);
       window.removeEventListener('touchend', releaseRollingBall);
     };
-  }, [surfaceSelector]);
+  }, [surfaceSelector, snowballSelector]);
 
   return (
     <canvas

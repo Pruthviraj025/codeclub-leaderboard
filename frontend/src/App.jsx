@@ -14,6 +14,9 @@ import SheetsPage from "./pages/SheetsPage";
 import SnowfallOverlay from "./components/SnowfallOverlay";
 
 const SNOW_SURFACE_SELECTOR =
+    '.snow-surface, .leaderboard-queue, .sheets-main-table, .refresh-btn, .page-main input[type="text"], .page-main select:not(.profile-year-select), .analytics-chart-card, .analytics-tabs-row, .contests-header-row button, .hackathons-header-row button, .discuss-composer, .discuss-card, .suggestions-main-form, .contests-grid-responsive:first-of-type, .hackathons-grid-responsive:first-of-type, .profile-back-btn, .profile-main-card, .app-sidebar .nav-link.active, .theme-toggle-btn, .suggestion-btn';
+
+const SNOWBALL_SURFACE_SELECTOR =
     '.leaderboard-queue, .analytics-chart-card, .profile-main-card, .sheets-main-table, .discuss-composer, .suggestions-main-form, .contests-grid-responsive:first-of-type, .hackathons-grid-responsive:first-of-type';
 
 function AppRoutes() {
@@ -22,7 +25,12 @@ function AppRoutes() {
 
     return (
         <>
-            {showSnow && <SnowfallOverlay surfaceSelector={SNOW_SURFACE_SELECTOR} />}
+            {showSnow && (
+                <SnowfallOverlay
+                    surfaceSelector={SNOW_SURFACE_SELECTOR}
+                    snowballSelector={SNOWBALL_SURFACE_SELECTOR}
+                />
+            )}
             <Routes>
                 <Route path="/" element={<LandingPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
