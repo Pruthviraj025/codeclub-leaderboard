@@ -200,16 +200,22 @@ router.get('/:userId', requireAuth, async (req, res) => {
       return activityMap[d];
     };
 
+    const dbHasDayPlat = new Set();
     for (const row of heatmapAgg) {
       const d = row._id.date;
       const plat = row._id.platform || 'codeforces';
       const entry = ensureDay(d);
       entry[plat] = Math.max(entry[plat] || 0, row.count);
+      dbHasDayPlat.add(`${d}:${plat}`);
     }
 
     for (const { platform: plat, counts } of lifetimeResults) {
       for (const [d, count] of Object.entries(counts || {})) {
         if (!count || count <= 0) continue;
+        // Prefer ScoredSubmission's exact unique-accepted count when present for LC/CC
+        if ((plat === 'leetcode' || plat === 'codechef') && dbHasDayPlat.has(`${d}:${plat}`)) {
+          continue;
+        }
         const entry = ensureDay(d);
         entry[plat] = Math.max(entry[plat] || 0, count);
       }

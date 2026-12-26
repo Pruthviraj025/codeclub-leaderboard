@@ -66,14 +66,17 @@ async function fetchLcDailyCounts(username, tz) {
   const baseRes = await axios.post(
     'https://leetcode.com/graphql',
     {
-      query: 'query($u:String!){matchedUser(username:$u){userCalendar{activeYears submissionCalendar}}}',
+      query: 'query($u:String!){matchedUser(username:$u){userCalendar{activeYears submissionCalendar}} recentAcSubmissionList(username:$u,limit:20){titleSlug timestamp}}',
       variables: { u: username }
     },
     { timeout: 12000, headers }
   );
 
   const cal = baseRes.data?.data?.matchedUser?.userCalendar;
-  if (!cal) return counts;
+  const recentAcs = Array.isArray(baseRes.data?.data?.recentAcSubmissionList)
+    ? baseRes.data.data.recentAcSubmissionList
+    : [];
+  if (!cal && recentAcs.length === 0) return counts;
 
   const mergeCalendar = (jsonStr) => {
     if (!jsonStr) return;
@@ -92,29 +95,54 @@ async function fetchLcDailyCounts(username, tz) {
     }
   };
 
-  mergeCalendar(cal.submissionCalendar);
+  if (cal) {
+    mergeCalendar(cal.submissionCalendar);
 
-  // Fetch all activeYears from 2023 onwards so multi-year heatmap is populated
-  const years = Array.isArray(cal.activeYears)
-    ? [...cal.activeYears].filter((y) => y >= 2023).sort((a, b) => b - a)
-    : [];
-  await Promise.all(
-    years.map(async (year) => {
-      try {
-        const yRes = await axios.post(
-          'https://leetcode.com/graphql',
-          {
-            query: 'query($u:String!,$y:Int){matchedUser(username:$u){userCalendar(year:$y){submissionCalendar}}}',
-            variables: { u: username, y: year }
-          },
-          { timeout: 10000, headers }
-        );
-        mergeCalendar(yRes.data?.data?.matchedUser?.userCalendar?.submissionCalendar);
-      } catch {
-        // Ignore individual year failures
+    // Fetch all activeYears from 2023 onwards so multi-year heatmap is populated
+    const years = Array.isArray(cal.activeYears)
+      ? [...cal.activeYears].filter((y) => y >= 2023).sort((a, b) => b - a)
+      : [];
+    await Promise.all(
+      years.map(async (year) => {
+        try {
+          const yRes = await axios.post(
+            'https://leetcode.com/graphql',
+            {
+              query: 'query($u:String!,$y:Int){matchedUser(username:$u){userCalendar(year:$y){submissionCalendar}}}',
+              variables: { u: username, y: year }
+            },
+            { timeout: 10000, headers }
+          );
+          mergeCalendar(yRes.data?.data?.matchedUser?.userCalendar?.submissionCalendar);
+        } catch {
+          // Ignore individual year failures
+        }
+      })
+    );
+  }
+
+  // Override recent dates (covered by recentAcSubmissionList) with exact unique accepted problems
+  if (recentAcs.length > 0) {
+    const sortedAcs = recentAcs
+      .filter((s) => s.titleSlug && s.timestamp)
+      .sort((a, b) => Number(a.timestamp) - Number(b.timestamp));
+
+    if (sortedAcs.length > 0) {
+      const minRecentDate = formatDateInTz(Number(sortedAcs[0].timestamp) * 1000, tz);
+      for (const dateKey of Object.keys(counts)) {
+        if (dateKey >= minRecentDate) {
+          delete counts[dateKey];
+        }
       }
-    })
-  );
+      const seenSlugs = new Set();
+      for (const sub of sortedAcs) {
+        if (seenSlugs.has(sub.titleSlug)) continue;
+        seenSlugs.add(sub.titleSlug);
+        const dateStr = formatDateInTz(Number(sub.timestamp) * 1000, tz);
+        counts[dateStr] = (counts[dateStr] || 0) + 1;
+      }
+    }
+  }
 
   return counts;
 }
