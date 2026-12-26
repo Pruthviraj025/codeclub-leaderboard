@@ -14,7 +14,7 @@ import SheetsPage from "./pages/SheetsPage";
 import SnowfallOverlay from "./components/SnowfallOverlay";
 
 const SNOW_SURFACE_SELECTOR =
-    '.snow-surface, .leaderboard-queue, .refresh-btn, .page-main input[type="text"], .page-main select, .analytics-chart-card, .analytics-tabs-row, .contests-header-row button, .hackathons-header-row button, .discuss-composer, .discuss-card, .profile-back-btn, .profile-main-card, .app-sidebar .nav-link.active, .theme-toggle-btn, .suggestion-btn';
+    '.snow-surface, .leaderboard-queue, .refresh-btn, .page-main input[type="text"], .page-main select:not(.profile-year-select), .analytics-chart-card, .analytics-tabs-row, .contests-header-row button, .hackathons-header-row button, .discuss-composer, .discuss-card, .profile-back-btn, .profile-main-card, .app-sidebar .nav-link.active, .theme-toggle-btn, .suggestion-btn';
 
 function AppRoutes() {
     const location = useLocation();

@@ -213,6 +213,11 @@ export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue,
             const sw = r.width - inset * 2;
             const maxPile = r.width > 300 ? MAX_PILE_HEIGHT : 6;
             const pile = getOrSyncPile(el, sw);
+            const prevSurf = prevSurfaceMap.get(el);
+            if (prevSurf && Math.abs(r.top - prevSurf.top) > 1.5) {
+              shedSnowFromSurface(prevSurf);
+              pile.fill(0);
+            }
             const surf = {
               left: r.left + inset,
               right: r.right - inset,
