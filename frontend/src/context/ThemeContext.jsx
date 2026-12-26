@@ -5,10 +5,13 @@ const ThemeContext = createContext({
   theme: 'light',
   isDark: false,
   toggleTheme: () => {},
-  setTheme: () => {}
+  setTheme: () => {},
+  snowSpeed: 1,
+  setSnowSpeed: () => {}
 });
 
 const THEME_STORAGE_KEY = 'cc_theme';
+const SNOW_SPEED_STORAGE_KEY = 'cc_snow_speed';
 
 function applyThemeToDOM(nextTheme) {
   const root = document.documentElement;
@@ -120,12 +123,37 @@ export function ThemeProvider({ children }) {
     });
   }, [theme]);
 
+  const [snowSpeed, setSnowSpeedState] = useState(() => {
+    try {
+      const saved = parseFloat(localStorage.getItem(SNOW_SPEED_STORAGE_KEY));
+      if (Number.isFinite(saved) && saved >= 0 && saved <= 3) {
+        return saved;
+      }
+    } catch {
+      // Ignore storage read errors
+    }
+    return 1;
+  });
+
+  const setSnowSpeed = useCallback((nextSpeed) => {
+    const val = Math.max(0, Math.min(3, Number(nextSpeed)));
+    if (!Number.isFinite(val)) return;
+    setSnowSpeedState(val);
+    try {
+      localStorage.setItem(SNOW_SPEED_STORAGE_KEY, String(val));
+    } catch {
+      // Ignore
+    }
+  }, []);
+
   const value = useMemo(() => ({
     theme,
     isDark: theme === 'dark',
     toggleTheme,
-    setTheme
-  }), [theme, toggleTheme, setTheme]);
+    setTheme,
+    snowSpeed,
+    setSnowSpeed
+  }), [theme, toggleTheme, setTheme, snowSpeed, setSnowSpeed]);
 
   return (
     <ThemeContext.Provider value={value}>

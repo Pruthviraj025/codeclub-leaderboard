@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw, Snowflake } from 'lucide-react';
 import { api, getSessionUser } from '../api';
+import { useTheme } from '../context/ThemeContext';
 import SidebarLayout from '../components/SidebarLayout';
 
 
@@ -19,6 +20,7 @@ export default function LeaderboardPage() {
   const [ccMsg, setCcMsg] = useState('');
   const [acMsg, setAcMsg] = useState('');
   const [showInfo, setShowInfo] = useState(false);
+  const { snowSpeed, setSnowSpeed } = useTheme();
   const user = getSessionUser();
   const navigate = useNavigate();
 
@@ -117,6 +119,21 @@ export default function LeaderboardPage() {
             >
               i
             </button>
+          </div>
+          <div style={styles.snowControl}>
+            <Snowflake size={13} color="var(--text-dim, #9CA3AF)" />
+            <span style={styles.snowLabel}>Snow</span>
+            <input
+              type="range"
+              min="0"
+              max="3"
+              step="0.1"
+              value={snowSpeed}
+              onChange={(e) => setSnowSpeed(parseFloat(e.target.value))}
+              aria-label="Snowfall speed"
+              style={styles.snowSlider}
+            />
+            <span style={styles.snowValue}>{snowSpeed === 0 ? 'Off' : `${snowSpeed.toFixed(1)}x`}</span>
           </div>
         </div>
         <div style={styles.refreshBtnGroup} className="refresh-btn-group">
@@ -584,6 +601,30 @@ const styles = {
     color: 'var(--text, #FFFFFF)'
   },
   titleWithInfo: { display: 'flex', alignItems: 'center', gap: '12px' },
+  snowControl: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '8px',
+    marginTop: '8px'
+  },
+  snowLabel: {
+    fontSize: '12px',
+    fontWeight: 500,
+    color: 'var(--text-dim, #9CA3AF)',
+    fontFamily: "'Space Grotesk', sans-serif"
+  },
+  snowSlider: {
+    width: '96px',
+    accentColor: '#9CA3AF',
+    cursor: 'pointer'
+  },
+  snowValue: {
+    fontSize: '12px',
+    fontWeight: 600,
+    color: 'var(--text, #E5E7EB)',
+    fontFamily: "'Space Grotesk', sans-serif",
+    minWidth: '30px'
+  },
   infoBtn: {
     width: '26px',
     height: '26px',

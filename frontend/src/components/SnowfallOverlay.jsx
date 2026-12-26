@@ -3,12 +3,17 @@ import { useTheme } from '../context/ThemeContext';
 
 export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue, .refresh-btn' }) {
   const canvasRef = useRef(null);
-  const { isDark } = useTheme();
+  const { isDark, snowSpeed } = useTheme();
   const isDarkRef = useRef(isDark);
+  const snowSpeedRef = useRef(snowSpeed);
 
   useEffect(() => {
     isDarkRef.current = isDark;
   }, [isDark]);
+
+  useEffect(() => {
+    snowSpeedRef.current = snowSpeed;
+  }, [snowSpeed]);
 
   useEffect(() => {
     if (
@@ -211,7 +216,8 @@ export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue,
     function draw() {
       if (!document.hidden) {
         ctx.clearRect(0, 0, width, height);
-        tick += 1;
+        const speed = snowSpeedRef.current;
+        tick += speed;
         const dark = isDarkRef.current;
 
         const elements = surfaceSelector ? document.querySelectorAll(surfaceSelector) : [];
@@ -258,8 +264,10 @@ export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue,
 
         for (let i = 0; i < flakes.length; i++) {
           const f = flakes[i];
-          f.y += f.speedY;
-          f.x += f.speedX + Math.sin(tick * f.swayFreq + f.phase) * f.swayAmp;
+          if (speed > 0) {
+            f.y += f.speedY * speed;
+            f.x += (f.speedX + Math.sin(tick * f.swayFreq + f.phase) * f.swayAmp) * speed;
+          }
 
           let landed = false;
           for (const s of surfaces) {
