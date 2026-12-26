@@ -39,6 +39,10 @@ export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue,
     let activeSurfaces = [];
     let prevSurfaceMap = new Map();
     const puffs = [];
+    const snowballs = [];
+    let rollingBall = null;
+    let isPointerDown = false;
+    let lastPtr = null;
 
     function shedSnowFromSurface(prev) {
       const { left, top, pile } = prev;
@@ -77,7 +81,9 @@ export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue,
       return pile;
     }
 
-    function clearSnowAt(clientX, clientY) {
+    function clearSnowAt(clientX, clientY, collectBall = false) {
+      let scooped = 0;
+      let hitTop = clientY;
       for (const s of activeSurfaces) {
         const { left, right, top, pile } = s;
         if (!pile.length) continue;
@@ -90,6 +96,7 @@ export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue,
           continue;
         }
 
+        hitTop = top;
         const centerBucket = Math.floor((clientX - left) / BUCKET_PX);
         const brushRadius = 7;
         let sweptAmount = 0;
@@ -104,30 +111,87 @@ export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue,
             pile[idx] = Math.max(0, pile[idx] - removed);
           }
         }
+        scooped += sweptAmount;
 
-        const puffCount = Math.min(7, Math.floor(sweptAmount * 0.9));
-        for (let i = 0; i < puffCount; i++) {
-          puffs.push({
-            x: clientX + (Math.random() - 0.5) * 16,
-            y: top - Math.random() * 4,
-            vx: (Math.random() - 0.5) * 2.2,
-            vy: -0.5 - Math.random() * 1.5,
-            r: 0.9 + Math.random() * 1.4,
-            alpha: 0.75 + Math.random() * 0.25
-          });
+        if (!collectBall) {
+          const puffCount = Math.min(7, Math.floor(sweptAmount * 0.9));
+          for (let i = 0; i < puffCount; i++) {
+            puffs.push({
+              x: clientX + (Math.random() - 0.5) * 16,
+              y: top - Math.random() * 4,
+              vx: (Math.random() - 0.5) * 2.2,
+              vy: -0.5 - Math.random() * 1.5,
+              r: 0.9 + Math.random() * 1.4,
+              alpha: 0.75 + Math.random() * 0.25
+            });
+          }
         }
       }
-    }
 
-    function handlePointer(e) {
-      clearSnowAt(e.clientX, e.clientY);
-    }
-
-    function handleTouch(e) {
-      if (!e.touches) return;
-      for (let i = 0; i < e.touches.length; i++) {
-        clearSnowAt(e.touches[i].clientX, e.touches[i].clientY);
+      if (collectBall && scooped > 0.25) {
+        if (!rollingBall) {
+          rollingBall = { x: clientX, y: hitTop - 3, r: Math.min(13, 3 + scooped * 0.25) };
+        } else {
+          rollingBall.x = clientX;
+          rollingBall.y = hitTop - rollingBall.r * 0.75;
+          rollingBall.r = Math.min(14, rollingBall.r + scooped * 0.18);
+        }
+      } else if (collectBall && rollingBall) {
+        rollingBall.x = clientX;
+        rollingBall.y = clientY;
       }
+    }
+
+    function releaseRollingBall() {
+      if (rollingBall && rollingBall.r >= 3) {
+        const vx = lastPtr ? Math.max(-8, Math.min(8, lastPtr.dx * 0.45)) : 0;
+        const vy = lastPtr ? Math.max(-9, Math.min(4, lastPtr.dy * 0.45 - 2.2)) : -2.2;
+        snowballs.push({
+          x: rollingBall.x,
+          y: rollingBall.y,
+          r: rollingBall.r,
+          vx,
+          vy,
+          alpha: 0.95
+        });
+      }
+      rollingBall = null;
+      isPointerDown = false;
+      lastPtr = null;
+    }
+
+    function handlePointerDown(e) {
+      isPointerDown = true;
+      lastPtr = { x: e.clientX, y: e.clientY, dx: 0, y0: e.clientY, dy: 0 };
+      clearSnowAt(e.clientX, e.clientY, true);
+    }
+
+    function handlePointerMove(e) {
+      if (isPointerDown) {
+        const dx = lastPtr ? e.clientX - lastPtr.x : 0;
+        const dy = lastPtr ? e.clientY - lastPtr.y : 0;
+        lastPtr = { x: e.clientX, y: e.clientY, dx, dy };
+        clearSnowAt(e.clientX, e.clientY, true);
+      } else {
+        clearSnowAt(e.clientX, e.clientY, false);
+      }
+    }
+
+    function handleTouchStart(e) {
+      if (!e.touches || !e.touches.length) return;
+      isPointerDown = true;
+      const t = e.touches[0];
+      lastPtr = { x: t.clientX, y: t.clientY, dx: 0, dy: 0 };
+      clearSnowAt(t.clientX, t.clientY, true);
+    }
+
+    function handleTouchMove(e) {
+      if (!e.touches || !e.touches.length) return;
+      const t = e.touches[0];
+      const dx = lastPtr ? t.clientX - lastPtr.x : 0;
+      const dy = lastPtr ? t.clientY - lastPtr.y : 0;
+      lastPtr = { x: t.clientX, y: t.clientY, dx, dy };
+      clearSnowAt(t.clientX, t.clientY, isPointerDown);
     }
 
     function resize() {
@@ -324,24 +388,68 @@ export default function SnowfallOverlay({ surfaceSelector = '.leaderboard-queue,
             : `rgba(148, 163, 184, ${p.alpha})`;
           ctx.fill();
         }
+
+        if (rollingBall) {
+          ctx.beginPath();
+          ctx.arc(rollingBall.x, rollingBall.y, rollingBall.r, 0, Math.PI * 2);
+          ctx.fillStyle = dark ? 'rgba(255, 255, 255, 0.95)' : 'rgba(241, 245, 249, 0.98)';
+          ctx.fill();
+          ctx.strokeStyle = dark ? 'rgba(203, 213, 225, 0.5)' : 'rgba(148, 163, 184, 0.6)';
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+
+        for (let i = snowballs.length - 1; i >= 0; i--) {
+          const b = snowballs[i];
+          b.x += b.vx;
+          b.y += b.vy;
+          b.vy += 0.18;
+          if (b.y > height - b.r || b.x < -20 || b.x > width + 20) {
+            const burst = Math.min(12, Math.round(b.r * 1.1));
+            for (let k = 0; k < burst; k++) {
+              puffs.push({
+                x: b.x,
+                y: Math.min(height - 4, b.y),
+                vx: (Math.random() - 0.5) * 3.6,
+                vy: -Math.random() * 2.6,
+                r: 1.1 + Math.random() * 1.8,
+                alpha: 0.9
+              });
+            }
+            snowballs.splice(i, 1);
+            continue;
+          }
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fillStyle = dark
+            ? `rgba(255, 255, 255, ${b.alpha})`
+            : `rgba(241, 245, 249, ${b.alpha})`;
+          ctx.fill();
+        }
       }
       rafId = window.requestAnimationFrame(draw);
     }
 
     rafId = window.requestAnimationFrame(draw);
     window.addEventListener('resize', resize);
-    window.addEventListener('pointermove', handlePointer, { passive: true });
-    window.addEventListener('pointerdown', handlePointer, { passive: true });
-    window.addEventListener('touchmove', handleTouch, { passive: true });
-    window.addEventListener('touchstart', handleTouch, { passive: true });
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+    window.addEventListener('pointerup', releaseRollingBall, { passive: true });
+    window.addEventListener('pointercancel', releaseRollingBall, { passive: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: true });
+    window.addEventListener('touchstart', handleTouchStart, { passive: true });
+    window.addEventListener('touchend', releaseRollingBall, { passive: true });
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
-      window.removeEventListener('pointermove', handlePointer);
-      window.removeEventListener('pointerdown', handlePointer);
-      window.removeEventListener('touchmove', handleTouch);
-      window.removeEventListener('touchstart', handleTouch);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerdown', handlePointerDown);
+      window.removeEventListener('pointerup', releaseRollingBall);
+      window.removeEventListener('pointercancel', releaseRollingBall);
+      window.removeEventListener('touchmove', handleTouchMove);
+      window.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('touchend', releaseRollingBall);
     };
   }, [surfaceSelector]);
 

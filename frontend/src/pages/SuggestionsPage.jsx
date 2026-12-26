@@ -150,7 +150,7 @@ export default function SuggestionsPage() {
           </div>
         )}
 
-        <form onSubmit={handleSubmit} style={styles.form}>
+        <form onSubmit={handleSubmit} style={styles.form} className="suggestions-main-form">
           <textarea
             className="snow-surface"
             style={styles.textarea}
@@ -203,7 +203,7 @@ export default function SuggestionsPage() {
             const meta = STATUS_META[s.status] || STATUS_META.pending;
 
             return (
-              <div key={s._id} style={styles.card} className="snow-surface">
+              <div key={s._id} style={styles.card}>
                 <div style={styles.cardHead}>
                   <span style={styles.time}>
                     {fmt(s.createdAt)}

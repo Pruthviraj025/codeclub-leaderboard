@@ -367,7 +367,7 @@ export default function SheetsPage() {
         </div>
 
         {/* Problems List */}
-        <div style={styles.tableCard}>
+        <div style={styles.tableCard} className="sheets-main-table">
           <div style={styles.tableHeader}>
             <span style={{ ...styles.colHead, width: '44px' }}>DONE</span>
             <span style={{ ...styles.colHead, flex: 2 }}>PROBLEM</span>
