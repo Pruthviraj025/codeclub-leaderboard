@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import LandingPage from "./pages/LandingPage";
 import ForgotPasswordPage from "./pages/ForgotPasswordPage";
+import PrivacyPage from "./pages/PrivacyPage";
 import LeaderboardPage from "./pages/LeaderboardPage";
 import ContestsPage from "./pages/ContestsPage";
 import HackathonsPage from "./pages/HackathonsPage";
@@ -34,6 +35,7 @@ function AppRoutes() {
             <Routes>
                 <Route path="/" element={<LandingPage />} />
                 <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+                <Route path="/privacy" element={<PrivacyPage />} />
                 <Route path="/leaderboard" element={<ProtectedRoute><LeaderboardPage /></ProtectedRoute>} />
                 <Route path="/contests" element={<ProtectedRoute><ContestsPage /></ProtectedRoute>} />
                 <Route path="/hackathons" element={<ProtectedRoute><HackathonsPage /></ProtectedRoute>} />
