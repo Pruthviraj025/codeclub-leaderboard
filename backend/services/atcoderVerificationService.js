@@ -114,7 +114,7 @@ async function checkVerification(userId) {
     try {
         await refreshAtcoderScore(user);
     } catch (scoreErr) {
-        console.error(`Failed to refresh AtCoder score for user ${user._id} after connecting:`, scoreErr.message);
+        console.error('Failed to refresh AtCoder score for user %s after connecting:', user._id, scoreErr.message);
     }
 
     return { verified: true };

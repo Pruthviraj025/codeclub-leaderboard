@@ -52,7 +52,7 @@ async function fetchStats(titleSlug) {
 
     const acceptanceRate =
         parsed.acRate != null
-            ? parseFloat(String(parsed.acRate).replace("%", ""))
+            ? parseFloat(String(parsed.acRate).replace(/%/g, ""))
             : null;
 
     return {
@@ -82,7 +82,8 @@ async function scrapeProblem(titleSlug) {
             if (!data || !data.difficulty) {
 
                 console.log(
-                    `No usable data for ${titleSlug}. Raw response:`,
+                    'No usable data for %s. Raw response:',
+                    titleSlug,
                     JSON.stringify(data)
                 );
 
@@ -100,7 +101,8 @@ async function scrapeProblem(titleSlug) {
                 stats = await fetchStats(titleSlug);
             } catch (statsErr) {
                 console.log(
-                    `Stats fetch failed for ${titleSlug}, scoring will use default factors:`,
+                    'Stats fetch failed for %s, scoring will use default factors:',
+                    titleSlug,
                     statsErr.message
                 );
             }

@@ -21,6 +21,7 @@ const discussRoutes = require('./routes/discuss');
 const sheetsRoutes = require('./routes/sheets');
 const { startLeaderboardSync } = require('./jobs/leaderboardSync');
 
+// Stateless Bearer JWT API; no cookie-based session auth
 const app = express();
 const allowedOrigins = new Set(
   [

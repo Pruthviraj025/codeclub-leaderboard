@@ -16,7 +16,7 @@ async function attempt(label, opts) {
     await t.verify();
     console.log(`[${label}] verify OK`);
     const info = await t.sendMail({ from: user, to, subject: 'SMTP test', text: 'It works.' });
-    console.log(`[${label}] SENT`, info.response);
+    console.log('[%s] SENT', label, info.response);
     return true;
   } catch (e) {
     console.log(`[${label}] FAIL code=${e.code} responseCode=${e.responseCode} msg=${e.message}`);

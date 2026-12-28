@@ -60,7 +60,8 @@ router.post("/verify", requireAuth, async (req, res) => {
                 await refreshLeetCodeScore(req.user._id);
             } catch (scoreErr) {
                 console.error(
-                    `Failed to refresh LC score for user ${req.user._id} after connecting:`,
+                    'Failed to refresh LC score for user %s after connecting:',
+                    req.user._id,
                     scoreErr.message
                 );
             }

@@ -86,10 +86,10 @@ async function sendOtpEmail(toEmail, otp) {
         text: textBody(otp),
         html: htmlBody(otp),
       });
-      console.log(`OTP email sent via nodemailer (${smtpHost} [${resolvedHost}]:${port}) to`, toEmail, 'id:', info.messageId);
+      console.log('OTP email sent via nodemailer (%s [%s]:%s) to %s id:', smtpHost, resolvedHost, port, toEmail, info.messageId);
       return { provider: 'nodemailer', id: info.messageId };
     } catch (err) {
-      console.warn(`Nodemailer ${smtpHost} [${resolvedHost}]:${port} failed:`, err.message);
+      console.warn('Nodemailer %s [%s]:%s failed:', smtpHost, resolvedHost, port, err.message);
       lastErr = err;
     }
   }

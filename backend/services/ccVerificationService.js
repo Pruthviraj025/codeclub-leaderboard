@@ -69,7 +69,7 @@ async function checkVerification(userId) {
     try {
         await refreshCodechefScore(user);
     } catch (scoreErr) {
-        console.error(`Failed to refresh CodeChef score for user ${user._id} after connecting:`, scoreErr.message);
+        console.error('Failed to refresh CodeChef score for user %s after connecting:', user._id, scoreErr.message);
     }
 
     return { verified: true };

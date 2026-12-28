@@ -172,7 +172,8 @@ async function fetchQuestions(titleSlugs) {
                 } catch (err) {
 
                     console.error(
-                        `Unable to scrape ${slug}`,
+                        'Unable to scrape %s',
+                        slug,
                         err.message
                     );
 

@@ -210,7 +210,7 @@ async function refreshAtcoderScore(user) {
             pointsAdded += points;
         } catch (err) {
             if (err.code !== 11000) {
-                console.error(`Error scoring AtCoder submission ${submission.id}:`, err.message);
+                console.error('Error scoring AtCoder submission %s:', submission.id, err.message);
             }
         }
     }
