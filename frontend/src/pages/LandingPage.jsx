@@ -222,7 +222,7 @@ export default function LandingPage() {
     e.preventDefault();
     setError('');
     const cleanUsn = googleUsn.trim().toUpperCase();
-    if (!/^01FE\d{2}[BMR](CS|EC|CI)\d{3}$/.test(cleanUsn)) {
+    if (!/^01FE(?!00)\d{2}[BMR](CS|EC|CI|ME|CV|EE|AR|BT)(?!000)\d{3}$/.test(cleanUsn)) {
       setError('Invalid USN format (expected e.g. 01FE24BCS229)');
       return;
     }
@@ -252,7 +252,7 @@ export default function LandingPage() {
     setError('');
 
     const cleanUsn = form.usn.trim().toUpperCase();
-    if (mode === 'join' && !/^01FE\d{2}[BMR](CS|EC|CI)\d{3}$/.test(cleanUsn)) {
+    if (mode === 'join' && !/^01FE(?!00)\d{2}[BMR](CS|EC|CI|ME|CV|EE|AR|BT)(?!000)\d{3}$/.test(cleanUsn)) {
       setError('Invalid USN format (expected e.g. 01FE24BCS229)');
       return;
     }

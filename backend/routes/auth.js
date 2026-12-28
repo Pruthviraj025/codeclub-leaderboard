@@ -10,7 +10,7 @@ const router = express.Router();
 
 const OTP_EXPIRY_MS = 10 * 60 * 1000;
 const MAX_OTP_ATTEMPTS = 5;
-const USN_REGEX = /^01FE\d{2}[BMR](CS|EC|CI)\d{3}$/;
+const USN_REGEX = /^01FE(?!00)\d{2}[BMR](CS|EC|CI|ME|CV|EE|AR|BT)(?!000)\d{3}$/;
 
 function generateOtp() {
   return crypto.randomInt(100000, 999999).toString();

@@ -14,7 +14,7 @@ const UserSchema = new mongoose.Schema({
         unique: true,
         trim: true,
         uppercase: true,
-        match: [/^01FE\d{2}[BMR](CS|EC|CI)\d{3}$/, 'Invalid USN format (expected e.g. 01FE24BCS229)']
+        match: [/^01FE(?!00)\d{2}[BMR](CS|EC|CI|ME|CV|EE|AR|BT)(?!000)\d{3}$/, 'Invalid USN format (expected e.g. 01FE24BCS229)']
     },
 
     email: {
