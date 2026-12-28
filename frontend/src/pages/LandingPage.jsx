@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { api, warmUpServer } from "../api";
 import { useAuth } from "../context/AuthContext";
@@ -95,6 +95,10 @@ export default function LandingPage() {
   const [slowHint, setSlowHint] = useState(false);
   const [isMobile, setIsMobile] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 768 : false));
   const [skipEntrance] = useState(() => hasPlayedEntranceAnimation || isLoginModeFromUrl);
+  const [googleClientId, setGoogleClientId] = useState(() => import.meta.env.VITE_GOOGLE_CLIENT_ID || '');
+  const [googlePending, setGooglePending] = useState(null);
+  const [googleUsn, setGoogleUsn] = useState('');
+  const googleBtnRef = useRef(null);
 
   useEffect(() => {
     hasPlayedEntranceAnimation = true;
@@ -110,7 +114,75 @@ export default function LandingPage() {
 
   useEffect(() => {
     warmUpServer();
+    if (!googleClientId) {
+      api.googleConfig()
+        .then((res) => {
+          if (res?.clientId) setGoogleClientId(res.clientId);
+        })
+        .catch(() => {});
+    }
   }, []);
+
+  useEffect(() => {
+    if (!showForm || !googleClientId || googlePending) return;
+
+    function initGoogleButton() {
+      if (!window.google?.accounts?.id || !googleBtnRef.current) return;
+      window.google.accounts.id.initialize({
+        client_id: googleClientId,
+        callback: async (response) => {
+          if (!response?.credential) return;
+          setError('');
+          setLoading(true);
+          try {
+            const data = await api.googleAuth(response.credential, rememberMe);
+            if (data.needsUsn) {
+              setGooglePending({
+                googleToken: data.googleToken,
+                email: data.email,
+                name: data.name
+              });
+            } else {
+              auth.login(data.token, data.user, rememberMe);
+              navigate('/leaderboard');
+            }
+          } catch (err) {
+            setError(err.message || 'Google Sign-In failed');
+          } finally {
+            setLoading(false);
+          }
+        }
+      });
+      googleBtnRef.current.innerHTML = '';
+      window.google.accounts.id.renderButton(googleBtnRef.current, {
+        theme: isDark ? 'filled_black' : 'outline',
+        size: 'large',
+        shape: 'rectangular',
+        text: 'continue_with',
+        width: 280
+      });
+    }
+
+    if (window.google?.accounts?.id) {
+      initGoogleButton();
+      return;
+    }
+
+    const existingScript = document.querySelector('script[data-google-gsi="true"]');
+    if (existingScript) {
+      existingScript.addEventListener('load', initGoogleButton);
+      return () => existingScript.removeEventListener('load', initGoogleButton);
+    }
+
+    const script = document.createElement('script');
+    script.src = 'https://accounts.google.com/gsi/client';
+    script.async = true;
+    script.defer = true;
+    script.dataset.googleGsi = 'true';
+    script.addEventListener('load', initGoogleButton);
+    document.head.appendChild(script);
+    return () => script.removeEventListener('load', initGoogleButton);
+  }, [showForm, googleClientId, googlePending, isDark, rememberMe]);
 
   useEffect(() => {
     if (isLoginModeFromUrl) {
@@ -145,6 +217,26 @@ export default function LandingPage() {
     typeNext();
     return () => clearTimeout(timeoutId);
   }, [isLoginModeFromUrl]);
+
+  async function handleGoogleUsnSubmit(e) {
+    e.preventDefault();
+    setError('');
+    const cleanUsn = googleUsn.trim().toUpperCase();
+    if (!/^01FE\d{2}[BMR](CS|EC|CI)\d{3}$/.test(cleanUsn)) {
+      setError('Invalid USN format (expected e.g. 01FE24BCS229)');
+      return;
+    }
+    setLoading(true);
+    try {
+      const data = await api.googleComplete(googlePending.googleToken, cleanUsn, rememberMe);
+      auth.login(data.token, data.user, rememberMe);
+      navigate('/leaderboard');
+    } catch (err) {
+      setError(err.message || 'Failed to complete Google sign up');
+    } finally {
+      setLoading(false);
+    }
+  }
 
   function handleJoinClick() {
     setJoinTransition(true);
@@ -251,6 +343,42 @@ export default function LandingPage() {
 
           {showForm && (
             <div className="form-overlay-wrap">
+              {googlePending ? (
+                <form
+                  style={styles.form}
+                  className="scale-in form-overlay"
+                  onSubmit={handleGoogleUsnSubmit}
+                >
+                  <div style={styles.googleWelcome}>
+                    Welcome, <strong>{googlePending.name}</strong>
+                    <div style={styles.googleEmail}>{googlePending.email}</div>
+                  </div>
+                  <input
+                    name="usn"
+                    autoComplete="off"
+                    style={styles.input}
+                    placeholder="Enter USN (e.g. 01FE24BCS229)"
+                    value={googleUsn}
+                    onChange={(e) => setGoogleUsn(e.target.value)}
+                    required
+                  />
+                  {error && <div style={styles.error}>✕ {error}</div>}
+                  <button className="landing-submit-btn" style={styles.submitBtn} type="submit" disabled={loading}>
+                    {loading ? 'Please wait…' : 'Complete Sign Up'}
+                  </button>
+                  <button
+                    type="button"
+                    style={styles.cancelGoogleBtn}
+                    onClick={() => {
+                      setGooglePending(null);
+                      setGoogleUsn('');
+                      setError('');
+                    }}
+                  >
+                    Back
+                  </button>
+                </form>
+              ) : (
               <form
                 id="auth-form"
                 method="post"
@@ -358,10 +486,21 @@ export default function LandingPage() {
                 <button className="landing-submit-btn" style={styles.submitBtn} type="submit" disabled={loading}>
                   {loading ? 'Please wait…' : mode === 'join' ? 'Create account' : 'Log in'}
                 </button>
+                {googleClientId && (
+                  <>
+                    <div style={styles.dividerRow}>
+                      <span style={styles.dividerLine} />
+                      <span style={styles.dividerText}>or</span>
+                      <span style={styles.dividerLine} />
+                    </div>
+                    <div ref={googleBtnRef} style={styles.googleBtnWrap} />
+                  </>
+                )}
                 {mode === 'join' && (
                   <Link to="/forgot-password" className="landing-forgot-link" style={styles.backLink}>Forgot password?</Link>
                 )}
               </form>
+              )}
             </div>
           )}
         </div>
@@ -527,5 +666,49 @@ const styles = {
     textAlign: 'center',
     marginTop: '4px',
     textDecoration: 'none',
+  },
+  dividerRow: {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '10px',
+    margin: '6px 0 2px',
+  },
+  dividerLine: {
+    flex: 1,
+    height: '1px',
+    background: 'var(--border, rgba(255, 255, 255, 0.14))',
+  },
+  dividerText: {
+    color: 'var(--text-dim, rgba(255, 255, 255, 0.55))',
+    fontSize: '11px',
+    textTransform: 'uppercase',
+    letterSpacing: '1px',
+    fontFamily: "'Space Grotesk', sans-serif",
+  },
+  googleBtnWrap: {
+    display: 'flex',
+    justifyContent: 'center',
+    minHeight: '40px',
+  },
+  googleWelcome: {
+    color: 'var(--text, #FFFFFF)',
+    fontSize: '14px',
+    fontFamily: "'Space Grotesk', sans-serif",
+    textAlign: 'center',
+    marginBottom: '4px',
+  },
+  googleEmail: {
+    color: 'var(--text-dim, rgba(255, 255, 255, 0.65))',
+    fontSize: '12px',
+    marginTop: '2px',
+  },
+  cancelGoogleBtn: {
+    background: 'transparent',
+    border: 'none',
+    color: 'var(--text-dim, rgba(255, 255, 255, 0.7))',
+    fontSize: '12px',
+    fontFamily: "'Space Grotesk', sans-serif",
+    cursor: 'pointer',
+    textDecoration: 'underline',
   }
 };

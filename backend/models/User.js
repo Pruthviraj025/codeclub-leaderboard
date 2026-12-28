@@ -27,7 +27,22 @@ const UserSchema = new mongoose.Schema({
 
     passwordHash: {
         type: String,
-        required: true
+        required: function () {
+            return !this.googleId;
+        },
+        default: null
+    },
+
+    googleId: {
+        type: String,
+        default: null,
+        index: true
+    },
+
+    authProvider: {
+        type: String,
+        enum: ["local", "google"],
+        default: "local"
     },
 
 
