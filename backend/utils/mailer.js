@@ -56,7 +56,7 @@ function createTransport(resolvedHost, port, secure) {
     },
     tls: {
       servername: smtpHost,
-      rejectUnauthorized: false,
+      rejectUnauthorized: true,
     },
   });
 }

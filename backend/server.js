@@ -22,7 +22,27 @@ const sheetsRoutes = require('./routes/sheets');
 const { startLeaderboardSync } = require('./jobs/leaderboardSync');
 
 const app = express();
-app.use(cors());
+const allowedOrigins = new Set(
+  [
+    'https://codeclub-leaderboard.vercel.app',
+    'http://localhost:5173',
+    'http://localhost:3000',
+    process.env.CLIENT_URL,
+    ...(process.env.CORS_ORIGINS || '').split(','),
+  ]
+    .map((o) => (o || '').trim())
+    .filter(Boolean)
+);
+app.use(
+  cors({
+    origin(origin, callback) {
+      if (!origin || allowedOrigins.has(origin)) {
+        return callback(null, true);
+      }
+      return callback(new Error('Not allowed by CORS'));
+    },
+  })
+);
 app.use(express.json());
 
 app.use('/api/auth', authRoutes);

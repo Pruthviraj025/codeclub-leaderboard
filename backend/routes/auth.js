@@ -22,6 +22,9 @@ router.post('/signup', async (req, res) => {
     if (!name || !usn || !email || !password) {
       return res.status(400).json({ error: 'name, usn, email, and password are all required' });
     }
+    if (typeof password !== 'string' || password.length < 8) {
+      return res.status(400).json({ error: 'Password must be at least 8 characters' });
+    }
 
     const cleanUsn = String(usn).trim().toUpperCase();
     if (!USN_REGEX.test(cleanUsn)) {
@@ -159,6 +162,9 @@ router.post('/reset-password', async (req, res) => {
     const { resetToken, newPassword } = req.body;
     if (!resetToken || !newPassword) {
       return res.status(400).json({ error: 'resetToken and newPassword are required' });
+    }
+    if (typeof newPassword !== 'string' || newPassword.length < 8) {
+      return res.status(400).json({ error: 'Password must be at least 8 characters' });
     }
 
     let payload;
